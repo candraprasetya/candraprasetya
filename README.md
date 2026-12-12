@@ -4,13 +4,16 @@
 
 Personal profile and portfolio site.
 
-## Overview
+## Tech Stack
 
-| Property | Value |
+| Component | Details |
 | :--- | :--- |
-| **Stack** | `HTML` |
-| **Owner** | [candraprasetya](https://github.com/candraprasetya) |
-| **Repository** | [candraprasetya/candraprasetya](https://github.com/candraprasetya/candraprasetya) |
+| **Branch** | `master` |
+| **Primary Language** | `HTML` |
+
+## Project Structure
+
+- `assets/`
 
 ## Getting Started
 
