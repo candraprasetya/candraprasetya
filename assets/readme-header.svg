@@ -1,19 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="100%" height="200" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0EA5E9"/>
-      <stop offset="55%" stop-color="#0969DA"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
-    </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="200" rx="12" fill="url(#bg)"/>
-  <rect width="1200" height="200" rx="12" fill="url(#grid)"/>
-  <circle cx="1100" cy="30" r="140" fill="#FFFFFF" fill-opacity="0.06"/>
-  <circle cx="1140" cy="180" r="90" fill="#BAE6FD" fill-opacity="0.12"/>
-  <text x="56" y="88" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="-0.8">candraprasetya</text>
-  <text x="56" y="124" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#E0F2FE">Personal profile and portfolio site.</text>
-  <text x="56" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#BFDBFE">HTML</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="100%" height="160" fill="none">
+  <rect x="1" y="1" width="1198" height="158" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Corporate Trust Blue (BRI/BCA #00529C) Monogram -->
+  <rect x="36" y="48" width="64" height="64" rx="18" fill="#00529C"/>
+  <path d="M56 70C56 63.4 61.4 58 68 58H80M56 70V90C56 96.6 61.4 102 68 102H80" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Name & Role -->
+  <text x="120" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0F172A" letter-spacing="-0.6">Candra Prasetya</text>
+  <text x="120" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Mobile &amp; AI Systems Engineer · Flutter · Enterprise Architecture</text>
+
+  <!-- Clean Rounded Pills -->
+  <rect x="786" y="64" width="118" height="32" rx="16" fill="#EBF4FF"/>
+  <text x="845" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#00529C">Flutter 3.50+</text>
+
+  <rect x="914" y="64" width="126" height="32" rx="16" fill="#F1F5F9"/>
+  <text x="977" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">AI Agent Skills</text>
+
+  <rect x="1050" y="64" width="114" height="32" rx="16" fill="#F1F5F9"/>
+  <text x="1107" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="500" fill="#334155">Anti-REA</text>
 </svg>
