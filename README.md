@@ -8,13 +8,12 @@
 
 Software engineer and founder at **Kardusinfo**, building production **Flutter** applications, **mobile security (Anti-REA)** gates, and **AI coding agent skill systems**.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/expertise-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/expertise-light.svg" />
-    <img src="assets/expertise-dark.svg" alt="Core Expertise" width="100%" />
-  </picture>
-</p>
+## Core Expertise
+
+- **Banking Platform** — Production Flutter & enterprise-grade mobile systems
+- **Enterprise Standardization** — Scalable design systems, clean architecture & AI-augmented workflows
+- **Security-First** — Anti-REA mobile security gates & hardened architecture
+- **Optimized UX** — Multiplatform experiences across Mobile, Desktop & Web
 
 ## Featured Work
 
