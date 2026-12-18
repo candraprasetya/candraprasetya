@@ -1,50 +1,50 @@
 <svg viewBox="0 0 1280 320" width="1280" height="320" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="gh-glow" cx="56%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#2997FF" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#0B0D11" stop-opacity="0" />
+      <stop offset="0%" stop-color="#0071E3" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
     <pattern id="gh-bp-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#2997FF" stroke-width="0.6" opacity="0.22" />
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0071E3" stroke-width="0.6" opacity="0.18" />
     </pattern>
     <linearGradient id="gh-bp-fade" x1="0%" y1="0%" x2="62%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.45" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
     <mask id="gh-bp-mask">
       <rect width="1280" height="320" fill="url(#gh-bp-fade)" />
     </mask>
   </defs>
-  <rect width="1280" height="320" rx="20" fill="#0B0D11" />
+  <rect width="1280" height="320" rx="20" fill="#FFFFFF" />
   <rect width="1280" height="320" rx="20" fill="url(#gh-glow)" />
   <!-- Natural Gunpla Assembly Blueprint Background -->
-  <g stroke="#2997FF" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#gh-bp-mask)">
-    <rect width="1280" height="320" fill="url(#gh-bp-grid)" stroke="none" opacity="0.55" />
-    <g opacity="0.30" stroke-width="1.5">
+  <g stroke="#0071E3" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#gh-bp-mask)">
+    <rect width="1280" height="320" fill="url(#gh-bp-grid)" stroke="none" opacity="0.5" />
+    <g opacity="0.28" stroke-width="1.5">
       <line x1="-20" y1="300" x2="540" y2="20" stroke-dasharray="6 6" />
       <g transform="translate(68, 48)">
         <polyline points="16,36 46,12 76,36" />
         <polyline points="24,42 46,24 68,42" />
         <polygon points="30,48 62,48 68,70 46,82 24,70" />
         <line x1="46" y1="0" x2="46" y2="96" stroke-dasharray="3 3" opacity="0.6" />
-        <text x="84" y="22" fill="#2997FF" stroke="none" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" opacity="0.85">A-01 // V-FIN</text>
+        <text x="84" y="22" fill="#0071E3" stroke="none" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" opacity="0.85">A-01 // V-FIN</text>
       </g>
       <g transform="translate(200, 148)">
         <circle cx="38" cy="38" r="24" stroke-dasharray="4 3" />
         <circle cx="38" cy="38" r="12" />
         <circle cx="38" cy="38" r="3.5" />
         <polygon points="74,16 124,16 134,38 116,60 74,60" />
-        <text x="74" y="76" fill="#2997FF" stroke="none" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" opacity="0.85">H-26.6° // JOINT</text>
+        <text x="74" y="76" fill="#0071E3" stroke="none" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" opacity="0.85">H-26.6° // JOINT</text>
       </g>
     </g>
   </g>
   <g transform="translate(360, 106) scale(1.18)">
-    <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
-    <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+    <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+    <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
   </g>
-  <text x="570" y="150" fill="#FFFFFF" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.025em">Candra Prasetya</text>
-  <text x="570" y="182" fill="#E5E5EA" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="-0.01em">Principal Product &amp; AI Engineer</text>
-  <text x="570" y="210" fill="#8E8E93" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.06em">ENTERPRISE STANDARDIZATION · SECURITY-FIRST · OPTIMIZED UX · MULTIPLATFORM</text>
-  <text x="570" y="240" fill="#2997FF" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">github.com/candraprasetya</text>
+  <text x="570" y="150" fill="#1D1D1F" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.025em">Candra Prasetya</text>
+  <text x="570" y="182" fill="#3A3A3C" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="-0.01em">Principal Product &amp; AI Engineer</text>
+  <text x="570" y="210" fill="#6E6E73" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.06em">ENTERPRISE STANDARDIZATION · SECURITY-FIRST · OPTIMIZED UX · MULTIPLATFORM</text>
+  <text x="570" y="240" fill="#0071E3" font-family="'Google Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">github.com/candraprasetya</text>
 </svg>
