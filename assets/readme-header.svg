@@ -1,21 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="100%" height="160" fill="none">
-  <rect x="1" y="1" width="1198" height="158" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-
-  <!-- Corporate Trust Blue (BRI/BCA #00529C) Monogram -->
-  <rect x="36" y="48" width="64" height="64" rx="18" fill="#00529C"/>
-  <path d="M56 70C56 63.4 61.4 58 68 58H80M56 70V90C56 96.6 61.4 102 68 102H80" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
-
-  <!-- Name & Role -->
-  <text x="120" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0F172A" letter-spacing="-0.6">Candra Prasetya</text>
-  <text x="120" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Mobile &amp; AI Systems Engineer · Flutter · Enterprise Architecture</text>
-
-  <!-- Clean Rounded Pills -->
-  <rect x="786" y="64" width="118" height="32" rx="16" fill="#EBF4FF"/>
-  <text x="845" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#00529C">Flutter 3.50+</text>
-
-  <rect x="914" y="64" width="126" height="32" rx="16" fill="#F1F5F9"/>
-  <text x="977" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">AI Agent Skills</text>
-
-  <rect x="1050" y="64" width="114" height="32" rx="16" fill="#F1F5F9"/>
-  <text x="1107" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5" font-weight="500" fill="#334155">Anti-REA</text>
+<svg viewBox="0 0 1280 320" width="1280" height="320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gh-glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#2997FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0B0D11" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="20" fill="#0B0D11" />
+  <rect width="1280" height="320" rx="20" fill="url(#gh-glow)" />
+  <g transform="translate(290, 106) scale(1.18)">
+    <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+    <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+  </g>
+  <text x="500" y="158" fill="#FFFFFF" font-family="Outfit, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="600" letter-spacing="-0.02em">Candra Prasetya</text>
+  <text x="500" y="192" fill="#8E8E93" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.2em">ARCHITECTURE · DESIGN SYSTEMS · SECURITY</text>
+  <text x="500" y="224" fill="#2997FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600">github.com/candraprasetya</text>
 </svg>
