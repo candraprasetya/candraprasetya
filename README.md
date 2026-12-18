@@ -3,10 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-3.50+-00529C?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Dart-3.14+-0066AE?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
-  <img src="https://img.shields.io/badge/Next.js-15-0F172A?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Go_%26_Rust-Backend-1E293B?style=flat-square" alt="Go and Rust" />
+  <img src="assets/tech-badges.svg" alt="Flutter 3.50+, Dart 3.14+, Next.js 15, Go & Rust, AI Systems & UX" />
 </p>
 
 Software engineer and founder at **Kardusinfo**, building production **Flutter** applications, **mobile security (Anti-REA)** gates, and **AI coding agent skill systems**.
