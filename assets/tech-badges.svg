@@ -1,41 +1,51 @@
-<svg viewBox="0 0 760 44" width="760" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 780 44" width="780" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
   <!-- Flutter 3.50+ -->
   <g transform="translate(10, 4)">
-    <rect width="136" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
-    <circle cx="18" cy="18" r="4" fill="#2997FF" />
-    <text x="30" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Flutter</text>
-    <text x="78" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">3.50+</text>
+    <rect width="142" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
+    <g transform="translate(13, 10) scale(0.66)">
+      <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357L14.314 0zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" fill="#2997FF" />
+    </g>
+    <text x="35" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Flutter</text>
+    <text x="83" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">3.50+</text>
   </g>
 
   <!-- Dart 3.14+ -->
-  <g transform="translate(158, 4)">
-    <rect width="124" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
-    <circle cx="18" cy="18" r="4" fill="#2997FF" />
-    <text x="30" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Dart</text>
-    <text x="64" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">3.14+</text>
+  <g transform="translate(164, 4)">
+    <rect width="130" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
+    <g transform="translate(13, 10) scale(0.66)">
+      <path d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895z" fill="#2997FF" />
+    </g>
+    <text x="35" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Dart</text>
+    <text x="69" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">3.14+</text>
   </g>
 
   <!-- Next.js 15 -->
-  <g transform="translate(294, 4)">
-    <rect width="122" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
-    <circle cx="18" cy="18" r="4" fill="#FFFFFF" />
-    <text x="30" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Next.js</text>
-    <text x="82" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">15</text>
+  <g transform="translate(306, 4)">
+    <rect width="128" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
+    <g transform="translate(13, 10) scale(0.66)">
+      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.2 17.8L9.6 8.2v7.4H8.2V6.4h1.6l7.3 9.2V6.4h1.4v11.4h-1.3z" fill="#FFFFFF" />
+    </g>
+    <text x="35" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Next.js</text>
+    <text x="87" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">15</text>
   </g>
 
   <!-- Go & Rust -->
-  <g transform="translate(428, 4)">
-    <rect width="152" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
-    <circle cx="18" cy="18" r="4" fill="#34D399" />
-    <text x="30" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Go &amp; Rust</text>
-    <text x="95" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Core</text>
+  <g transform="translate(446, 4)">
+    <rect width="156" height="36" rx="18" fill="#0B0D11" stroke="#2C2C2E" stroke-width="1" />
+    <g transform="translate(13, 10) scale(0.66)">
+      <path d="M4 5l6 7-6 7M12 19h8" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="35" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Go &amp; Rust</text>
+    <text x="100" y="22.5" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Core</text>
   </g>
 
-  <!-- AI Systems -->
-  <g transform="translate(592, 4)">
-    <rect width="158" height="36" rx="18" fill="#0B0D11" stroke="#2997FF" stroke-opacity="0.45" stroke-width="1" />
-    <circle cx="18" cy="18" r="4" fill="#2997FF" />
-    <text x="30" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">AI</text>
-    <text x="48" y="22.5" fill="#2997FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Systems &amp; UX</text>
+  <!-- AI Systems & UX -->
+  <g transform="translate(614, 4)">
+    <rect width="156" height="36" rx="18" fill="#0B0D11" stroke="#2997FF" stroke-opacity="0.45" stroke-width="1" />
+    <g transform="translate(13, 10) scale(0.66)">
+      <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="#2997FF" />
+    </g>
+    <text x="35" y="22.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">AI</text>
+    <text x="53" y="22.5" fill="#2997FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Systems &amp; UX</text>
   </g>
 </svg>
