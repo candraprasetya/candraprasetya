@@ -11,8 +11,8 @@
     <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
     <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
   </g>
-  <text x="500" y="152" fill="#FFFFFF" font-family="Outfit, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="600" letter-spacing="-0.02em">Candra Prasetya</text>
-  <text x="500" y="184" fill="#E5E5EA" font-family="Outfit, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500">Principal Product &amp; AI Engineer</text>
-  <text x="500" y="212" fill="#8E8E93" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" letter-spacing="0.16em">SECURITY-FIRST · OPTIMIZED UX · MOBILE · DESKTOP · WEB</text>
-  <text x="500" y="242" fill="#2997FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600">github.com/candraprasetya</text>
+  <text x="500" y="152" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.025em">Candra Prasetya</text>
+  <text x="500" y="184" fill="#E5E5EA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="-0.01em">Principal Product &amp; AI Engineer</text>
+  <text x="500" y="212" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.08em">SECURITY-FIRST · OPTIMIZED UX · MOBILE · DESKTOP · WEB</text>
+  <text x="500" y="242" fill="#2997FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">github.com/candraprasetya</text>
 </svg>
