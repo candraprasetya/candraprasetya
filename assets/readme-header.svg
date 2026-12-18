@@ -20,8 +20,8 @@
   <rect width="1280" height="320" rx="20" fill="url(#gh-glow)" />
   <!-- Natural Gunpla Assembly Blueprint Background -->
   <g stroke="#2997FF" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#gh-bp-mask)">
-    <rect width="1280" height="320" fill="url(#gh-bp-grid)" stroke="none" opacity="0.32" />
-    <g opacity="0.15" stroke-width="1.1">
+    <rect width="1280" height="320" fill="url(#gh-bp-grid)" stroke="none" opacity="0.55" />
+    <g opacity="0.30" stroke-width="1.5">
       <line x1="-20" y1="300" x2="540" y2="20" stroke-dasharray="6 6" />
       <g transform="translate(68, 48)">
         <polyline points="16,36 46,12 76,36" />
