@@ -2855,7 +2855,16 @@
  if (animEls['anim-p-parts-g']) animEls['anim-p-parts-g'].setAttribute('opacity', '0');
  var mSlashT = slashT;
  var mSlashOp = slashOp;
- if (mv === 'p') {
+ var isLoopVar = animState.variant === 'pulse' || animState.variant === 'shimmer';
+ if (isLoopVar) {
+ // Seamless continuous breathing loop for P/P_/P· (zero jump at t=0/t=1)
+ if (mv !== 'r') {
+ var breath = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
+ var lSc = (0.975 + 0.025 * breath).toFixed(4);
+ mSlashT = slashT + ' translate(124,52) scale(' + lSc + ') translate(-124,-52)';
+ if (mv === 'pu') mSlashOp = slashOp * (0.78 + 0.22 * breath);
+ }
+ } else if (mv === 'p') {
  var pFluid = springEval(norm(t, 0.24, 0.76), 130, 14);
  var pSc = (0.86 + 0.14 * pFluid).toFixed(3);
  var pX = (-12 * (1 - pFluid)).toFixed(2);
