@@ -2842,23 +2842,26 @@
  ? 'M 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 119.41 50 H 106 Z'
  : 'M 106 50 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 119.41 50 Z');
  }
+ // Part robot dipanggil secara acak/tak beraturan oleh inti tubuh, lalu mengunci presisi
  var parts = [
- { id: 'im-deck-l', a: 0.00, b: 0.13, ox: -195, oy: 120, rot: -42 },
- { id: 'im-deck-r', a: 0.12, b: 0.25, ox: 35, oy: 165, rot: 28 },
- { id: 'im-lid-v',  a: 0.24, b: 0.37, ox: -210, oy: -25, rot: -48 },
- { id: 'im-lid-c',  a: 0.36, b: 0.49, ox: -165, oy: -155, rot: -65 },
- { id: 'im-lid-t',  a: 0.48, b: 0.61, ox: 20, oy: -175, rot: 36 },
- { id: 'im-slash-b', a: 0.60, b: 0.73, ox: 200, oy: 115, rot: 45 },
- { id: 'im-slash-t', a: 0.72, b: 0.85, ox: 210, oy: -145, rot: -52 }
+ { id: 'im-slash-t', a: 0.04, b: 0.24, ox: 220, oy: -150, rot: -68 },
+ { id: 'im-deck-l',  a: 0.14, b: 0.34, ox: -205, oy: 130, rot: 54 },
+ { id: 'im-lid-c',   a: 0.23, b: 0.43, ox: -175, oy: -165, rot: -75 },
+ { id: 'im-slash-b', a: 0.34, b: 0.54, ox: 195, oy: 125, rot: 62 },
+ { id: 'im-lid-t',   a: 0.44, b: 0.64, ox: 30, oy: -185, rot: -44 },
+ { id: 'im-lid-v',   a: 0.53, b: 0.73, ox: -220, oy: -20, rot: 48 },
+ { id: 'im-deck-r',  a: 0.64, b: 0.84, ox: 50, oy: 175, rot: -38 }
  ];
- parts.forEach(function (pt) {
+ parts.forEach(function (pt, idx) {
  var el = animEls[pt.id];
  if (!el) return;
- var p = springEval(norm(t, pt.a, pt.b), 440, 14);
+ var u = norm(t, pt.a, pt.b);
+ var p = springEval(u, 420, 13);
  var op = easeOutCubic(norm(t, pt.a, pt.a + 0.04));
- var blur = t < (pt.b - 0.03) ? (1 - norm(t, pt.a, pt.b - 0.03)) * 12 : 0;
- var tx = ((1 - p) * pt.ox).toFixed(2);
- var ty = ((1 - p) * pt.oy).toFixed(2);
+ var blur = t < (pt.b - 0.03) ? (1 - norm(t, pt.a, pt.b - 0.03)) * 11 : 0;
+ var wobble = (u > 0 && u < 0.85) ? Math.sin(u * Math.PI * 3 + idx) * 6 * (1 - u) : 0;
+ var tx = ((1 - p) * pt.ox + wobble).toFixed(2);
+ var ty = ((1 - p) * pt.oy - wobble * 0.6).toFixed(2);
  var rt = ((1 - p) * pt.rot).toFixed(2);
  el.setAttribute('opacity', op.toFixed(3));
  el.setAttribute('transform', 'translate(' + tx + ',' + ty + ') rotate(' + rt + ',83,53)');
