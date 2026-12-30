@@ -23,8 +23,13 @@
  <style>
  /* Base UI typography */
  body {
- font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+ font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
  }
+ ::selection { background: #0071E3; color: #FFFFFF; }
+ :focus-visible { outline: 2px solid #0071E3; outline-offset: 2px; }
+ #anim-variant-grid::-webkit-scrollbar { width: 5px; }
+ #anim-variant-grid::-webkit-scrollbar-track { background: transparent; }
+ #anim-variant-grid::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.14); border-radius: 9999px; }
 
  /* Dedicated font helper classes */
  .ff-outfit { font-family: 'Outfit', sans-serif; }
@@ -179,9 +184,20 @@
  <span>Unduh SVG</span>
  </button>
  </div>
+ <!-- Mobile Workspace Tabs -->
+ <nav id="workspace-nav-mobile" class="md:hidden border-t border-black/[0.06] px-4 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-medium text-[#6E6E73]">
+ <button type="button" data-wtab="logotype" onclick="switchWorkspaceTab('logotype')" class="shrink-0 px-3 py-1 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Logotype</button>
+ <button type="button" data-wtab="anatomy" onclick="switchWorkspaceTab('anatomy')" class="shrink-0 px-3 py-1 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Anatomi</button>
+ <button type="button" data-wtab="animations" onclick="switchWorkspaceTab('animations')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D1D1F] text-white font-semibold transition cursor-pointer">
+ <span>Animasi</span>
+ <span class="px-1.5 py-0.5 rounded-full bg-[#0071E3] text-white text-[9px] font-bold leading-none">17</span>
+ </button>
+ <button type="button" data-wtab="brandkit" onclick="switchWorkspaceTab('brandkit')" class="shrink-0 px-3 py-1 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Brand Kit</button>
+ <button type="button" data-wtab="all" onclick="switchWorkspaceTab('all')" class="shrink-0 px-3 py-1 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Semua</button>
+ </nav>
  </header>
 
- <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+ <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col gap-16 sm:gap-20">
 
  <!-- =========================================================
  HERO: INTERACTIVE LOGO & LIVE 6-FONT LOGOTYPE STUDIO
@@ -520,7 +536,7 @@
  Logo Animation Studio
  </h2>
  <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">
- 8 varian gerak deterministik berbasis fisika pegas analitik, pivot engsel <code class=" text-[#0071E3]">(30, 73.5)</code> &amp; kanal <code class=" text-[#0071E3]">26.6°</code>.
+ 17 varian gerak deterministik berbasis fisika pegas analitik, pivot engsel <code class=" text-[#0071E3]">(30, 73.5)</code> &amp; kanal <code class=" text-[#0071E3]">26.6°</code>.
  </p>
  </div>
  <div class="inline-flex items-center gap-2 text-[11px]  text-[#6E6E73] bg-white px-3 py-1.5 rounded-full border border-black/[0.07] self-start sm:self-auto">
@@ -544,9 +560,9 @@
  </div>
 
  <!-- Theme -->
- <div class="flex items-center gap-2">
- <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Tema:</span>
- <div class="inline-flex flex-wrap rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <div class="flex items-center gap-2 max-w-full">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] shrink-0">Tema:</span>
+ <div class="inline-flex max-w-full overflow-x-auto whitespace-nowrap rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
  <button type="button" id="anim-theme-obsidian" onclick="setAnimTheme('obsidian')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Obsidian</button>
  <button type="button" id="anim-theme-obsidian-cobalt" onclick="setAnimTheme('obsidian-cobalt')" class="px-2.5 py-1 rounded-full bg-[#0B0D11] text-white transition cursor-pointer">Dark + Blue</button>
  <button type="button" id="anim-theme-light-mono" onclick="setAnimTheme('light-mono')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Light</button>
@@ -3454,12 +3470,19 @@
  var el = document.getElementById(id);
  if (el) el.style.display = visible.indexOf(id) !== -1 ? '' : 'none';
  });
- var btns = document.querySelectorAll('#workspace-nav button[data-wtab]');
+ var btns = document.querySelectorAll('#workspace-nav button[data-wtab], #workspace-nav-mobile button[data-wtab]');
  btns.forEach(function (btn) {
  var active = btn.getAttribute('data-wtab') === tab;
+ var isMobile = btn.parentElement && btn.parentElement.id === 'workspace-nav-mobile';
+ if (isMobile) {
+ btn.className = active
+ ? 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D1D1F] text-white font-semibold transition cursor-pointer'
+ : 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ } else {
  btn.className = active
  ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] font-semibold transition cursor-pointer'
  : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ }
  });
  window.scrollTo({ top: 0, behavior: 'smooth' });
  }
