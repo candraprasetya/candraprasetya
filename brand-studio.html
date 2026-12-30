@@ -3084,12 +3084,42 @@
  { autoAlpha: 1, scale: 1, rotationX: 0, y: 0, duration: 0.95, ease: 'back.out(1.6)' }
  );
 
- // 2. Diagonal Slash: kinetic slice-in
+ // 2. Tailored GSAP animation per Mark variant (r, P, P_, P·)
+ var mv = window.activeMarkVariant || 'r';
+ if (mv === 'p') {
+ // Mark 2 (P): 3D Gate Swing + Spring Unfold
+ gsap.fromTo(
+ markSlash,
+ { autoAlpha: 0, rotationY: -78, scaleX: 0.65, x: 14, transformOrigin: '0% 50%' },
+ { autoAlpha: 1, rotationY: 0, scaleX: 1, x: 0, duration: 0.9, delay: 0.20, ease: 'back.out(1.7)' }
+ );
+ } else if (mv === 'pu') {
+ // Mark 3 (P_): Terminal Snap + Cursor Blink
+ gsap.fromTo(
+ markSlash,
+ { autoAlpha: 0, y: -28, scaleY: 0.72, transformOrigin: '50% 100%' },
+ {
+ autoAlpha: 1, y: 0, scaleY: 1, duration: 0.65, delay: 0.20, ease: 'power4.out',
+ onComplete: function () {
+ gsap.fromTo(markSlash, { opacity: 0.3 }, { opacity: 1, duration: 0.13, repeat: 3, yoyo: true, ease: 'none' });
+ }
+ }
+ );
+ } else if (mv === 'pd') {
+ // Mark 4 (P·): Elastic Drop + Orbital Lock
+ gsap.fromTo(
+ markSlash,
+ { autoAlpha: 0, scale: 0.35, y: 22, rotation: -22, transformOrigin: '50% 50%' },
+ { autoAlpha: 1, scale: 1, y: 0, rotation: 0, duration: 1.05, delay: 0.22, ease: 'elastic.out(1, 0.45)' }
+ );
+ } else {
+ // Mark 1 (r): Kinetic 26.6 deg Diagonal Slice-in
  gsap.fromTo(
  markSlash,
  { autoAlpha: 0, x: 28, y: -24, scale: 0.85, rotation: 14, transformOrigin: '50% 50%' },
  { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.8, delay: 0.22, ease: 'power3.out' }
  );
+ }
 
  // 3. Wordmark & Descriptor: staggered reveal
  gsap.fromTo(
@@ -3109,7 +3139,7 @@
 
  // 4. Subtle ambient breathing glow on the SVG mark
  gsap.to(markSvg, {
- filter: 'drop-(0 0 18px rgba(41, 151, 255, 0.38))',
+ filter: 'drop-shadow(0 0 18px rgba(41, 151, 255, 0.38))',
  duration: 2.4,
  delay: 1.1,
  repeat: -1,
@@ -3118,6 +3148,7 @@
  });
  };
 
+ window.playHeroIntro = playHeroIntro;
  playHeroIntro();
 
  // Interactive 3D parallax tilt on pointer move
@@ -3235,6 +3266,7 @@
  }
 
  function setMarkVariant(v) {
+ window.activeMarkVariant = v;
  var paths = {
  r: 'M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z',
  p: 'M 86 90 L 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 99.41 90 Z',
@@ -3258,6 +3290,7 @@
  ? 'px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
  : 'px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
  });
+ if (typeof window.playHeroIntro === 'function') window.playHeroIntro();
  }
 
  function setGitHubTheme(theme) {
