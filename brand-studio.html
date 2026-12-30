@@ -714,6 +714,11 @@
  <g id="anim-slash-g">
  <path id="anim-slash-path" d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
  </g>
+ <g id="anim-p-parts-g" opacity="0">
+ <path id="anim-p-stem" d="M 86 90 L 123 16 H 136.41 L 99.41 90 Z" fill="#2997FF" />
+ <path id="anim-p-head" d="M 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 Z" fill="#2997FF" />
+ <path id="anim-p-extra" d="" fill="#2997FF" opacity="0" />
+ </g>
  <g id="anim-full-laptop-g" opacity="0">
  <!-- Full symmetrical laptop deck (kiri-kanan) -->
  <path id="anim-full-deck" d="M 14 76 H 152 A 4 4 0 0 1 156 80 A 10 10 0 0 1 146 90 H 20 A 10 10 0 0 1 10 80 A 4 4 0 0 1 14 76 Z" fill="#FFFFFF" />
@@ -2062,7 +2067,7 @@
  function cacheAnimElements() {
  var ids = [
  'anim-stage', 'anim-lockup', 'anim-spotlight', 'anim-grid-overlay',
- 'anim-deck-g', 'anim-lid-g', 'anim-slash-g', 'anim-full-laptop-g', 'anim-full-deck', 'anim-full-lid',
+ 'anim-deck-g', 'anim-lid-g', 'anim-slash-g', 'anim-p-parts-g', 'anim-p-stem', 'anim-p-head', 'anim-p-extra', 'anim-full-laptop-g', 'anim-full-deck', 'anim-full-lid',
  'anim-deck-path', 'anim-lid-path', 'anim-slash-path',
  'anim-channel-glow', 'anim-channel-laser', 'anim-hinge-ring',
  'anim-stroke-layer', 'anim-stroke-deck', 'anim-stroke-lid', 'anim-stroke-slash', 'anim-pen-dot',
@@ -2298,6 +2303,11 @@
  var t = THEME_CONFIG[animState.theme];
  if (animEls['anim-slash-path'] && t) {
  animEls['anim-slash-path'].setAttribute('fill', id === 'pulse' ? 'url(#anim-pulse-grad)' : t.slashFill);
+ }
+ if (t) {
+ ['anim-p-stem', 'anim-p-head', 'anim-p-extra'].forEach(function (pid) {
+ if (animEls[pid]) animEls[pid].setAttribute('fill', t.slashFill);
+ });
  }
 
  if (animEls['anim-hud-variant']) animEls['anim-hud-variant'].textContent = meta.num + ' · ' + meta.title;
@@ -2801,6 +2811,48 @@
  if (animEls['anim-slash-g']) {
  animEls['anim-slash-g'].style.clipPath = '';
  var mv = window.activeMarkVariant || 'r';
+ var useMultiPartP = mv !== 'r' && (animState.variant === 'origami' || animState.variant === 'assemble' || animState.variant === 'boot' || animState.variant === 'typewriter' || animState.variant === 'pendulum');
+
+ if (useMultiPartP && animEls['anim-p-parts-g']) {
+ animEls['anim-slash-g'].setAttribute('opacity', '0');
+ animEls['anim-p-parts-g'].setAttribute('opacity', '1');
+
+ // Part 1: Garis miring / (Stem) muncul & terlipat lebih dulu (0.34 - 0.60)
+ var stP = springEval(norm(t, 0.34, 0.60), 160, 16);
+ var stOp = easeOutCubic(norm(t, 0.34, 0.44));
+ var stRot = (1 - stP) * 24;
+ var stSy = 0.25 + 0.75 * stP;
+ if (animEls['anim-p-stem']) {
+ animEls['anim-p-stem'].setAttribute('opacity', stOp.toFixed(3));
+ animEls['anim-p-stem'].setAttribute('transform', 'translate(92,88) rotate(' + stRot.toFixed(2) + ') scale(1,' + stSy.toFixed(3) + ') translate(-92,-88)');
+ }
+
+ // Part 2: Kepala P (Bowl) baru terlipat keluar perlahan setelah batang / terbentuk (0.54 - 0.84)
+ var hdP = springEval(norm(t, 0.54, 0.84), 140, 15);
+ var hdOp = easeOutCubic(norm(t, 0.54, 0.64));
+ var hdRot = (1 - hdP) * -28;
+ var hdSc = 0.35 + 0.65 * hdP;
+ if (animEls['anim-p-head']) {
+ animEls['anim-p-head'].setAttribute('opacity', hdOp.toFixed(3));
+ animEls['anim-p-head'].setAttribute('transform', 'translate(123,22) rotate(' + hdRot.toFixed(2) + ') scale(' + hdSc.toFixed(3) + ') translate(-123,-22)');
+ }
+
+ // Part 3: Extra (_ untuk P_ atau · untuk P·) muncul terakhir (0.72 - 0.92)
+ if (animEls['anim-p-extra']) {
+ var exD = mv === 'pu'
+ ? 'M 124 78 H 148 A 4 4 0 0 1 152 82 V 86 A 4 4 0 0 1 148 90 H 118 Z'
+ : (mv === 'pd' ? 'M 152 78 H 156 A 4 4 0 0 1 160 82 V 86 A 4 4 0 0 1 156 90 H 152 A 4 4 0 0 1 148 86 V 82 A 4 4 0 0 1 152 78 Z' : '');
+ animEls['anim-p-extra'].setAttribute('d', exD);
+ if (exD) {
+ var exP = springEval(norm(t, 0.72, 0.92), 180, 15);
+ animEls['anim-p-extra'].setAttribute('opacity', easeOutCubic(norm(t, 0.72, 0.82)).toFixed(3));
+ animEls['anim-p-extra'].setAttribute('transform', 'translate(' + ((1 - exP) * 12).toFixed(2) + ',' + ((1 - exP) * 10).toFixed(2) + ')');
+ } else {
+ animEls['anim-p-extra'].setAttribute('opacity', '0');
+ }
+ }
+ } else {
+ if (animEls['anim-p-parts-g']) animEls['anim-p-parts-g'].setAttribute('opacity', '0');
  var mSlashT = slashT;
  var mSlashOp = slashOp;
  if (mv === 'p') {
@@ -2826,6 +2878,7 @@
  }
  animEls['anim-slash-g'].setAttribute('transform', mSlashT);
  animEls['anim-slash-g'].setAttribute('opacity', mSlashOp.toFixed(3));
+ }
  }
  if (animEls['anim-channel-glow']) animEls['anim-channel-glow'].setAttribute('opacity', chanOp.toFixed(3));
  if (animEls['anim-channel-laser']) animEls['anim-channel-laser'].setAttribute('opacity', laserOp.toFixed(3));
