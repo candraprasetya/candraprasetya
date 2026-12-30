@@ -2843,20 +2843,20 @@
  : 'M 106 50 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 119.41 50 Z');
  }
  var parts = [
- { id: 'im-deck-l', a: 0.04, b: 0.36, ox: -110, oy: 70, rot: -18 },
- { id: 'im-deck-r', a: 0.09, b: 0.41, ox: 20, oy: 95, rot: 12 },
- { id: 'im-lid-v',  a: 0.14, b: 0.46, ox: -120, oy: -10, rot: -22 },
- { id: 'im-lid-c',  a: 0.19, b: 0.51, ox: -95, oy: -90, rot: -35 },
- { id: 'im-lid-t',  a: 0.24, b: 0.56, ox: 10, oy: -105, rot: 16 },
- { id: 'im-slash-b', a: 0.30, b: 0.62, ox: 115, oy: 65, rot: 20 },
- { id: 'im-slash-t', a: 0.36, b: 0.70, ox: 120, oy: -85, rot: -24 }
+ { id: 'im-deck-l', a: 0.04, b: 0.34, ox: -195, oy: 120, rot: -42 },
+ { id: 'im-deck-r', a: 0.09, b: 0.39, ox: 35, oy: 165, rot: 28 },
+ { id: 'im-lid-v',  a: 0.14, b: 0.44, ox: -210, oy: -25, rot: -48 },
+ { id: 'im-lid-c',  a: 0.19, b: 0.49, ox: -165, oy: -155, rot: -65 },
+ { id: 'im-lid-t',  a: 0.24, b: 0.54, ox: 20, oy: -175, rot: 36 },
+ { id: 'im-slash-b', a: 0.30, b: 0.60, ox: 200, oy: 115, rot: 45 },
+ { id: 'im-slash-t', a: 0.36, b: 0.68, ox: 210, oy: -145, rot: -52 }
  ];
  parts.forEach(function (pt) {
  var el = animEls[pt.id];
  if (!el) return;
- var p = springEval(norm(t, pt.a, pt.b), 440, 14);
- var op = easeOutCubic(norm(t, pt.a, pt.a + 0.08));
- var blur = t < (pt.b - 0.10) ? (1 - norm(t, pt.a, pt.b - 0.10)) * 7 : 0;
+ var p = springEval(norm(t, pt.a, pt.b), 520, 12);
+ var op = easeOutCubic(norm(t, pt.a, pt.a + 0.06));
+ var blur = t < (pt.b - 0.08) ? (1 - norm(t, pt.a, pt.b - 0.08)) * 12 : 0;
  var tx = ((1 - p) * pt.ox).toFixed(2);
  var ty = ((1 - p) * pt.oy).toFixed(2);
  var rt = ((1 - p) * pt.rot).toFixed(2);
@@ -2866,11 +2866,23 @@
  });
  }
 
- var arcSurge = Math.sin(norm(t, 0.56, 0.84) * Math.PI);
+ // Impact Camera Shake + Scale Punch saat armor mengunci (0.52 - 0.78)
+ var imShakePhase = norm(t, 0.52, 0.78);
+ if (imShakePhase > 0 && imShakePhase < 1 && animEls['anim-svg']) {
+ var decay = 1 - imShakePhase;
+ var sx = (Math.sin(t * 150) * 3.8 * decay).toFixed(2);
+ var sy = (Math.cos(t * 170) * 2.6 * decay).toFixed(2);
+ var spunch = (1 + 0.06 * Math.sin(imShakePhase * Math.PI) * decay).toFixed(4);
+ animEls['anim-svg'].style.transform = 'translate(' + sx + 'px,' + sy + 'px) scale(' + spunch + ')';
+ } else if (animEls['anim-svg']) {
+ animEls['anim-svg'].style.transform = '';
+ }
+
+ var arcSurge = Math.sin(norm(t, 0.52, 0.84) * Math.PI);
  chanOp = arcSurge;
  laserOp = arcSurge;
- ringR = 4 + norm(t, 0.36, 0.78) * 24;
- ringOp = Math.sin(norm(t, 0.36, 0.78) * Math.PI) * 0.95;
+ ringR = 4 + norm(t, 0.34, 0.80) * 34;
+ ringOp = Math.sin(norm(t, 0.34, 0.80) * Math.PI);
 
  animateChars(0.60, 0.94, 'cipher');
  descOp = easeOutCubic(norm(t, 0.74, 0.98));
