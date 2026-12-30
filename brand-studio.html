@@ -864,6 +864,7 @@
           <button type="button" id="vcard-pendulum" onclick="selectAnimVariant('pendulum')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">15 · Newton Cradle</button>
           <button type="button" id="vcard-liquid" onclick="selectAnimVariant('liquid')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">16 · Liquid Merge</button>
           <button type="button" id="vcard-glitch" onclick="selectAnimVariant('glitch')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">17 · Quantum Glitch</button>
+          <button type="button" id="vcard-ironman" onclick="selectAnimVariant('ironman')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">18 · Iron Man</button>
         </div>
         <p id="anim-active-desc" class="text-xs text-[#6E6E73] bg-white rounded-2xl border border-black/[0.07] px-3.5 py-2.5">01 · Hinge Boot Reveal (2.4s)</p>
       </div>
@@ -1940,6 +1941,11 @@
  id: 'glitch', num: '17', title: 'Quantum Phase Teleport', duration: 2.4, defaultLoop: false,
  tracks: { deck: [0, 44], lid: [6, 50], slash: [14, 58], type: [48, 94] },
  phases: [{ t: 0, label: 'Phase Shift' }, { t: 0.24, label: 'Quantum Jitter' }, { t: 0.52, label: 'Zero-Jitter Lock' }, { t: 0.74, label: 'Type Sync' }]
+ },
+ ironman: {
+ id: 'ironman', num: '18', title: 'Iron Man Suit-Up', duration: 2.8, defaultLoop: false,
+ tracks: { deck: [8, 42], lid: [22, 58], slash: [40, 72], type: [60, 96] },
+ phases: [{ t: 0, label: 'HUD Scan' }, { t: 0.16, label: 'Armor Clamp' }, { t: 0.42, label: 'Faceplate Lock' }, { t: 0.68, label: 'Arc Reactor' }]
  }
  };
 
@@ -2804,6 +2810,34 @@
 
  animateChars(0.48, 0.90, 'cipher');
  descOp = easeOutCubic(norm(t, 0.72, 0.94));
+ } else if (animState.variant === 'ironman') {
+ var hudScan = norm(t, 0.0, 0.34);
+ scanOp = Math.sin(hudScan * Math.PI) * 0.9;
+ scanX = 6 + hudScan * 156;
+ cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.68) * Math.PI) * 0.85);
+
+ var imDeck = springEval(norm(t, 0.08, 0.42), 340, 22);
+ deckOp = easeOutCubic(norm(t, 0.08, 0.20));
+ deckT = 'translate(0,' + ((1 - imDeck) * 38).toFixed(2) + ')';
+
+ var imLid = springEval(norm(t, 0.22, 0.58), 320, 21);
+ var imLidRot = (1 - imLid) * -48;
+ lidDeg = imLidRot;
+ lidOp = easeOutCubic(norm(t, 0.22, 0.34));
+ lidT = 'translate(0,' + ((1 - imLid) * -22).toFixed(2) + ') rotate(' + imLidRot.toFixed(2) + ',30,73.5)';
+
+ var imSlash = springEval(norm(t, 0.40, 0.72), 360, 22);
+ slashOp = easeOutCubic(norm(t, 0.40, 0.50));
+ slashT = 'translate(' + ((1 - imSlash) * 46).toFixed(2) + ',' + ((1 - imSlash) * -23).toFixed(2) + ')';
+
+ var arcSurge = Math.sin(norm(t, 0.54, 0.82) * Math.PI);
+ chanOp = arcSurge * 0.95;
+ laserOp = arcSurge;
+ ringR = 4 + norm(t, 0.20, 0.76) * 20;
+ ringOp = Math.sin(norm(t, 0.20, 0.76) * Math.PI) * 0.9;
+
+ animateChars(0.60, 0.94, 'cipher');
+ descOp = easeOutCubic(norm(t, 0.76, 0.98));
  }
 
  /* Apply SVG Attributes */
@@ -2821,7 +2855,7 @@
  if (animEls['anim-slash-g']) {
  animEls['anim-slash-g'].style.clipPath = '';
  var mv = window.activeMarkVariant || 'r';
- var useMultiPartP = mv !== 'r' && (animState.variant === 'origami' || animState.variant === 'assemble' || animState.variant === 'boot' || animState.variant === 'typewriter' || animState.variant === 'pendulum');
+ var useMultiPartP = mv !== 'r' && (animState.variant === 'origami' || animState.variant === 'assemble' || animState.variant === 'boot' || animState.variant === 'typewriter' || animState.variant === 'pendulum' || animState.variant === 'ironman');
 
  if (useMultiPartP && animEls['anim-p-parts-g']) {
  animEls['anim-slash-g'].setAttribute('opacity', '0');
@@ -3289,7 +3323,7 @@
  function filterAnimPresets(cat) {
  var map = {
  physics: ['boot', 'magnetic', 'assemble', 'origami', 'orbit', 'typewriter', 'pendulum', 'liquid'],
- energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch'],
+ energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch', 'ironman'],
  minimal: ['blueprint', 'pulse', 'minimal', 'shimmer']
  };
  var allowed = map[cat] || null;
