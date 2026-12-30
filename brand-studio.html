@@ -720,6 +720,15 @@
  <path id="anim-p-head" d="M 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 Z" fill="#2997FF" />
  <path id="anim-p-extra" d="" fill="#2997FF" opacity="0" />
  </g>
+ <g id="anim-iron-parts-g" opacity="0">
+ <path id="im-deck-l" d="M 44 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 44 Z" fill="#FFFFFF" />
+ <path id="im-deck-r" d="M 44 76 H 84 L 77 90 H 44 Z" fill="#FFFFFF" />
+ <path id="im-lid-v" d="M 24 44 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 44 Z" fill="#FFFFFF" />
+ <path id="im-lid-c" d="M 62 16 H 42 A 18 18 0 0 0 24 34 V 44 H 36 V 34 A 6 6 0 0 1 42 28 H 62 Z" fill="#FFFFFF" />
+ <path id="im-lid-t" d="M 62 16 H 114 L 108 28 H 62 Z" fill="#FFFFFF" />
+ <path id="im-slash-b" d="M 86 90 L 106 50 H 119.41 L 99.41 90 Z" fill="#2997FF" />
+ <path id="im-slash-t" d="M 106 50 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 119.41 50 Z" fill="#2997FF" />
+ </g>
  <g id="anim-full-laptop-g" opacity="0">
  <!-- Full symmetrical laptop deck (kiri-kanan) -->
  <path id="anim-full-deck" d="M 14 76 H 152 A 4 4 0 0 1 156 80 A 10 10 0 0 1 146 90 H 20 A 10 10 0 0 1 10 80 A 4 4 0 0 1 14 76 Z" fill="#FFFFFF" />
@@ -2074,7 +2083,7 @@
  function cacheAnimElements() {
  var ids = [
  'anim-stage', 'anim-lockup', 'anim-spotlight', 'anim-grid-overlay',
- 'anim-deck-g', 'anim-lid-g', 'anim-slash-g', 'anim-p-parts-g', 'anim-p-stem', 'anim-p-head', 'anim-p-extra', 'anim-full-laptop-g', 'anim-full-deck', 'anim-full-lid',
+ 'anim-deck-g', 'anim-lid-g', 'anim-slash-g', 'anim-p-parts-g', 'anim-p-stem', 'anim-p-head', 'anim-p-extra', 'anim-iron-parts-g', 'im-deck-l', 'im-deck-r', 'im-lid-v', 'im-lid-c', 'im-lid-t', 'im-slash-b', 'im-slash-t', 'anim-full-laptop-g', 'anim-full-deck', 'anim-full-lid',
  'anim-deck-path', 'anim-lid-path', 'anim-slash-path',
  'anim-channel-glow', 'anim-channel-laser', 'anim-hinge-ring',
  'anim-stroke-layer', 'anim-stroke-deck', 'anim-stroke-lid', 'anim-stroke-slash', 'anim-pen-dot',
@@ -2312,8 +2321,11 @@
  animEls['anim-slash-path'].setAttribute('fill', id === 'pulse' ? 'url(#anim-pulse-grad)' : t.slashFill);
  }
  if (t) {
- ['anim-p-stem', 'anim-p-head', 'anim-p-extra'].forEach(function (pid) {
+ ['anim-p-stem', 'anim-p-head', 'anim-p-extra', 'im-slash-b', 'im-slash-t'].forEach(function (pid) {
  if (animEls[pid]) animEls[pid].setAttribute('fill', t.slashFill);
+ });
+ ['im-deck-l', 'im-deck-r', 'im-lid-v', 'im-lid-c', 'im-lid-t'].forEach(function (pid) {
+ if (animEls[pid]) animEls[pid].setAttribute('fill', t.cFill);
  });
  }
 
@@ -2811,49 +2823,62 @@
  animateChars(0.48, 0.90, 'cipher');
  descOp = easeOutCubic(norm(t, 0.72, 0.94));
  } else if (animState.variant === 'ironman') {
- // 1. HUD Scanline & Arc Reactor Targeting (0.00 - 0.26)
  var hudScan = norm(t, 0.0, 0.28);
  scanOp = Math.sin(hudScan * Math.PI) * 0.9;
  scanX = 6 + hudScan * 156;
  cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.65) * Math.PI) * 0.75);
 
- // 2. Armor Pieces fly in at high speed (motion blur) -> crash & rebound slightly (underdamped spring)
- var imDeck = springEval(norm(t, 0.06, 0.34), 420, 14);
- var deckBlur = t < 0.22 ? (1 - norm(t, 0.06, 0.22)) * 7 : 0;
- deckOp = easeOutCubic(norm(t, 0.06, 0.14));
- var lidImpactKick = Math.sin(norm(t, 0.38, 0.54) * Math.PI) * 3.2;
- deckT = 'translate(' + ((1 - imDeck) * -90).toFixed(2) + ',' + ((1 - imDeck) * 70 + lidImpactKick).toFixed(2) + ')';
+ // Sembunyikan solid layer selama part kecil sedang terbang merakit (t < 0.76)
+ var isAssembled = t >= 0.76;
+ deckOp = isAssembled ? 1 : 0;
+ lidOp = isAssembled ? 1 : 0;
+ slashOp = isAssembled ? 1 : 0;
 
- var imLid = springEval(norm(t, 0.20, 0.48), 440, 14);
- var lidBlur = t < 0.36 ? (1 - norm(t, 0.20, 0.36)) * 8 : 0;
- var imLidRot = (1 - imLid) * -65;
- lidDeg = imLidRot;
- lidOp = easeOutCubic(norm(t, 0.20, 0.28));
- lidT = 'translate(' + ((1 - imLid) * -75).toFixed(2) + ',' + ((1 - imLid) * -95 + lidImpactKick).toFixed(2) + ') rotate(' + imLidRot.toFixed(2) + ',30,73.5)';
+ if (animEls['anim-iron-parts-g']) {
+ animEls['anim-iron-parts-g'].setAttribute('opacity', isAssembled ? '0' : '1');
+ var mvIm = window.activeMarkVariant || 'r';
+ if (animEls['im-slash-t']) {
+ animEls['im-slash-t'].setAttribute('d', mvIm !== 'r'
+ ? 'M 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 119.41 50 H 106 Z'
+ : 'M 106 50 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 119.41 50 Z');
+ }
+ var parts = [
+ { id: 'im-deck-l', a: 0.04, b: 0.36, ox: -110, oy: 70, rot: -18 },
+ { id: 'im-deck-r', a: 0.09, b: 0.41, ox: 20, oy: 95, rot: 12 },
+ { id: 'im-lid-v',  a: 0.14, b: 0.46, ox: -120, oy: -10, rot: -22 },
+ { id: 'im-lid-c',  a: 0.19, b: 0.51, ox: -95, oy: -90, rot: -35 },
+ { id: 'im-lid-t',  a: 0.24, b: 0.56, ox: 10, oy: -105, rot: 16 },
+ { id: 'im-slash-b', a: 0.30, b: 0.62, ox: 115, oy: 65, rot: 20 },
+ { id: 'im-slash-t', a: 0.36, b: 0.70, ox: 120, oy: -85, rot: -24 }
+ ];
+ parts.forEach(function (pt) {
+ var el = animEls[pt.id];
+ if (!el) return;
+ var p = springEval(norm(t, pt.a, pt.b), 440, 14);
+ var op = easeOutCubic(norm(t, pt.a, pt.a + 0.08));
+ var blur = t < (pt.b - 0.10) ? (1 - norm(t, pt.a, pt.b - 0.10)) * 7 : 0;
+ var tx = ((1 - p) * pt.ox).toFixed(2);
+ var ty = ((1 - p) * pt.oy).toFixed(2);
+ var rt = ((1 - p) * pt.rot).toFixed(2);
+ el.setAttribute('opacity', op.toFixed(3));
+ el.setAttribute('transform', 'translate(' + tx + ',' + ty + ') rotate(' + rt + ',83,53)');
+ el.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
+ });
+ }
 
- var imSlash = springEval(norm(t, 0.36, 0.64), 460, 13);
- var slashBlur = t < 0.52 ? (1 - norm(t, 0.36, 0.52)) * 8 : 0;
- slashOp = easeOutCubic(norm(t, 0.36, 0.44));
- slashT = 'translate(' + ((1 - imSlash) * 110).toFixed(2) + ',' + ((1 - imSlash) * -55).toFixed(2) + ')';
-
- if (animEls['anim-deck-g']) animEls['anim-deck-g'].style.filter = deckBlur > 0.2 ? 'blur(' + deckBlur.toFixed(1) + 'px)' : '';
- if (animEls['anim-lid-g']) animEls['anim-lid-g'].style.filter = lidBlur > 0.2 ? 'blur(' + lidBlur.toFixed(1) + 'px)' : '';
- if (animEls['anim-slash-g']) animEls['anim-slash-g'].style.filter = slashBlur > 0.2 ? 'blur(' + slashBlur.toFixed(1) + 'px)' : '';
-
- // 3. Arc Reactor Shockwave on Crash/Lock
- var arcSurge = Math.sin(norm(t, 0.48, 0.78) * Math.PI);
+ var arcSurge = Math.sin(norm(t, 0.56, 0.84) * Math.PI);
  chanOp = arcSurge;
  laserOp = arcSurge;
- ringR = 4 + norm(t, 0.36, 0.74) * 24;
- ringOp = Math.sin(norm(t, 0.36, 0.74) * Math.PI) * 0.95;
+ ringR = 4 + norm(t, 0.36, 0.78) * 24;
+ ringOp = Math.sin(norm(t, 0.36, 0.78) * Math.PI) * 0.95;
 
- // 4. Jarvis HUD Wordmark Decrypt
- animateChars(0.58, 0.94, 'cipher');
+ animateChars(0.60, 0.94, 'cipher');
  descOp = easeOutCubic(norm(t, 0.74, 0.98));
  }
 
  /* Apply SVG Attributes */
  if (animState.variant !== 'ironman') {
+ if (animEls['anim-iron-parts-g']) animEls['anim-iron-parts-g'].setAttribute('opacity', '0');
  if (animEls['anim-deck-g']) animEls['anim-deck-g'].style.filter = '';
  if (animEls['anim-lid-g']) animEls['anim-lid-g'].style.filter = '';
  if (animEls['anim-slash-g']) animEls['anim-slash-g'].style.filter = '';
