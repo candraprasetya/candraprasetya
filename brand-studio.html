@@ -3087,30 +3087,35 @@
  // 2. Tailored GSAP animation per Mark variant (r, P, P_, P·)
  var mv = window.activeMarkVariant || 'r';
  if (mv === 'p') {
- // Mark 2 (P): 3D Gate Swing + Spring Unfold
+ // Mark 2 (P): Intuitive 26.6 deg stem rise -> bowl unfold outward
  gsap.fromTo(
  markSlash,
- { autoAlpha: 0, rotationY: -78, scaleX: 0.65, x: 14, transformOrigin: '0% 50%' },
- { autoAlpha: 1, rotationY: 0, scaleX: 1, x: 0, duration: 0.9, delay: 0.20, ease: 'back.out(1.7)' }
+ { autoAlpha: 0, x: -18, y: 36, clipPath: 'inset(0 68% 0 0)' },
+ {
+ autoAlpha: 1, x: 0, y: 0, duration: 0.45, delay: 0.18, ease: 'power3.out',
+ onComplete: function () {
+ gsap.to(markSlash, { clipPath: 'inset(0 0% 0 0)', duration: 0.52, ease: 'back.out(1.4)', clearProps: 'clipPath' });
+ }
+ }
  );
  } else if (mv === 'pu') {
- // Mark 3 (P_): Terminal Snap + Cursor Blink
+ // Mark 3 (P_): 26.6 deg rise + Terminal Cursor Blink
  gsap.fromTo(
  markSlash,
- { autoAlpha: 0, y: -28, scaleY: 0.72, transformOrigin: '50% 100%' },
+ { autoAlpha: 0, x: -14, y: 28, clipPath: 'inset(0 58% 0 0)' },
  {
- autoAlpha: 1, y: 0, scaleY: 1, duration: 0.65, delay: 0.20, ease: 'power4.out',
+ autoAlpha: 1, x: 0, y: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.68, delay: 0.18, ease: 'power4.out', clearProps: 'clipPath',
  onComplete: function () {
  gsap.fromTo(markSlash, { opacity: 0.3 }, { opacity: 1, duration: 0.13, repeat: 3, yoyo: true, ease: 'none' });
  }
  }
  );
  } else if (mv === 'pd') {
- // Mark 4 (P·): Elastic Drop + Orbital Lock
+ // Mark 4 (P·): 26.6 deg rise + Elastic Orbital Node Lock
  gsap.fromTo(
  markSlash,
- { autoAlpha: 0, scale: 0.35, y: 22, rotation: -22, transformOrigin: '50% 50%' },
- { autoAlpha: 1, scale: 1, y: 0, rotation: 0, duration: 1.05, delay: 0.22, ease: 'elastic.out(1, 0.45)' }
+ { autoAlpha: 0, x: -14, y: 28, scale: 0.72, transformOrigin: '20% 80%' },
+ { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.95, delay: 0.18, ease: 'elastic.out(1, 0.5)' }
  );
  } else {
  // Mark 1 (r): Kinetic 26.6 deg Diagonal Slice-in
