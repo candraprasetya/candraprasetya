@@ -1,0 +1,3471 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Candra Prasetya — Brand Identity &amp; Logotype Studio</title>
+
+ <!-- Tailwind CSS -->
+ <script src="https://cdn.tailwindcss.com"></script>
+
+ <!-- GSAP Core -->
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+ <!-- Google Fonts: 6 Distinct Clean Logotype Families + Inter UI -->
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+ <link
+ href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+ rel="stylesheet"
+ />
+
+ <style>
+ /* Base UI typography */
+ body {
+ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+ }
+
+ /* Dedicated font helper classes */
+ .ff-outfit { font-family: 'Outfit', sans-serif; }
+ .ff-manrope { font-family: 'Manrope', sans-serif; }
+ .ff-space { font-family: 'Space Grotesk', sans-serif; }
+ .ff-syne { font-family: 'Syne', sans-serif; }
+ .ff-chakra { font-family: 'Chakra Petch', sans-serif; }
+ . { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+ /* Blueprint grid background for Anatomy section */
+ .blueprint-grid {
+ background-color: #FFFFFF;
+ background-image:
+ linear-gradient(to right, rgba(0, 113, 227, 0.06) 1px, transparent 1px),
+ linear-gradient(to bottom, rgba(0, 113, 227, 0.06) 1px, transparent 1px);
+ background-size: 20px 20px;
+ }
+
+ /* Stage dot grid for CAD Guides */
+ .stage-dot-dark {
+ background-image: radial-gradient(rgba(41, 151, 255, 0.22) 1px, transparent 1px);
+ background-size: 20px 20px;
+ }
+ .stage-dot-light {
+ background-image: radial-gradient(rgba(0, 113, 227, 0.16) 1px, transparent 1px);
+ background-size: 20px 20px;
+ }
+
+ /* Smooth transitions for interactive anatomy highlights */
+ .anat-dim {
+ opacity: 0.16;
+ transition: opacity 0.25s ease;
+ }
+ .anat-focus {
+ opacity: 1;
+ transition: opacity 0.25s ease;
+ }
+
+ /* Per-character kinetic wordmark masking */
+ .char-wrap {
+ display: inline-block;
+ overflow: hidden;
+ vertical-align: bottom;
+ line-height: 1.15;
+ }
+ .char-inner {
+ display: inline-block;
+ will-change: transform, opacity;
+ }
+
+ /* 3D Perspective stage */
+ .anim-stage-3d {
+ perspective: 1100px;
+ }
+ .anim-lockup-3d {
+ transform-style: preserve-3d;
+ will-change: transform;
+ }
+
+ /* Custom transparent range scrubber overlaid on 4-track timeline */
+ input.timeline-scrubber {
+ -webkit-appearance: none;
+ appearance: none;
+ background: transparent;
+ cursor: pointer;
+ }
+ input.timeline-scrubber:focus {
+ outline: none;
+ }
+ input.timeline-scrubber::-webkit-slider-thumb {
+ -webkit-appearance: none;
+ appearance: none;
+ width: 14px;
+ height: 14px;
+ border-radius: 9999px;
+ background: #2997FF;
+ border: 2px solid #FFFFFF;
+ box-: 0 0 10px rgba(41, 151, 255, 0.7);
+ }
+ input.timeline-scrubber::-moz-range-thumb {
+ width: 14px;
+ height: 14px;
+ border-radius: 9999px;
+ background: #2997FF;
+ border: 2px solid #FFFFFF;
+ box-: 0 0 10px rgba(41, 151, 255, 0.7);
+ }
+
+ /* Toast animation */
+ #toast {
+ transition: opacity 0.25s ease, transform 0.25s ease;
+ }
+ </style>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#0071E3] selection:text-white overflow-x-hidden">
+
+ <!-- Toast Notification (Never uses alert() or confirm()) -->
+ <div
+ id="toast"
+ role="status"
+ aria-live="polite"
+ class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 bg-[#1D1D1F] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full border border-white/10 flex items-center gap-2"
+ >
+ <span class="w-2 h-2 rounded-full bg-[#2997FF]"></span>
+ <span id="toast-msg">Tersalin</span>
+ </div>
+
+ <!-- =========================================================
+ STICKY HEADER NAVIGATION
+ ========================================================= -->
+ <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-black/[0.06]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+ <!-- Live Brand Mark + Active Wordmark -->
+ <a href="#hero" class="flex items-center gap-3 group min-w-0">
+ <svg class="h-6 w-auto shrink-0" viewBox="6 12 154 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ <div class="min-w-0">
+ <div class="live-wordmark text-base sm:text-lg text-[#1D1D1F] leading-none truncate" data-scale="nav">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="text-[10px] text-[#6E6E73] font-medium tracking-wide mt-0.5 hidden sm:block">
+ Brand Guidelines · Hinged Rounded Laptop-C / 1.97:1
+ </div>
+ </div>
+ </a>
+
+ <!-- Workspace Mode Tabs -->
+ <nav id="workspace-nav" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-black/[0.04] border border-black/[0.06] text-xs font-medium text-[#6E6E73]">
+ <button type="button" data-wtab="logotype" onclick="switchWorkspaceTab('logotype')" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Logotype</button>
+ <button type="button" data-wtab="anatomy" onclick="switchWorkspaceTab('anatomy')" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Anatomi</button>
+ <button type="button" data-wtab="animations" onclick="switchWorkspaceTab('animations')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] font-semibold transition cursor-pointer">
+ <span>Animasi</span>
+ <span class="px-1.5 py-0.5 rounded-full bg-[#0071E3] text-white text-[9px] font-bold tracking-wider leading-none">17</span>
+ </button>
+ <button type="button" data-wtab="brandkit" onclick="switchWorkspaceTab('brandkit')" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Brand Kit</button>
+ <button type="button" data-wtab="all" onclick="switchWorkspaceTab('all')" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] transition cursor-pointer">Semua</button>
+ </nav>
+
+ <!-- Quick Download Primary SVG -->
+ <button
+ type="button"
+ onclick="downloadBrandSVG('horizontal-full', state.theme)"
+ class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-xs font-semibold transition cursor-pointer"
+ >
+ <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+ <polyline points="7 10 12 15 17 10" />
+ <line x1="12" y1="15" x2="12" y2="3" />
+ </svg>
+ <span>Unduh SVG</span>
+ </button>
+ </div>
+ </header>
+
+ <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+ <!-- =========================================================
+ HERO: INTERACTIVE LOGO & LIVE 6-FONT LOGOTYPE STUDIO
+ ========================================================= -->
+ <section id="hero" class="space-y-5">
+ <!-- Control Toolbar -->
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+ <div class="flex flex-wrap items-center gap-3">
+ <!-- Layout Variant Switcher -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Format:</span>
+ <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="var-btn-full" onclick="setHeroVariant('full')" class="px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Full</button>
+ <button type="button" id="var-btn-clean" onclick="setHeroVariant('clean')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Clean</button>
+ <button type="button" id="var-btn-icon" onclick="setHeroVariant('icon')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Icon</button>
+ </div>
+ </div>
+
+ <!-- Style / Weight Switcher -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Gaya Teks:</span>
+ <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="style-btn-clean" onclick="setLogotypeStyle('clean')" class="px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Clean</button>
+ <button type="button" id="style-btn-dual" onclick="setLogotypeStyle('dual')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Dual Weight</button>
+ <button type="button" id="style-btn-caps" onclick="setLogotypeStyle('caps')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Caps Wide</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Colorway Theme Switcher -->
+ <div class="flex flex-wrap items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Warna:</span>
+ <div class="inline-flex flex-wrap rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="theme-btn-obsidian" onclick="setHeroTheme('obsidian')" class="px-3 py-1.5 rounded-full bg-[#0B0D11] text-white transition cursor-pointer">Obsidian</button>
+ <button type="button" id="theme-btn-obsidian-cobalt" onclick="setHeroTheme('obsidian-cobalt')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Dark + Blue</button>
+ <button type="button" id="theme-btn-light-mono" onclick="setHeroTheme('light-mono')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Light</button>
+ <button type="button" id="theme-btn-light-cobalt" onclick="setHeroTheme('light-cobalt')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Light + Blue</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Main Hero Presentation Stage -->
+ <div
+ id="hero-stage"
+ class="relative overflow-hidden rounded-[32px] bg-[#0B0D11] border border-black/[0.08] px-6 sm:px-12 py-12 sm:py-16 flex flex-col items-center justify-center transition-colors duration-300"
+ >
+ <div id="hero-glow-1" class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#0071E3]/15 blur-3xl"></div>
+ <div id="hero-glow-2" class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#2997FF]/10 blur-3xl"></div>
+
+ <div
+ id="hero-status-pill"
+ class="relative z-10 mb-8 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.07] border border-white/10 text-white/85"
+ >
+ <span class="w-2 h-2 rounded-full bg-[#2997FF]"></span>
+ <span>Aktif:</span>
+ <strong id="hero-active-font-label" class="text-white">Outfit · Clean</strong>
+ </div>
+
+ <!-- LIVE HERO LOCKUP -->
+ <div id="hero-lockup" class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 max-w-full">
+ <svg
+ id="hero-mark-svg"
+ class="h-14 sm:h-[72px] w-auto shrink-0 transition-all duration-300"
+ viewBox="6 12 154 82"
+ fill="none"
+ xmlns="http://www.w3.org/2000/svg"
+ role="img"
+ aria-label="Candra Prasetya Rounded Laptop-C Monogram"
+ >
+ <path
+ id="hero-mark-c"
+ d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z"
+ fill="#FFFFFF"
+ />
+ <path
+ id="hero-mark-slash"
+ d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z"
+ fill="#FFFFFF"
+ />
+ </svg>
+
+ <div id="hero-text-group" class="flex flex-col items-center sm:items-start text-center sm:text-left">
+ <div
+ id="hero-wordmark"
+ class="live-wordmark text-3xl sm:text-5xl md:text-[54px] leading-[1.08] text-white transition-all duration-200 whitespace-nowrap"
+ data-scale="hero"
+ >
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div
+ id="hero-descriptor"
+ class="live-descriptor mt-2 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.26em] text-[#8E8E93]"
+ >
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ </div>
+
+ <!-- 6-FONT INTERACTIVE SELECTOR -->
+ <div class="relative z-10 mt-10 sm:mt-12 w-full max-w-5xl">
+ <div id="font-grid-label" class="text-[11px] font-semibold uppercase tracking-widest text-white/50 text-center mb-3">
+ Klik salah satu font di bawah untuk langsung mengganti seluruh Brand Kit, Animasi &amp; file SVG:
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+ <button type="button" id="font-card-outfit" onclick="setLogotypeFont('outfit')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">01 · Geometric Clean</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Outfit</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class="ff-outfit text-lg font-medium tracking-[-0.02em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+
+ <button type="button" id="font-card-manrope" onclick="setLogotypeFont('manrope')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">02 · Ultra-Clean Swiss</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Manrope</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class="ff-manrope text-lg font-semibold tracking-[-0.03em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+
+ <button type="button" id="font-card-space" onclick="setLogotypeFont('space')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">03 · Architectural Tech</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Space Grotesk</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class="ff-space text-lg font-semibold tracking-[-0.03em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+
+ <button type="button" id="font-card-syne" onclick="setLogotypeFont('syne')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">04 · Wide Design Studio</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Syne</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class="ff-syne text-base font-bold tracking-[-0.02em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+
+ <button type="button" id="font-card-chakra" onclick="setLogotypeFont('chakra')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">05 · Angular 26.6° Match</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Chakra Petch</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class="ff-chakra text-lg font-semibold tracking-[-0.01em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+
+ <button type="button" id="font-card-mono" onclick="setLogotypeFont('mono')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">06 · Security / Engineer</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">JetBrains Mono</span>
+ </div>
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <span class=" text-sm font-semibold tracking-[-0.03em] truncate">Candra Prasetya</span>
+ </div>
+ </button>
+ </div>
+ </div>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 01 · ANATOMY & GEOMETRIC BLUEPRINT
+ ========================================================= -->
+ <section id="anatomy" class="space-y-6">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">01 · Anatomi &amp; Konstruksi Vektor</span>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Hinged Rounded Laptop-C · Presisi 26.6° (1.97:1)
+ </h2>
+ </div>
+
+ <div class="inline-flex flex-wrap rounded-full bg-white border border-black/[0.08] p-1 text-xs font-semibold ">
+ <button type="button" id="anat-btn-all" onclick="setAnatomyFocus('all')" class="px-3 py-1.5 rounded-full bg-[#1D1D1F] text-white transition cursor-pointer">Semua</button>
+ <button type="button" id="anat-btn-c" onclick="setAnatomyFocus('c')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Laptop-C</button>
+ <button type="button" id="anat-btn-slash" onclick="setAnatomyFocus('slash')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Elemen /</button>
+ <button type="button" id="anat-btn-gap" onclick="setAnatomyFocus('gap')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Kanal 8.0u</button>
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+ <div class="lg:col-span-8 blueprint-grid rounded-[28px] border border-black/[0.08] p-6 sm:p-10 flex items-center justify-center">
+ <svg class="w-full max-w-[600px] h-auto" viewBox="-12 -10 206 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomi Geometris Logo Hinged Rounded Laptop-C Candra Prasetya">
+ <line x1="6" y1="16" x2="172" y2="16" stroke="#0071E3" stroke-opacity="0.45" stroke-width="0.65" stroke-dasharray="3 2.5" />
+ <line x1="6" y1="28" x2="172" y2="28" stroke="#8E8E93" stroke-opacity="0.45" stroke-width="0.65" stroke-dasharray="3 2.5" />
+ <line x1="6" y1="71" x2="172" y2="71" stroke="#0071E3" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <line x1="6" y1="76" x2="172" y2="76" stroke="#0071E3" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <line x1="6" y1="90" x2="172" y2="90" stroke="#0071E3" stroke-opacity="0.45" stroke-width="0.65" stroke-dasharray="3 2.5" />
+
+ <line x1="10" y1="12" x2="10" y2="96" stroke="#0071E3" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <line x1="24" y1="12" x2="24" y2="96" stroke="#8E8E93" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="2.5 2" />
+
+ <line x1="10" y1="3" x2="156" y2="3" stroke="#0071E3" stroke-width="0.8" />
+ <line x1="10" y1="0" x2="10" y2="6" stroke="#0071E3" stroke-width="0.8" />
+ <line x1="156" y1="0" x2="156" y2="6" stroke="#0071E3" stroke-width="0.8" />
+ <rect x="47" y="-3" width="72" height="11" rx="5.5" fill="#E8F3FF" />
+ <text x="83" y="4.5" text-anchor="middle" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="5.2" font-weight="600">146.0u WIDE (1.97:1)</text>
+
+ <line x1="2" y1="16" x2="2" y2="90" stroke="#6E6E73" stroke-width="0.75" />
+ <line x1="-1" y1="16" x2="5" y2="16" stroke="#6E6E73" stroke-width="0.75" />
+ <line x1="-1" y1="90" x2="5" y2="90" stroke="#6E6E73" stroke-width="0.75" />
+ <text x="-4" y="53" text-anchor="middle" fill="#6E6E73" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="5" font-weight="500" transform="rotate(-90 -4 53)">74u HEIGHT</text>
+
+ <g opacity="0.75">
+ <circle cx="42" cy="34" r="18" stroke="#8E8E93" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <circle cx="42" cy="34" r="6" stroke="#8E8E93" stroke-width="0.6" stroke-dasharray="2 1.8" />
+ <circle cx="42" cy="34" r="1.2" fill="#8E8E93" />
+ <circle cx="20" cy="80" r="10" stroke="#8E8E93" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <circle cx="20" cy="80" r="1.2" fill="#8E8E93" />
+ <circle cx="134.12" cy="34" r="18" stroke="#0071E3" stroke-opacity="0.65" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <circle cx="134.12" cy="34" r="6" stroke="#0071E3" stroke-opacity="0.65" stroke-width="0.6" stroke-dasharray="2 1.8" />
+ <circle cx="134.12" cy="34" r="1.2" fill="#0071E3" />
+ </g>
+
+ <g id="anat-gap-group" class="anat-focus">
+ <line x1="72.5" y1="99" x2="118.5" y2="7" stroke="#0071E3" stroke-width="0.8" stroke-dasharray="3 2" />
+ <line x1="81.5" y1="99" x2="127.5" y2="7" stroke="#0071E3" stroke-width="0.8" stroke-dasharray="3 2" />
+ <polygon points="77,90 114,16 123,16 86,90" fill="#0071E3" fill-opacity="0.1" />
+ <rect x="24" y="71" width="12" height="5" fill="#0071E3" fill-opacity="0.22" />
+ </g>
+
+ <g id="anat-c-group" class="anat-focus">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ </g>
+
+ <g id="anat-slash-group" class="anat-focus">
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </g>
+
+ <text x="174" y="17.8" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.6" font-weight="600">CAP 16</text>
+ <text x="174" y="29.8" fill="#6E6E73" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.6">SCR 28</text>
+ <text x="174" y="72.4" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.2" font-weight="600">LID 71</text>
+ <text x="174" y="77.8" fill="#6E6E73" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.2">DECK 76</text>
+ <text x="174" y="91.8" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.6" font-weight="600">BASE 90</text>
+
+ <g transform="translate(8, 104)">
+ <rect x="0" y="0" width="38" height="12" rx="6" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="0.6" />
+ <text x="19" y="7.7" text-anchor="middle" fill="#1D1D1F" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">BEZEL 12.0u</text>
+
+ <rect x="41" y="0" width="36" height="12" rx="6" fill="#E8F3FF" />
+ <text x="59" y="7.7" text-anchor="middle" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">HINGE 5.0u</text>
+
+ <rect x="80" y="0" width="34" height="12" rx="6" fill="#E8F3FF" />
+ <text x="97" y="7.7" text-anchor="middle" fill="#0071E3" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">GAP 8.0u</text>
+
+ <rect x="117" y="0" width="48" height="12" rx="6" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="0.6" />
+ <text x="141" y="7.7" text-anchor="middle" fill="#1D1D1F" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">R18 · r6 · R10</text>
+ </g>
+ </svg>
+ </div>
+
+ <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-6 space-y-4 flex-1">
+ <h3 class="text-sm font-bold uppercase tracking-wider text-[#1D1D1F]">Konsep Laptop-C &amp; Standar Cetak</h3>
+ <ul class="space-y-3 text-xs text-[#424245] leading-relaxed">
+ <li class="flex items-start gap-2.5">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] mt-1.5 shrink-0"></span>
+ <span><strong>Siluet Laptop Modern + Engsel 5.0u:</strong> Bingkai layar widescreen ber-bezel ramping (<code>12.0u</code>, sudut konsentris <code>R18 / r6</code>) terpisah oleh celah engsel bersih <code>5.0u</code> di atas dek sasis MacBook melengkung (<code>overhang 14u</code>, <code>r4 + R10</code>).</span>
+ </li>
+ <li class="flex items-start gap-2.5">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] mt-1.5 shrink-0"></span>
+ <span><strong>Jalur Vektor Tertutup (Tanpa Mask):</strong> Seluruh radius dan celah (<code>≥ 5.0u</code>) dirancang untuk daya tahan cetak offset, sablon, bordir, <em>cutting sticker</em>, hingga <em>favicon</em> 16 px.</span>
+ </li>
+ <li class="flex items-start gap-2.5">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] mt-1.5 shrink-0"></span>
+ <span><strong>Potongan Paralel 26.6° (Rasio 1:2):</strong> Elemen <code>/</code> biru kobalt berkurva kembar <code>R18 / r6</code> membelah sisi kanan layar dan dek dengan ruang negatif eksak <code>8.0u</code>.</span>
+ </li>
+ </ul>
+ </div>
+
+ <div class="bg-[#1D1D1F] text-white rounded-[24px] p-5 flex items-center justify-between gap-4">
+ <div>
+ <div class="text-[10px] font-semibold uppercase tracking-widest text-[#2997FF]">Pure 1-Color Siluet</div>
+ <div class="text-xs text-white/75 mt-1">Tetap tajam hingga ukuran 16 px</div>
+ </div>
+ <div class="flex items-center gap-2.5 shrink-0">
+ <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1.5">
+ <svg class="w-full h-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#1D1D1F" />
+ </svg>
+ </div>
+ <div class="w-6 h-6 rounded-md bg-[#0071E3] flex items-center justify-center p-1">
+ <svg class="w-full h-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#FFFFFF" />
+ </svg>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 02 · LOGO ANIMATION STUDIO (CINEMA-GRADE 60FPS ENGINE)
+ ========================================================= -->
+ <section id="animations" class="space-y-6">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">02 · Motion System &amp; Logo Animation</span>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Logo Animation Studio
+ </h2>
+ <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">
+ 8 varian gerak deterministik berbasis fisika pegas analitik, pivot engsel <code class=" text-[#0071E3]">(30, 73.5)</code> &amp; kanal <code class=" text-[#0071E3]">26.6°</code>.
+ </p>
+ </div>
+ <div class="inline-flex items-center gap-2 text-[11px]  text-[#6E6E73] bg-white px-3 py-1.5 rounded-full border border-black/[0.07] self-start sm:self-auto">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#2997FF]"></span>
+ <span>Space: Play/Pause · R: Replay</span>
+ </div>
+ </div>
+
+ <!-- Top Studio Toolbar -->
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-4 space-y-3">
+ <div class="flex flex-wrap items-center justify-between gap-3">
+ <div class="flex flex-wrap items-center gap-3">
+ <!-- Format -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Format:</span>
+ <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="anim-fmt-full" onclick="setAnimFormat('full')" class="px-2.5 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Full</button>
+ <button type="button" id="anim-fmt-clean" onclick="setAnimFormat('clean')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Clean</button>
+ <button type="button" id="anim-fmt-icon" onclick="setAnimFormat('icon')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Icon</button>
+ </div>
+ </div>
+
+ <!-- Theme -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Tema:</span>
+ <div class="inline-flex flex-wrap rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="anim-theme-obsidian" onclick="setAnimTheme('obsidian')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Obsidian</button>
+ <button type="button" id="anim-theme-obsidian-cobalt" onclick="setAnimTheme('obsidian-cobalt')" class="px-2.5 py-1 rounded-full bg-[#0B0D11] text-white transition cursor-pointer">Dark + Blue</button>
+ <button type="button" id="anim-theme-light-mono" onclick="setAnimTheme('light-mono')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Light</button>
+ <button type="button" id="anim-theme-light-cobalt" onclick="setAnimTheme('light-cobalt')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Light + Blue</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Physics Feel -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Physics:</span>
+ <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
+ <button type="button" id="anim-phys-apple" onclick="setAnimPhysics('apple')" class="px-2.5 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Apple Spring</button>
+ <button type="button" id="anim-phys-snappy" onclick="setAnimPhysics('snappy')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Snappy</button>
+ <button type="button" id="anim-phys-cinematic" onclick="setAnimPhysics('cinematic')" class="px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Cinematic</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-black/[0.06]">
+ <!-- Speed -->
+ <div class="flex items-center gap-2">
+ <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">Speed:</span>
+ <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold ">
+ <button type="button" id="anim-spd-0.5" onclick="setAnimSpeed(0.5)" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">0.5×</button>
+ <button type="button" id="anim-spd-1" onclick="setAnimSpeed(1)" class="px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">1×</button>
+ <button type="button" id="anim-spd-1.5" onclick="setAnimSpeed(1.5)" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">1.5×</button>
+ <button type="button" id="anim-spd-2" onclick="setAnimSpeed(2)" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">2×</button>
+ </div>
+ </div>
+
+ <!-- Toggles -->
+ <div class="flex flex-wrap items-center gap-2">
+ <button type="button" id="anim-guides-btn" onclick="toggleGuides()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-semibold border border-black/[0.06] transition cursor-pointer">
+ <span>CAD Guides</span>
+ </button>
+ <button type="button" id="anim-tilt-btn" onclick="toggleTilt()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] text-xs font-semibold border border-[#0071E3]/30 transition cursor-pointer">
+ <span>3D Tilt</span>
+ </button>
+ <button type="button" id="anim-sound-btn" onclick="toggleSound()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-semibold border border-black/[0.06] transition cursor-pointer">
+ <span id="anim-sound-label">Suara: Off</span>
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Main Interactive Stage -->
+ <!-- Split-Pane Studio: Sticky Stage (Left) + Scrollable Preset List (Right) -->
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+ <div
+ id="anim-stage"
+ class="lg:col-span-7 lg:sticky lg:top-20 anim-stage-3d relative overflow-hidden rounded-[32px] bg-[#0B0D11] border border-black/[0.08] px-5 sm:px-10 pt-7 pb-6 min-h-[380px] sm:min-h-[430px] flex flex-col justify-between transition-colors duration-300 select-none"
+ >
+ <div
+ id="anim-spotlight"
+ class="pointer-events-none absolute inset-0 transition-opacity duration-300"
+ style="background: radial-gradient(420px circle at 50% 45%, rgba(41, 151, 255, 0.14), transparent 70%);"
+ ></div>
+ <div id="anim-glow-1" class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#0071E3]/18 blur-3xl"></div>
+ <div id="anim-glow-2" class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#2997FF]/12 blur-3xl"></div>
+ <div id="anim-grid-overlay" class="pointer-events-none absolute inset-0 stage-dot-dark opacity-0 transition-opacity duration-300"></div>
+
+ <!-- Live Telemetry HUD -->
+ <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+ <div id="anim-stage-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.07] border border-white/10 text-white/85">
+ <span class="w-2 h-2 rounded-full bg-[#2997FF]"></span>
+ <span id="anim-hud-variant" class="font-semibold text-white">01 · Hinge Boot Reveal</span>
+ </div>
+
+ <div id="anim-hud-telemetry" class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full text-[10px]  bg-white/[0.06] border border-white/10 text-white/75">
+ <span>TIME: <strong id="hud-time" class="text-white">0.00s</strong></span>
+ <span class="opacity-35">|</span>
+ <span>LID: <strong id="hud-lid-angle" class="text-[#2997FF]">0.0°</strong></span>
+ <span class="opacity-35 hidden sm:inline">|</span>
+ <span class="hidden sm:inline">PHASE: <strong id="hud-phase" class="text-white">Deck Land</strong></span>
+ </div>
+ </div>
+
+ <!-- Center Multi-Layer Animated Lockup -->
+ <div class="relative z-10 flex-1 flex items-center justify-center py-8 sm:py-10">
+ <div id="anim-lockup" class="anim-lockup-3d flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 max-w-full">
+ <svg
+ id="anim-svg"
+ class="h-20 sm:h-[104px] w-auto shrink-0 overflow-visible"
+ viewBox="-16 -12 200 124"
+ fill="none"
+ xmlns="http://www.w3.org/2000/svg"
+ role="img"
+ aria-label="Candra Prasetya Animated Logo"
+ >
+ <defs>
+ <linearGradient id="anim-shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+ <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.85" />
+ <stop offset="55%" stop-color="#2997FF" stop-opacity="0.6" />
+ <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+ </linearGradient>
+
+ <linearGradient id="anim-pulse-grad" x1="120" y1="16" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+ <stop offset="0%" stop-color="#0071E3" />
+ <stop id="pulse-stop-mid" offset="50%" stop-color="#7CC4FF" />
+ <stop offset="100%" stop-color="#0071E3" />
+ </linearGradient>
+
+ <clipPath id="anim-mark-clip">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" />
+ <path d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" />
+ </clipPath>
+ </defs>
+
+ <!-- FX Underlay -->
+ <g id="anim-fx-underlay">
+ <polygon id="anim-channel-glow" points="77,90 114,16 123,16 86,90" fill="#2997FF" opacity="0" />
+ <line id="anim-channel-laser" x1="81.5" y1="90" x2="118.5" y2="16" stroke="#60B8FF" stroke-width="2.4" stroke-linecap="round" opacity="0" />
+ <circle id="anim-hinge-ring" cx="30" cy="73.5" r="4" stroke="#2997FF" stroke-width="1.4" fill="none" opacity="0" />
+ </g>
+
+ <!-- Solid Vector Geometry Layers -->
+ <g id="anim-deck-g">
+ <path id="anim-deck-path" d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ </g>
+ <g id="anim-lid-g">
+ <path id="anim-lid-path" d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" fill="#FFFFFF" />
+ </g>
+ <g id="anim-slash-g">
+ <path id="anim-slash-path" d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </g>
+ <g id="anim-full-laptop-g" opacity="0">
+ <!-- Full symmetrical laptop deck (kiri-kanan) -->
+ <path id="anim-full-deck" d="M 14 76 H 152 A 4 4 0 0 1 156 80 A 10 10 0 0 1 146 90 H 20 A 10 10 0 0 1 10 80 A 4 4 0 0 1 14 76 Z" fill="#FFFFFF" />
+ <!-- Full symmetrical laptop lid (kiri-kanan) -->
+ <path id="anim-full-lid" d="M 42 16 H 124 A 18 18 0 0 1 142 34 V 67 A 4 4 0 0 1 138 71 H 134 A 4 4 0 0 1 130 67 V 34 A 6 6 0 0 0 124 28 H 42 A 6 6 0 0 0 36 34 V 67 A 4 4 0 0 1 32 71 H 28 A 4 4 0 0 1 24 67 V 34 A 18 18 0 0 1 42 16 Z" fill="#FFFFFF" />
+ </g>
+
+ <!-- Vector Stroke-Draw Overlay -->
+ <g id="anim-stroke-layer" opacity="0" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path id="anim-stroke-deck" stroke="#FFFFFF" d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" />
+ <path id="anim-stroke-lid" stroke="#FFFFFF" d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" />
+ <path id="anim-stroke-slash" stroke="#2997FF" d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" />
+ <circle id="anim-pen-dot" cx="42" cy="16" r="2.6" fill="#60B8FF" opacity="0" />
+ </g>
+
+ <!-- FX Overlay -->
+ <g id="anim-fx-overlay">
+ <g clip-path="url(#anim-mark-clip)">
+ <rect id="anim-shimmer-rect" x="-130" y="0" width="56" height="114" fill="url(#anim-shimmer-grad)" transform="skewX(-26.565)" opacity="0" />
+ </g>
+ <line id="anim-scanline" x1="8" y1="8" x2="8" y2="98" stroke="#2997FF" stroke-width="1.8" opacity="0" />
+ </g>
+
+ <!-- CAD Guides Layer -->
+ <g id="anim-cad-guides" opacity="0">
+ <circle cx="42" cy="34" r="18" stroke="#2997FF" stroke-opacity="0.55" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <circle cx="42" cy="34" r="6" stroke="#2997FF" stroke-opacity="0.55" stroke-width="0.55" stroke-dasharray="2 1.5" />
+ <circle cx="20" cy="80" r="10" stroke="#2997FF" stroke-opacity="0.55" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <circle cx="134.12" cy="34" r="18" stroke="#2997FF" stroke-opacity="0.55" stroke-width="0.6" stroke-dasharray="2.5 2" />
+ <line x1="72.5" y1="99" x2="118.5" y2="7" stroke="#2997FF" stroke-opacity="0.7" stroke-width="0.65" stroke-dasharray="3 2" />
+ <line x1="81.5" y1="99" x2="127.5" y2="7" stroke="#2997FF" stroke-opacity="0.7" stroke-width="0.65" stroke-dasharray="3 2" />
+ <circle cx="30" cy="73.5" r="4.5" stroke="#2997FF" stroke-width="0.8" fill="#0071E3" fill-opacity="0.2" />
+ <circle cx="30" cy="73.5" r="1.4" fill="#2997FF" />
+ <text x="37" y="75" fill="#2997FF" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">PIVOT (30, 73.5)</text>
+ <text x="124" y="10" fill="#2997FF" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="4.4" font-weight="600">26.6° / 8.0u</text>
+ </g>
+ </svg>
+
+ <!-- Dedicated Per-Character Kinetic Wordmark -->
+ <div id="anim-text-group" class="flex flex-col items-center sm:items-start text-center sm:text-left">
+ <div
+ id="anim-wordmark"
+ class="text-3xl sm:text-5xl md:text-[54px] leading-[1.1] text-white whitespace-nowrap"
+ ></div>
+ <div
+ id="anim-descriptor"
+ class="mt-2 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.26em] text-[#8E8E93]"
+ >
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Transport & Visual 4-Track Timeline Scrubber -->
+ <div id="anim-scrubber-bar" class="relative z-10 bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-md space-y-2.5 text-white">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div class="flex items-center gap-2">
+ <button type="button" id="anim-play-btn" onclick="togglePlayAnimation()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#2997FF] text-white text-xs font-semibold transition cursor-pointer">
+ <span id="anim-play-label">Pause</span>
+ </button>
+ <button type="button" onclick="replayAnimation()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+ <span>Replay</span>
+ </button>
+ <button type="button" id="anim-loop-btn" onclick="toggleLoopAnimation()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+ <span id="anim-loop-label">Loop: Off</span>
+ </button>
+ <div class="flex items-center gap-1 ml-1 pl-2 border-l border-white/15">
+ <button type="button" onclick="stepAnimVariant(-1)" title="Animasi sebelumnya" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">← Prev</button>
+ <button type="button" onclick="stepAnimVariant(1)" title="Animasi berikutnya" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">Next →</button>
+ </div>
+ </div>
+ <div id="anim-timer-readout" class=" text-[11px] opacity-80">0.00s / 2.40s · 0%</div>
+ </div>
+
+ <div class="relative pt-1 pb-1">
+ <div id="anim-playhead" class="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#2997FF] -[0_0_8px_#2997FF] z-10" style="left: 0%;"></div>
+
+ <div class="grid grid-cols-1 gap-1.5 text-[9px] ">
+ <div class="flex items-center gap-2">
+ <span class="w-10 text-right opacity-65 shrink-0">DECK</span>
+ <div class="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+ <div id="track-deck" class="absolute top-0 bottom-0 rounded-full bg-white/75" style="left: 0%; width: 28%;"></div>
+ </div>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="w-10 text-right opacity-65 shrink-0">LID</span>
+ <div class="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+ <div id="track-lid" class="absolute top-0 bottom-0 rounded-full bg-[#60B8FF]" style="left: 14%; width: 44%;"></div>
+ </div>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="w-10 text-right opacity-65 shrink-0">SLASH</span>
+ <div class="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+ <div id="track-slash" class="absolute top-0 bottom-0 rounded-full bg-[#0071E3]" style="left: 40%; width: 34%;"></div>
+ </div>
+ </div>
+ <div class="flex items-center gap-2">
+ <span class="w-10 text-right opacity-65 shrink-0">TYPE</span>
+ <div class="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+ <div id="track-type" class="absolute top-0 bottom-0 rounded-full bg-[#34D399]" style="left: 60%; width: 38%;"></div>
+ </div>
+ </div>
+ </div>
+
+ <input
+ id="anim-scrubber"
+ type="range"
+ min="0"
+ max="1000"
+ value="0"
+ aria-label="Timeline Scrubber"
+ class="timeline-scrubber absolute inset-0 w-full h-full z-20"
+ />
+ </div>
+ </div>
+ </div>
+
+ <!-- 17 Selectable Animation Variant Cards -->
+ <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:max-h-[520px] lg:overflow-y-auto lg:pr-1.5" id="anim-variant-grid">
+ <button type="button" id="vcard-boot" onclick="selectAnimVariant('boot')" class="text-left bg-white rounded-[20px] border-2 border-[#0071E3] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">01 · Hero</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.4s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Hinge Boot Reveal</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Deck mendarat, engsel (30,73.5) berdenyut, lid membuka -78°→0° &amp; slash 26.6°.</p>
+ </button>
+
+ <button type="button" id="vcard-blueprint" onclick="selectAnimVariant('blueprint')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#1D1D1F] bg-black/[0.06] px-2 py-0.5 rounded-full">02 · CAD</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.8s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Blueprint Vector Draw</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Panduan R18/r6/R10 muncul, tracing stroke vektor dengan pen-head, lalu fill solid.</p>
+ </button>
+
+ <button type="button" id="vcard-slash" onclick="selectAnimVariant('slash')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#1D1D1F] bg-black/[0.06] px-2 py-0.5 rounded-full">03 · Impact</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.1s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">26.6° Kinetic Slash</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Laser kobalt menembak kanal 26.6°, membelah C &amp; Slash lalu mengunci dengan kilau.</p>
+ </button>
+
+ <button type="button" id="vcard-cipher" onclick="selectAnimVariant('cipher')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#1D1D1F] bg-black/[0.06] px-2 py-0.5 rounded-full">04 · Security</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.5s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Security Cipher Lock</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Scanline horizontal, penguncian koordinat presisi &amp; dekripsi glif wordmark.</p>
+ </button>
+
+ <button type="button" id="vcard-magnetic" onclick="selectAnimVariant('magnetic')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#1D1D1F] bg-black/[0.06] px-2 py-0.5 rounded-full">05 · System</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.2s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Magnetic Assemble</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Lid, Deck, dan Slash meluncur dari 3 arah vektor dan menyatu dengan spring overshoot.</p>
+ </button>
+
+ <button type="button" id="vcard-pulse" onclick="selectAnimVariant('pulse')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">06 · Loop</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.4s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Terminal Pulse Loader</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Loop mulus: layar bernapas lembut &amp; denyut highlight kobalt berjalan di elemen Slash.</p>
+ </button>
+
+ <button type="button" id="vcard-minimal" onclick="selectAnimVariant('minimal')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#1D1D1F] bg-black/[0.06] px-2 py-0.5 rounded-full">07 · Keynote</span>
+ <span class=" text-[10px] text-[#6E6E73]">1.8s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Minimal Settle</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Fade minimalis ala Apple Keynote, skala optik 0.94→1.0 &amp; tipografi editorial tenang.</p>
+ </button>
+
+ <button type="button" id="vcard-shimmer" onclick="selectAnimVariant('shimmer')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">08 · Loop</span>
+ <span class=" text-[10px] text-[#6E6E73]">3.0s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Obsidian Shimmer Loop</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Loop ambient: sapuan cahaya metalik diagonal 26.6° melintasi seluruh monogram.</p>
+ </button>
+
+ <button type="button" id="vcard-assemble" onclick="selectAnimVariant('assemble')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">09 · Assembly</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.6s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Precision Modular Assembly</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Merakit komponen terpisah: Deck, Lid, dan Slash 26.6° meluncur dari 3 arah lalu mengunci presisi.</p>
+ </button>
+
+ <button type="button" id="vcard-hologram" onclick="selectAnimVariant('hologram')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">10 · Hologram</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.5s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Hologram Depth Unfold</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Proyeksi kedalaman spasial dengan sapuan scanline, pendaran kanal kobalt &amp; fokus optik.</p>
+ </button>
+
+ <button type="button" id="vcard-origami" onclick="selectAnimVariant('origami')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">11 · Origami</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.4s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Kinetic Hinge Fold</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Lipatan taktil: Deck terbentang pipih, Lid berayun dari +45° ke 0° &amp; Slash mengunci elastis.</p>
+ </button>
+
+ <button type="button" id="vcard-orbit" onclick="selectAnimVariant('orbit')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">12 · Orbit</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.8s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Orbital Gravity Lock</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Ketiga elemen bergerak melingkar dalam lintasan orbit menuju titik gravitasi presisi.</p>
+ </button>
+
+ <button type="button" id="vcard-lightning" onclick="selectAnimVariant('lightning')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">13 · Lightning</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.8s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Laptop-C Lightning Slice</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Laptop lipat terbuka utuh, petir 26.6° menyambar memunculkan huruf r, lalu memotong C setengah.</p>
+ </button>
+
+ <button type="button" id="vcard-typewriter" onclick="selectAnimVariant('typewriter')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">14 · Tactile</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.6s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Mechanical Keycap Strike</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Lid &amp; Slash menghantam seperti keycap mekanikal, memantul taktil &amp; memicu ketikan huruf.</p>
+ </button>
+
+ <button type="button" id="vcard-pendulum" onclick="selectAnimVariant('pendulum')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">15 · Physics</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.7s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Newton's Cradle Impact</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Lid berayun dari kiri menghantam Deck, mentransfer energi kinetik ke Slash hingga mengunci.</p>
+ </button>
+
+ <button type="button" id="vcard-liquid" onclick="selectAnimVariant('liquid')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">16 · Liquid</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.5s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Mercury Magnetic Merge</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Tetesan logam cair meregang elastis, saling tarik dengan tegangan permukaan &amp; menyatu solid.</p>
+ </button>
+
+ <button type="button" id="vcard-glitch" onclick="selectAnimVariant('glitch')" class="text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer">
+ <div class="flex items-center justify-between gap-2 mb-1.5">
+ <span class=" text-[10px] font-bold text-[#0071E3] bg-[#0071E3]/10 px-2 py-0.5 rounded-full">17 · Quantum</span>
+ <span class=" text-[10px] text-[#6E6E73]">2.4s</span>
+ </div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Quantum Phase Teleport</div>
+ <p class="text-[11px] text-[#6E6E73] mt-1 leading-snug">Teleportasi antar-fase dengan distorsi scanline kuantum sebelum mengunci presisi nol-jitter.</p>
+ </button>
+ </div>
+ </div>
+
+ <!-- 3 Live Synchronized Context Mini-Previews -->
+ <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 flex flex-col gap-3">
+ <div class="flex items-center justify-between">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">Mobile App Splash Screen</span>
+ <span class=" text-[10px] text-[#6E6E73]">iOS</span>
+ </div>
+ <div class="rounded-[24px] bg-[#0B0D11] border-[3px] border-[#1D1D1F] p-4 h-44 flex flex-col items-center justify-between">
+ <div class="w-full flex items-center justify-between text-[9px]  text-white/55">
+ <span>09:41</span>
+ <span class="w-12 h-2.5 rounded-full bg-black border border-white/10"></span>
+ <span>5G</span>
+ </div>
+ <div class="flex flex-col items-center gap-2">
+ <svg class="h-8 w-auto overflow-visible" viewBox="-16 -12 200 124" fill="none">
+ <g class="ctx-sync-deck"><path d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" /></g>
+ <g class="ctx-sync-lid"><path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" fill="#FFFFFF" /></g>
+ <g class="ctx-sync-slash"><path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" /></g>
+ </svg>
+ <div class="live-wordmark text-sm text-white leading-none" data-scale="mini">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ </div>
+ <div class="w-24 h-1 rounded-full bg-white/15 overflow-hidden">
+ <div id="ctx-mobile-prog" class="h-full bg-[#2997FF] rounded-full w-0"></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 flex flex-col gap-3">
+ <div class="flex items-center justify-between">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">Browser Tab &amp; Navbar</span>
+ <span class=" text-[10px] text-[#6E6E73]">Web Header</span>
+ </div>
+ <div class="rounded-[20px] bg-[#F5F5F7] border border-black/[0.08] overflow-hidden h-44 flex flex-col">
+ <div class="bg-[#E5E5EA] px-3 pt-2 flex items-center gap-2">
+ <div class="flex items-center gap-1 mr-1">
+ <span class="w-2 h-2 rounded-full bg-[#FF5F56]"></span>
+ <span class="w-2 h-2 rounded-full bg-[#FFBD2E]"></span>
+ <span class="w-2 h-2 rounded-full bg-[#27C93F]"></span>
+ </div>
+ <div class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-t-lg text-[10px] font-medium text-[#1D1D1F]">
+ <svg class="h-2.5 w-auto overflow-visible" viewBox="-16 -12 200 124" fill="none">
+ <g class="ctx-sync-deck"><path d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" /></g>
+ <g class="ctx-sync-lid"><path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" fill="#1D1D1F" /></g>
+ <g class="ctx-sync-slash"><path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" /></g>
+ </svg>
+ <span class=" text-[9px]">candraprasetya.dev</span>
+ </div>
+ </div>
+ <div class="bg-white border-b border-black/[0.06] px-3.5 py-2.5 flex items-center justify-between">
+ <div class="flex items-center gap-2 min-w-0">
+ <svg class="h-4 w-auto shrink-0 overflow-visible" viewBox="-16 -12 200 124" fill="none">
+ <g class="ctx-sync-deck"><path d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" /></g>
+ <g class="ctx-sync-lid"><path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" fill="#1D1D1F" /></g>
+ <g class="ctx-sync-slash"><path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" /></g>
+ </svg>
+ <div class="live-wordmark text-xs text-[#1D1D1F] truncate" data-scale="mini">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ </div>
+ <div class="flex items-center gap-2 text-[9px] text-[#6E6E73]">
+ <span>Work</span>
+ <span>Notes</span>
+ </div>
+ </div>
+ <div class="p-4 space-y-2">
+ <div class="h-2.5 w-2/3 rounded bg-black/[0.08]"></div>
+ <div class="h-2 w-1/2 rounded bg-black/[0.05]"></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 flex flex-col gap-3">
+ <div class="flex items-center justify-between">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">GitHub / Portfolio Banner</span>
+ <span class=" text-[10px] text-[#6E6E73]">16:9</span>
+ </div>
+ <div class="relative rounded-[20px] bg-[#0D1117] stage-dot-dark border border-white/10 p-5 h-44 flex flex-col items-center justify-center text-center gap-2.5 overflow-hidden">
+ <svg class="h-8 w-auto overflow-visible" viewBox="-16 -12 200 124" fill="none">
+ <g class="ctx-sync-deck"><path d="M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" /></g>
+ <g class="ctx-sync-lid"><path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z" fill="#FFFFFF" /></g>
+ <g class="ctx-sync-slash"><path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" /></g>
+ </svg>
+ <div class="live-wordmark text-base text-white leading-tight" data-scale="mini">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1F6FEB]/20 border border-[#388BFD]/30 text-[9px]  text-[#58A6FF]">
+ <span>ARCHITECTURE · DESIGN SYSTEMS</span>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Production Export Bar -->
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+ <div>
+ <h3 class="text-sm font-bold text-[#1D1D1F]">Production Export Bar</h3>
+ <p class="text-xs text-[#6E6E73] mt-0.5">
+ Tersinkron otomatis dengan varian (<span id="export-sync-variant" class="font-semibold text-[#1D1D1F]">Hinge Boot Reveal</span>), font aktif, &amp; tema stage.
+ </p>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-2 shrink-0">
+ <button type="button" onclick="downloadAnimatedSVG()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold transition cursor-pointer">
+ <span>Unduh Animated SVG</span>
+ </button>
+ <button type="button" onclick="copyAnimCSS()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-[#1D1D1F] text-xs font-semibold transition cursor-pointer">
+ <span>Salin CSS</span>
+ </button>
+ <button type="button" onclick="copyFramerMotion()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-[#1D1D1F] text-xs font-semibold transition cursor-pointer">
+ <span>Salin React / Framer</span>
+ </button>
+ <button type="button" onclick="copyAnimJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-[#1D1D1F] text-xs font-semibold transition cursor-pointer">
+ <span>Salin JSON</span>
+ </button>
+ </div>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 03 · OFFICIAL LOCKUPS & SVG EXPORT CENTER
+ ========================================================= -->
+ <section id="lockups" class="space-y-6">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">03 · Lockup Resmi &amp; Ekspor SVG</span>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Aset Siap Pakai (Tersinkron dengan Font Aktif)
+ </h2>
+ </div>
+ <div class="text-xs text-[#6E6E73]">
+ Ekspor SVG otomatis menyertakan font &amp; gaya teks yang sedang aktif.
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-[#0B0D11] p-8 flex items-center justify-center min-h-[168px]">
+ <div class="flex items-center gap-3.5 max-w-full">
+ <svg class="h-9 w-auto shrink-0" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#FFFFFF" />
+ </svg>
+ <div class="min-w-0">
+ <div class="live-wordmark text-xl text-white leading-tight truncate" data-scale="card">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="live-descriptor text-[7px] text-[#8E8E93] uppercase tracking-[0.2em] mt-1 truncate">
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Primary Dark · Full</div>
+ <div class="text-[11px] text-[#6E6E73]">Header gelap, presentasi, dokumen</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('horizontal-full', 'obsidian')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-white p-8 flex items-center justify-center min-h-[168px] border-b border-black/[0.05]">
+ <div class="flex items-center gap-3.5 max-w-full">
+ <svg class="h-9 w-auto shrink-0" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ <div class="live-wordmark text-xl text-[#1D1D1F] leading-tight truncate" data-scale="card">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ </div>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Clean Light · Cobalt</div>
+ <div class="text-[11px] text-[#6E6E73]">Website navbar, invoice, proposal</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('horizontal-clean', 'light-cobalt')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#0071E3] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-[#0B0D11] p-8 flex items-center justify-center min-h-[168px]">
+ <div class="flex items-center gap-3.5 max-w-full">
+ <svg class="h-9 w-auto shrink-0" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <div class="live-wordmark text-xl text-white leading-tight truncate" data-scale="card">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ </div>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Clean Dark · Cobalt</div>
+ <div class="text-[11px] text-[#6E6E73]">Mode gelap, GitHub README, slide</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('horizontal-clean', 'obsidian-cobalt')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-[#F5F5F7] p-7 flex flex-col items-center justify-center min-h-[168px] border-b border-black/[0.05] text-center">
+ <svg class="h-11 w-auto mb-3" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ <div class="live-wordmark text-lg text-[#1D1D1F] leading-tight" data-scale="stacked">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="live-descriptor text-[7px] text-[#6E6E73] uppercase tracking-[0.2em] mt-1">
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Stacked Center</div>
+ <div class="text-[11px] text-[#6E6E73]">Poster, kemasan, kartu nama vertikal</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('stacked', 'light-cobalt')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#0071E3] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-white p-8 flex items-center justify-center min-h-[168px] border-b border-black/[0.05]">
+ <svg class="h-16 w-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">Monogram Laptop-C/ Only</div>
+ <div class="text-[11px] text-[#6E6E73]">Pure closed vector, siap cetak</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('mark', 'light-cobalt')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#0071E3] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] overflow-hidden flex flex-col">
+ <div class="bg-[#0B0D11] p-8 flex items-center justify-center gap-5 min-h-[168px]">
+ <div class="w-20 h-20 rounded-[22px] bg-gradient-to-br from-[#161922] to-[#0B0D11] border border-white/15 flex items-center justify-center p-3">
+ <svg class="w-full h-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ </div>
+ <div class="space-y-2">
+ <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-t-lg bg-white/10 border border-white/10 text-[11px] text-white/90">
+ <div class="w-4 h-4 rounded bg-[#0071E3] flex items-center justify-center p-0.5">
+ <svg class="w-full h-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#FFFFFF" />
+ </svg>
+ </div>
+ <span class=" text-[10px]">candraprasetya.dev</span>
+ </div>
+ <div class="text-[10px] text-white/50">App Icon · Favicon 32px / 16px</div>
+ </div>
+ </div>
+ <div class="p-4 flex items-center justify-between gap-2 bg-white">
+ <div>
+ <div class="text-xs font-bold text-[#1D1D1F]">App Icon &amp; Favicon</div>
+ <div class="text-[11px] text-[#6E6E73]">Square badge siap pakai web/iOS</div>
+ </div>
+ <button type="button" onclick="downloadBrandSVG('app-icon', 'obsidian-cobalt')" class="px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white text-xs font-semibold transition cursor-pointer">
+ SVG
+ </button>
+ </div>
+ </div>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 04 · TYPOGRAPHY SYSTEM
+ ========================================================= -->
+ <section id="typography" class="space-y-6">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">04 · Sistem Tipografi</span>
+ <h2 id="typo-section-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Outfit + Inter + JetBrains Mono
+ </h2>
+ </div>
+
+ <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-6 space-y-4">
+ <div class="flex items-center justify-between gap-2">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">Logotype Utama</span>
+ <span id="typo-font-badge" class=" text-[11px] text-[#0071E3] font-semibold">Outfit · Clean</span>
+ </div>
+ <div class="space-y-1.5 py-2">
+ <div class="live-wordmark text-3xl text-[#1D1D1F] leading-tight" data-scale="specimen">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="live-descriptor text-[10px] font-medium tracking-[0.22em] text-[#6E6E73] uppercase">
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ <p id="typo-font-note" class="text-xs text-[#6E6E73] pt-3 border-t border-black/[0.06] leading-relaxed">
+ Geometris modern dengan lekuk bersih yang langsung menyatu dengan radius sudut R18 / R10 pada monogram Laptop-C/.
+ </p>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-6 space-y-4">
+ <div class="flex items-center justify-between gap-2">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">UI &amp; Editorial Copy</span>
+ <span class=" text-[11px] text-[#6E6E73] font-medium">Inter · 400 / 500 / 600</span>
+ </div>
+ <div class="space-y-1.5 py-2">
+ <div class="text-lg font-semibold text-[#1D1D1F] tracking-tight">Design Systems &amp; Architecture</div>
+ <p class="text-xs text-[#424245] leading-relaxed">
+ Digunakan untuk paragraf, tombol antarmuka, dokumentasi teknis, dan artikel dengan tingkat keterbacaan tinggi di semua layar.
+ </p>
+ </div>
+ <div class="text-[11px] text-[#6E6E73] pt-3 border-t border-black/[0.06]">
+ Line-height <code>1.6</code> · Optimal untuk konten panjang
+ </div>
+ </div>
+
+ <div class="bg-white rounded-[24px] border border-black/[0.07] p-6 space-y-4">
+ <div class="flex items-center justify-between gap-2">
+ <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">Metadata &amp; Code</span>
+ <span class=" text-[11px] text-[#6E6E73] font-medium">JetBrains Mono · 500</span>
+ </div>
+ <div class="space-y-1.5 py-2">
+ <div class=" text-lg font-medium text-[#1D1D1F]">26.6° · #0071E3 · R18/r6</div>
+ <p class="text-xs text-[#424245] leading-relaxed">
+ Memberi sentuhan presisi <em>engineering</em> untuk kode warna HEX, dimensi blueprint, tag versi, dan cuplikan kode.
+ </p>
+ </div>
+ <div class="text-[11px] text-[#6E6E73] pt-3 border-t border-black/[0.06]">
+ Tabular numerals untuk angka &amp; spesifikasi sejajar
+ </div>
+ </div>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 05 · COLOR PALETTE (CLICK TO COPY HEX)
+ ========================================================= -->
+ <section id="colors" class="space-y-6">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">05 · Sistem Warna</span>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Palet Monokrom Presisi &amp; Aksen Cobalt
+ </h2>
+ </div>
+ <span class="text-xs text-[#6E6E73]">Klik kartu warna untuk menyalin kode HEX</span>
+ </div>
+
+ <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+ <button type="button" onclick="copyHex('#0B0D11')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-[#0B0D11]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Obsidian</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#0B0D11</div>
+ </div>
+ </button>
+
+ <button type="button" onclick="copyHex('#1D1D1F')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-[#1D1D1F]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Graphite</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#1D1D1F</div>
+ </div>
+ </button>
+
+ <button type="button" onclick="copyHex('#0071E3')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-[#0071E3]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Cobalt Blue</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#0071E3</div>
+ </div>
+ </button>
+
+ <button type="button" onclick="copyHex('#2997FF')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-[#2997FF]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Electric Blue</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#2997FF</div>
+ </div>
+ </button>
+
+ <button type="button" onclick="copyHex('#F5F5F7')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-[#F5F5F7] border-b border-black/[0.06]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Cool Mist</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#F5F5F7</div>
+ </div>
+ </button>
+
+ <button type="button" onclick="copyHex('#FFFFFF')" class="group text-left bg-white rounded-[20px] border border-black/[0.07] overflow-hidden transition cursor-pointer">
+ <div class="h-24 bg-white border-b border-black/[0.06]"></div>
+ <div class="p-3.5">
+ <div class="text-xs font-bold text-[#1D1D1F]">Pure White</div>
+ <div class=" text-[11px] text-[#6E6E73] group-hover:text-[#0071E3] transition">#FFFFFF</div>
+ </div>
+ </button>
+ </div>
+      </section>
+
+ <!-- =========================================================
+ 06 · REAL-WORLD APPLICATIONS (LIVE FONT SYNCED)
+ ========================================================= -->
+ <section id="mockups" class="space-y-6">
+ <div>
+ <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">06 · Simulasi Aplikasi Nyata</span>
+ <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] mt-1">
+ Pratinjau Website &amp; Kartu Nama Eksekutif
+ </h2>
+ </div>
+
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+ <div class="lg:col-span-7 bg-[#0B0D11] rounded-[28px] border border-black/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
+ <div class="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
+ <div class="flex items-center gap-3 min-w-0">
+ <svg class="h-5 w-auto shrink-0" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+ </svg>
+ <div class="live-wordmark text-base text-white truncate" data-scale="nav">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ </div>
+ <div class="hidden sm:flex items-center gap-5 text-[11px] text-white/60 font-medium">
+ <span>Work</span>
+ <span>Architecture</span>
+ <span>Notes</span>
+ <span class="px-3 py-1 rounded-full bg-white text-[#0B0D11] font-semibold">Contact</span>
+ </div>
+ </div>
+
+ <div class="space-y-3 py-2">
+ <div class=" text-[11px] text-[#2997FF]">// candraprasetya.dev</div>
+ <h3 class="text-xl sm:text-2xl font-semibold text-white tracking-tight leading-snug">
+ Designing resilient architecture, clean design systems, and secure digital products.
+ </h3>
+ <p class="text-xs text-white/55 max-w-lg leading-relaxed">
+ Header situs web ini ikut berubah secara real-time mengikuti pilihan font &amp; gaya logotype Anda di bagian atas.
+ </p>
+ </div>
+ </div>
+
+ <div class="lg:col-span-5 bg-white rounded-[28px] border border-black/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
+ <div class="flex items-start justify-between">
+ <svg class="h-8 w-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ <span class=" text-[10px] text-[#6E6E73]">3.5 × 2.0 IN</span>
+ </div>
+
+ <div class="space-y-4">
+ <div>
+ <div class="live-wordmark text-xl text-[#1D1D1F] leading-tight" data-scale="card">
+ <span class="wm-first">Candra</span><span class="wm-second"> Prasetya</span>
+ </div>
+ <div class="live-descriptor text-[8.5px] text-[#0071E3] font-semibold uppercase tracking-[0.2em] mt-1">
+ ARCHITECTURE · DESIGN SYSTEMS · SECURITY
+ </div>
+ </div>
+ <div class="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6E6E73] ">
+ <span>hello@candraprasetya.dev</span>
+ <span>github.com/candraprasetya</span>
+ </div>
+ </div>
+ </div>
+ </div>
+      <!-- Social & Profile Headers: LinkedIn (1584x396) & GitHub (1280x320) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+        <!-- LinkedIn Header -->
+        <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-[#1D1D1F]">LinkedIn Cover Banner</div>
+              <div class=" text-[10px] text-[#6E6E73]">1584 × 396 px · Safe-zone kiri-bawah</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[10px] font-semibold">
+                <button type="button" id="li-theme-dark" onclick="setLinkedInTheme('dark')" class="px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Obsidian</button>
+                <button type="button" id="li-theme-light" onclick="setLinkedInTheme('light')" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Putih</button>
+                <button type="button" id="li-theme-blue" onclick="setLinkedInTheme('blue')" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Biru</button>
+              </div>
+              <button type="button" onclick="downloadSocialSVG('linkedin')" class="px-3 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-[11px] font-semibold transition cursor-pointer">Unduh SVG</button>
+              <button type="button" onclick="downloadSocialPNG('linkedin', 1584, 396)" class="px-3 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#2997FF] text-white text-[11px] font-semibold transition cursor-pointer">Unduh PNG</button>
+            </div>
+          </div>
+          <div id="li-preview-wrap" class="rounded-2xl overflow-hidden bg-[#0B0D11]">
+            <svg id="social-svg-linkedin" viewBox="0 0 1584 396" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="li-glow" cx="72%" cy="45%" r="55%">
+                  <stop id="li-glow-stop" offset="0%" stop-color="#2997FF" stop-opacity="0.22" />
+                  <stop id="li-glow-end" offset="100%" stop-color="#0B0D11" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect id="li-bg" width="1584" height="396" fill="#0B0D11" />
+              <rect width="1584" height="396" fill="url(#li-glow)" />
+              <!-- Natural Gunpla Assembly Blueprint Background -->
+              <defs>
+                <pattern id="li-bp-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.22" />
+                </pattern>
+                <linearGradient id="li-bp-fade" x1="0%" y1="0%" x2="72%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <mask id="li-bp-mask">
+                  <rect width="1584" height="396" fill="url(#li-bp-fade)" />
+                </mask>
+              </defs>
+              <g id="li-ornaments" color="#2997FF" stroke="#2997FF" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#li-bp-mask)">
+                <rect width="1584" height="396" fill="url(#li-bp-grid)" stroke="none" opacity="0.55" />
+                <g opacity="0.30" stroke-width="1.5">
+                  <!-- 26.6 deg Exploded-View Assembly Axis -->
+                  <line x1="-40" y1="360" x2="680" y2="0" stroke-dasharray="6 6" />
+                  <line x1="120" y1="420" x2="840" y2="60" stroke-dasharray="2 6" opacity="0.6" />
+                  <!-- Gunpla Head / V-Fin Exploded Assembly -->
+                  <g transform="translate(110, 68)">
+                    <polyline points="20,42 54,14 88,42" />
+                    <polyline points="30,48 54,28 78,48" />
+                    <polygon points="36,56 72,56 80,82 54,96 28,82" />
+                    <line x1="54" y1="0" x2="54" y2="112" stroke-dasharray="3 3" opacity="0.6" />
+                    <circle cx="54" cy="14" r="2.5" />
+                    <path d="M 88 22 L 116 22" stroke-dasharray="2 2" />
+                    <text x="122" y="25" fill="#2997FF" stroke="none" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" opacity="0.8">A-01 // V-FIN</text>
+                  </g>
+                  <!-- Modular Hinge & Armor Plate -->
+                  <g transform="translate(290, 180)">
+                    <circle cx="44" cy="44" r="28" stroke-dasharray="4 3" />
+                    <circle cx="44" cy="44" r="14" />
+                    <circle cx="44" cy="44" r="4" />
+                    <polygon points="88,18 148,18 160,44 138,70 88,70" />
+                    <path d="M 64 26 L 88 26" stroke-dasharray="2 2" />
+                    <text x="88" y="86" fill="#2997FF" stroke="none" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" opacity="0.8">H-26.6° // JOINT</text>
+                  </g>
+                  <!-- Subtle Mobile & Desktop Wireframe Callout -->
+                  <g transform="translate(490, 74)">
+                    <rect x="0" y="0" width="38" height="68" rx="6" />
+                    <line x1="13" y1="7" x2="25" y2="7" />
+                    <rect x="52" y="10" width="84" height="54" rx="5" stroke-dasharray="3 2" />
+                    <line x1="52" y1="22" x2="136" y2="22" />
+                    <text x="0" y="84" fill="#2997FF" stroke="none" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" opacity="0.8">UI // MULTIPLATFORM</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(680, 146) scale(1.25)">
+                <path id="li-mark-c" d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+                <path id="li-mark-slash" d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+              </g>
+              <text id="li-name" x="895" y="194" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.025em">Candra Prasetya</text>
+              <text id="li-title" x="895" y="224" fill="#E5E5EA" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Principal Product &amp; AI Engineer</text>
+              <text id="li-desc" x="895" y="252" fill="#8E8E93" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.06em">ENTERPRISE STANDARDIZATION · SECURITY-FIRST · OPTIMIZED UX · MULTIPLATFORM</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- GitHub Profile Header -->
+        <div class="bg-white rounded-[24px] border border-black/[0.07] p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-[#1D1D1F]">GitHub Profile Header</div>
+              <div class=" text-[10px] text-[#6E6E73]">1280 × 320 px · github.com/candraprasetya</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[10px] font-semibold">
+                <button type="button" id="gh-theme-dark" onclick="setGitHubTheme('dark')" class="px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">Obsidian</button>
+                <button type="button" id="gh-theme-light" onclick="setGitHubTheme('light')" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Putih</button>
+                <button type="button" id="gh-theme-blue" onclick="setGitHubTheme('blue')" class="px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">Biru</button>
+              </div>
+              <button type="button" onclick="downloadSocialSVG('github')" class="px-3 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-[11px] font-semibold transition cursor-pointer">Unduh SVG</button>
+              <button type="button" onclick="downloadSocialPNG('github', 1280, 320)" class="px-3 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#2997FF] text-white text-[11px] font-semibold transition cursor-pointer">Unduh PNG</button>
+            </div>
+          </div>
+          <div id="gh-preview-wrap" class="rounded-2xl overflow-hidden bg-[#0B0D11]">
+            <svg id="social-svg-github" viewBox="0 0 1280 320" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="gh-glow" cx="50%" cy="50%" r="60%">
+                  <stop id="gh-glow-stop" offset="0%" stop-color="#2997FF" stop-opacity="0.20" />
+                  <stop id="gh-glow-end" offset="100%" stop-color="#0B0D11" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect id="gh-bg" width="1280" height="320" fill="#0B0D11" />
+              <rect width="1280" height="320" fill="url(#gh-glow)" />
+              <g transform="translate(310, 106) scale(1.18)">
+                <path id="gh-mark-c" d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#FFFFFF" />
+                <path id="gh-mark-slash" d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
+              </g>
+              <text id="gh-name" x="520" y="152" fill="#FFFFFF" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="600" letter-spacing="-0.02em">Candra Prasetya</text>
+              <text id="gh-title" x="520" y="184" fill="#E5E5EA" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500">Principal Product &amp; AI Engineer</text>
+              <text id="gh-desc" x="520" y="212" fill="#8E8E93" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.06em">ENTERPRISE STANDARDIZATION · SECURITY-FIRST · OPTIMIZED UX · MULTIPLATFORM</text>
+              <text id="gh-url" x="520" y="242" fill="#2997FF" font-family="Google Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">github.com/candraprasetya</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+ </section>
+
+ </main>
+
+ <footer class="border-t border-black/[0.06] bg-white mt-16">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E6E73]">
+ <div class="flex items-center gap-2.5">
+ <svg class="h-4 w-auto" viewBox="6 12 154 82" fill="none">
+ <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="#1D1D1F" />
+ <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#0071E3" />
+ </svg>
+ <span>Candra Prasetya Brand Identity System</span>
+ </div>
+ <div class=" text-[11px]">Hinged Rounded Laptop-C · 146.0u × 74u (1.97:1) · 5.0u Hinge · 26.6°</div>
+ </div>
+ </footer>
+
+ <!-- =========================================================
+ ROCK-SOLID SELF-CONTAINED BRAND & ANIMATION ENGINE
+ (Block-comment only, parser-safe tags, guarded lifecycle)
+ ========================================================= -->
+ <script>
+ /* Exact Brand Vector Geometry Constants */
+ var PATH_LID = 'M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z';
+ var PATH_DECK = 'M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z';
+ var PATH_C = PATH_LID + ' ' + PATH_DECK;
+ var PATH_SLASH = 'M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z';
+ var PIVOT = { x: 30, y: 73.5 };
+
+ /* Global Brand State */
+ var state = {
+ font: 'outfit',
+ style: 'clean',
+ variant: 'full',
+ theme: 'obsidian'
+ };
+
+ /* Font Configurations */
+ var FONT_CONFIG = {
+ outfit: {
+ name: 'Outfit',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap',
+ cssFamily: "'Outfit', sans-serif",
+ svgFamily: 'Outfit, sans-serif',
+ cleanWeight: 500, dualFirst: 600, dualSecond: 300, capsWeight: 600,
+ trackingClean: '-0.025em', trackingCaps: '0.12em',
+ note: 'Geometris modern dengan lekuk bersih yang langsung menyatu dengan radius sudut R18 / R10 pada monogram Laptop-C/.'
+ },
+ manrope: {
+ name: 'Manrope',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap',
+ cssFamily: "'Manrope', sans-serif",
+ svgFamily: 'Manrope, sans-serif',
+ cleanWeight: 600, dualFirst: 700, dualSecond: 400, capsWeight: 700,
+ trackingClean: '-0.03em', trackingCaps: '0.10em',
+ note: 'Proporsi Neo-Grotesque Swiss yang sangat bersih, tajam, dan mudah dibaca di seluruh ukuran produk digital.'
+ },
+ space: {
+ name: 'Space Grotesk',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap',
+ cssFamily: "'Space Grotesk', sans-serif",
+ svgFamily: 'Space Grotesk, sans-serif',
+ cleanWeight: 600, dualFirst: 700, dualSecond: 400, capsWeight: 700,
+ trackingClean: '-0.03em', trackingCaps: '0.09em',
+ note: 'Karakter arsitektural-teknis yang serasi dengan bidang system architecture dan design engineering.'
+ },
+ syne: {
+ name: 'Syne',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&display=swap',
+ cssFamily: "'Syne', sans-serif",
+ svgFamily: 'Syne, sans-serif',
+ cleanWeight: 700, dualFirst: 800, dualSecond: 500, capsWeight: 700,
+ trackingClean: '-0.02em', trackingCaps: '0.08em',
+ note: 'Siluet horizontal melebar bergaya design studio yang menandingi bentang lebar 1.97:1 ikon Laptop-C/.'
+ },
+ chakra: {
+ name: 'Chakra Petch',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap',
+ cssFamily: "'Chakra Petch', sans-serif",
+ svgFamily: 'Chakra Petch, sans-serif',
+ cleanWeight: 600, dualFirst: 700, dualSecond: 400, capsWeight: 600,
+ trackingClean: '-0.01em', trackingCaps: '0.11em',
+ note: 'Struktur sudut miring dan chamfer presisi yang langsung menggemakan potongan paralel 26.6° pada ikon.'
+ },
+ mono: {
+ name: 'JetBrains Mono',
+ googleImport: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap',
+ cssFamily: "'JetBrains Mono', Google Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+ svgFamily: 'Google Sans, -apple-system, BlinkMacSystemFont, sans-serif',
+ cleanWeight: 600, dualFirst: 700, dualSecond: 400, capsWeight: 600,
+ trackingClean: '-0.035em', trackingCaps: '0.06em',
+ note: 'Estetika engineer & security specialist yang kuat, presisi, dan langsung dikenali oleh audiens teknis.'
+ }
+ };
+
+ var STYLE_LABELS = { clean: 'Clean', dual: 'Dual Weight', caps: 'Caps Wide' };
+
+ var THEME_CONFIG = {
+ obsidian: { isDark: true, bg: '#0B0D11', cFill: '#FFFFFF', slashFill: '#FFFFFF', textFill: '#FFFFFF', descFill: '#8E8E93' },
+ 'obsidian-cobalt': { isDark: true, bg: '#0B0D11', cFill: '#FFFFFF', slashFill: '#2997FF', textFill: '#FFFFFF', descFill: '#8E8E93' },
+ 'light-mono': { isDark: false, bg: '#FFFFFF', cFill: '#1D1D1F', slashFill: '#1D1D1F', textFill: '#1D1D1F', descFill: '#6E6E73' },
+ 'light-cobalt': { isDark: false, bg: '#FFFFFF', cFill: '#1D1D1F', slashFill: '#0071E3', textFill: '#1D1D1F', descFill: '#6E6E73' }
+ };
+
+ /* Toast Notification */
+ var toastTimer = null;
+ function showToast(message) {
+ try {
+ var toast = document.getElementById('toast');
+ var msg = document.getElementById('toast-msg');
+ if (!toast || !msg) return;
+ msg.textContent = message;
+ toast.classList.remove('opacity-0', 'translate-y-3');
+ toast.classList.add('opacity-100', 'translate-y-0');
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(function () {
+ toast.classList.add('opacity-0', 'translate-y-3');
+ toast.classList.remove('opacity-100', 'translate-y-0');
+ }, 2400);
+ } catch (e) {}
+ }
+
+ /* Safe Clipboard Helper (iframe-safe via execCommand) */
+ function copyTextSafe(text, toastMsg) {
+ try {
+ var ta = document.createElement('textarea');
+ ta.value = text;
+ ta.setAttribute('readonly', '');
+ ta.style.position = 'fixed';
+ ta.style.top = '-9999px';
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand('copy');
+ document.body.removeChild(ta);
+ showToast(toastMsg || 'Disalin ke clipboard');
+ } catch (err) {
+ showToast('Gagal menyalin');
+ }
+ }
+
+ function copyHex(hex) {
+ copyTextSafe(hex, 'Kode warna ' + hex + ' disalin');
+ }
+
+ /* Typography & Hero Controls */
+ function applyTypography() {
+ try {
+ var cfg = FONT_CONFIG[state.font] || FONT_CONFIG.outfit;
+ var wordmarks = document.querySelectorAll('.live-wordmark');
+
+ wordmarks.forEach(function (el) {
+ el.style.fontFamily = cfg.cssFamily;
+ var first = el.querySelector('.wm-first');
+ var second = el.querySelector('.wm-second');
+
+ if (state.style === 'caps') {
+ el.style.textTransform = 'uppercase';
+ el.style.letterSpacing = cfg.trackingCaps;
+ if (first) first.style.fontWeight = cfg.capsWeight;
+ if (second) {
+ second.style.fontWeight = cfg.capsWeight;
+ second.style.opacity = '1';
+ }
+ } else if (state.style === 'dual') {
+ el.style.textTransform = 'none';
+ el.style.letterSpacing = cfg.trackingClean;
+ if (first) first.style.fontWeight = cfg.dualFirst;
+ if (second) {
+ second.style.fontWeight = cfg.dualSecond;
+ second.style.opacity = '0.78';
+ }
+ } else {
+ el.style.textTransform = 'none';
+ el.style.letterSpacing = cfg.trackingClean;
+ if (first) first.style.fontWeight = cfg.cleanWeight;
+ if (second) {
+ second.style.fontWeight = cfg.cleanWeight;
+ second.style.opacity = '1';
+ }
+ }
+ });
+
+ var comboText = cfg.name + ' · ' + STYLE_LABELS[state.style];
+ var activeLabel = document.getElementById('hero-active-font-label');
+ var typoHeading = document.getElementById('typo-section-heading');
+ var typoBadge = document.getElementById('typo-font-badge');
+ var typoNote = document.getElementById('typo-font-note');
+
+ if (activeLabel) activeLabel.textContent = comboText;
+ if (typoHeading) typoHeading.textContent = cfg.name + ' + Inter + JetBrains Mono';
+ if (typoBadge) typoBadge.textContent = comboText;
+ if (typoNote) typoNote.textContent = cfg.note;
+
+ ['clean', 'dual', 'caps'].forEach(function (key) {
+ var btn = document.getElementById('style-btn-' + key);
+ if (!btn) return;
+ btn.className = key === state.style
+ ? 'px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+
+ updateFontCardsUI();
+ syncAnimWordmarkStyle();
+ } catch (e) {}
+ }
+
+ function updateFontCardsUI() {
+ var isDark = THEME_CONFIG[state.theme].isDark;
+ Object.keys(FONT_CONFIG).forEach(function (key) {
+ var card = document.getElementById('font-card-' + key);
+ if (!card) return;
+ var tag = card.querySelector('.font-card-tag');
+ var isActive = key === state.font;
+
+ if (isDark) {
+ card.className = isActive
+ ? 'font-card text-left p-3.5 rounded-2xl border border-[#2997FF] bg-[#0071E3]/20 text-white transition cursor-pointer'
+ : 'font-card text-left p-3.5 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-white/85 transition cursor-pointer';
+ if (tag) {
+ tag.className = isActive
+ ? 'font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold bg-[#2997FF] text-[#0B0D11]'
+ : 'font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold bg-white/10 text-white/75';
+ }
+ } else {
+ card.className = isActive
+ ? 'font-card text-left p-3.5 rounded-2xl border border-[#0071E3] bg-[#0071E3]/[0.07] text-[#1D1D1F] transition cursor-pointer'
+ : 'font-card text-left p-3.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7]/70 hover:bg-[#F5F5F7] text-[#1D1D1F] transition cursor-pointer';
+ if (tag) {
+ tag.className = isActive
+ ? 'font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold bg-[#0071E3] text-white'
+ : 'font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold bg-black/[0.07] text-[#6E6E73]';
+ }
+ }
+ });
+ }
+
+ function setLogotypeFont(fontKey) {
+ if (!FONT_CONFIG[fontKey]) return;
+ state.font = fontKey;
+ applyTypography();
+ showToast('Font diubah ke ' + FONT_CONFIG[fontKey].name);
+ }
+
+ function setLogotypeStyle(styleKey) {
+ if (!STYLE_LABELS[styleKey]) return;
+ state.style = styleKey;
+ applyTypography();
+ }
+
+ function setHeroVariant(variantKey) {
+ state.variant = variantKey;
+ var textGroup = document.getElementById('hero-text-group');
+ var desc = document.getElementById('hero-descriptor');
+ var markSvg = document.getElementById('hero-mark-svg');
+
+ if (variantKey === 'icon') {
+ if (textGroup) textGroup.classList.add('hidden');
+ if (markSvg) {
+ markSvg.classList.remove('h-14', 'sm:h-[72px]');
+ markSvg.classList.add('h-24', 'sm:h-32');
+ }
+ } else {
+ if (textGroup) textGroup.classList.remove('hidden');
+ if (markSvg) {
+ markSvg.classList.remove('h-24', 'sm:h-32');
+ markSvg.classList.add('h-14', 'sm:h-[72px]');
+ }
+ if (desc) desc.classList.toggle('hidden', variantKey === 'clean');
+ }
+
+ ['full', 'clean', 'icon'].forEach(function (key) {
+ var btn = document.getElementById('var-btn-' + key);
+ if (!btn) return;
+ btn.className = key === variantKey
+ ? 'px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function setHeroTheme(themeKey) {
+ var t = THEME_CONFIG[themeKey];
+ if (!t) return;
+ state.theme = themeKey;
+
+ var stage = document.getElementById('hero-stage');
+ var glow1 = document.getElementById('hero-glow-1');
+ var glow2 = document.getElementById('hero-glow-2');
+ var pill = document.getElementById('hero-status-pill');
+ var activeFontLabel = document.getElementById('hero-active-font-label');
+ var markC = document.getElementById('hero-mark-c');
+ var markSlash = document.getElementById('hero-mark-slash');
+ var wordmark = document.getElementById('hero-wordmark');
+ var desc = document.getElementById('hero-descriptor');
+ var gridLabel = document.getElementById('font-grid-label');
+
+ if (stage) stage.style.backgroundColor = t.bg;
+ if (markC) markC.setAttribute('fill', t.cFill);
+ if (markSlash) markSlash.setAttribute('fill', t.slashFill);
+ if (wordmark) wordmark.style.color = t.textFill;
+ if (desc) desc.style.color = t.descFill;
+
+ if (t.isDark) {
+ if (glow1) glow1.classList.remove('hidden');
+ if (glow2) glow2.classList.remove('hidden');
+ if (pill) pill.className = 'relative z-10 mb-8 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.07] border border-white/10 text-white/85';
+ if (activeFontLabel) activeFontLabel.className = 'text-white';
+ if (gridLabel) gridLabel.className = 'text-[11px] font-semibold uppercase tracking-widest text-white/50 text-center mb-3';
+ } else {
+ if (glow1) glow1.classList.add('hidden');
+ if (glow2) glow2.classList.add('hidden');
+ if (pill) pill.className = 'relative z-10 mb-8 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-medium bg-black/[0.04] border border-black/[0.08] text-[#424245]';
+ if (activeFontLabel) activeFontLabel.className = 'text-[#1D1D1F]';
+ if (gridLabel) gridLabel.className = 'text-[11px] font-semibold uppercase tracking-widest text-[#6E6E73] text-center mb-3';
+ }
+
+ Object.keys(THEME_CONFIG).forEach(function (key) {
+ var btn = document.getElementById('theme-btn-' + key);
+ if (!btn) return;
+ if (key === themeKey) {
+ btn.className = t.isDark
+ ? 'px-3 py-1.5 rounded-full bg-[#0B0D11] text-white transition cursor-pointer'
+ : 'px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer';
+ } else {
+ btn.className = 'px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ }
+ });
+
+ updateFontCardsUI();
+ }
+
+ function setAnatomyFocus(mode) {
+ var cGroup = document.getElementById('anat-c-group');
+ var slashGroup = document.getElementById('anat-slash-group');
+ var gapGroup = document.getElementById('anat-gap-group');
+
+ var setFocus = function (el, focused) {
+ if (!el) return;
+ el.classList.toggle('anat-focus', focused);
+ el.classList.toggle('anat-dim', !focused);
+ };
+
+ setFocus(cGroup, mode === 'all' || mode === 'c');
+ setFocus(slashGroup, mode === 'all' || mode === 'slash');
+ setFocus(gapGroup, mode === 'all' || mode === 'gap');
+
+ ['all', 'c', 'slash', 'gap'].forEach(function (key) {
+ var btn = document.getElementById('anat-btn-' + key);
+ if (!btn) return;
+ btn.className = key === mode
+ ? 'px-3 py-1.5 rounded-full bg-[#1D1D1F] text-white transition cursor-pointer'
+ : 'px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ /* Static Brand SVG Exporter */
+ function downloadBrandSVG(layout, themeKey) {
+ try {
+ var cfg = FONT_CONFIG[state.font] || FONT_CONFIG.outfit;
+ var theme = THEME_CONFIG[themeKey] || THEME_CONFIG['light-cobalt'];
+
+ var firstWeight = state.style === 'caps' ? cfg.capsWeight : (state.style === 'dual' ? cfg.dualFirst : cfg.cleanWeight);
+ var secondWeight = state.style === 'caps' ? cfg.capsWeight : (state.style === 'dual' ? cfg.dualSecond : cfg.cleanWeight);
+ var secondOpacity = state.style === 'dual' ? '0.78' : '1';
+ var firstText = state.style === 'caps' ? 'CANDRA' : 'Candra';
+ var secondText = state.style === 'caps' ? ' PRASETYA' : ' Prasetya';
+ var letterSpacing = state.style === 'caps' ? cfg.trackingCaps : cfg.trackingClean;
+ var styleOpen = '<' + 'style>';
+ var styleClose = '<' + '/style>';
+ var svgClose = '<' + '/svg>';
+ var fontStyleTag = styleOpen + "@import url('" + cfg.googleImport + "');" + styleClose;
+
+ var lines = [];
+ if (layout === 'mark') {
+ lines = [
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 12 154 82" width="616" height="328" fill="none">',
+ ' <path d="' + PATH_C + '" fill="' + theme.cFill + '" />',
+ ' <path d="' + PATH_SLASH + '" fill="' + theme.slashFill + '" />',
+ svgClose
+ ];
+ } else if (layout === 'app-icon') {
+ lines = [
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" fill="none">',
+ ' <rect width="256" height="256" rx="56" fill="' + theme.bg + '" />',
+ ' <g transform="translate(27, 64) scale(1.22)">',
+ ' <path d="' + PATH_C + '" fill="' + theme.cFill + '" />',
+ ' <path d="' + PATH_SLASH + '" fill="' + theme.slashFill + '" />',
+ ' </g>',
+ svgClose
+ ];
+ } else if (layout === 'stacked') {
+ lines = [
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="1040" height="520" fill="none">',
+ ' ' + fontStyleTag,
+ ' <g transform="translate(175, 28)">',
+ ' <path d="' + PATH_C + '" fill="' + theme.cFill + '" />',
+ ' <path d="' + PATH_SLASH + '" fill="' + theme.slashFill + '" />',
+ ' </g>',
+ ' <text x="260" y="182" text-anchor="middle" fill="' + theme.textFill + '" font-family="' + cfg.svgFamily + '" font-size="40" letter-spacing="' + letterSpacing + '">',
+ ' <tspan font-weight="' + firstWeight + '">' + firstText + '</tspan><tspan font-weight="' + secondWeight + '" fill-opacity="' + secondOpacity + '">' + secondText + '</tspan>',
+ ' </text>',
+ ' <text x="260" y="212" text-anchor="middle" fill="' + theme.descFill + '" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.2">ARCHITECTURE · DESIGN SYSTEMS · SECURITY</text>',
+ svgClose
+ ];
+ } else {
+ var showDesc = layout === 'horizontal-full';
+ var textY = showDesc ? 64 : 74;
+ lines = [
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 120" width="1360" height="240" fill="none">',
+ ' ' + fontStyleTag,
+ ' <g transform="translate(18, 12) scale(0.95)">',
+ ' <path d="' + PATH_C + '" fill="' + theme.cFill + '" />',
+ ' <path d="' + PATH_SLASH + '" fill="' + theme.slashFill + '" />',
+ ' </g>',
+ ' <text x="204" y="' + textY + '" fill="' + theme.textFill + '" font-family="' + cfg.svgFamily + '" font-size="48" letter-spacing="' + letterSpacing + '">',
+ ' <tspan font-weight="' + firstWeight + '">' + firstText + '</tspan><tspan font-weight="' + secondWeight + '" fill-opacity="' + secondOpacity + '">' + secondText + '</tspan>',
+ ' </text>'
+ ];
+ if (showDesc) {
+ lines.push(' <text x="206" y="92" fill="' + theme.descFill + '" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" letter-spacing="3.0">ARCHITECTURE · DESIGN SYSTEMS · SECURITY</text>');
+ }
+ lines.push(svgClose);
+ }
+
+ var blob = new Blob([lines.join('\n')], { type: 'image/svg+xml;charset=utf-8' });
+ var url = URL.createObjectURL(blob);
+ var link = document.createElement('a');
+ link.href = url;
+ link.download = 'candra-prasetya-' + layout + '-' + state.font + '-' + themeKey + '.svg';
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+ showToast('Mengunduh SVG (' + layout + ' · ' + cfg.name + ')');
+ } catch (err) {
+ showToast('Gagal mengekspor SVG');
+ }
+ }
+
+ /* =========================================================
+ 02 · LOGO ANIMATION STUDIO ENGINE (CLOSED-FORM SPRING)
+ ========================================================= */
+ var animState = {
+ variant: 'boot',
+ format: 'full',
+ theme: 'obsidian-cobalt',
+ physics: 'apple',
+ speed: 1,
+ playing: true,
+ loop: false,
+ guides: false,
+ tilt: true,
+ sound: false,
+ progress: 0,
+ lastTime: 0,
+ rafId: null,
+ audioFired: {},
+ pointer: { active: false, nx: 0, ny: 0, curX: 0, curY: 0, px: 50, py: 45 }
+ };
+
+ var PHYSICS_CONFIG = {
+ apple: { label: 'Apple Spring', stiffness: 180, damping: 18, timeScale: 1.0 },
+ snappy: { label: 'Snappy', stiffness: 420, damping: 24, timeScale: 1.45 },
+ cinematic: { label: 'Cinematic', stiffness: 95, damping: 14, timeScale: 0.65 }
+ };
+
+ var ANIM_VARIANTS = {
+ boot: {
+ id: 'boot', num: '01', title: 'Hinge Boot Reveal', duration: 2.4, defaultLoop: false,
+ tracks: { deck: [0, 26], lid: [14, 58], slash: [42, 74], type: [60, 98] },
+ phases: [{ t: 0, label: 'Deck Land' }, { t: 0.14, label: 'Hinge Unfold' }, { t: 0.42, label: '26.6° Slash' }, { t: 0.62, label: 'Wordmark' }]
+ },
+ blueprint: {
+ id: 'blueprint', num: '02', title: 'Blueprint Vector Draw', duration: 2.8, defaultLoop: false,
+ tracks: { deck: [10, 62], lid: [12, 66], slash: [22, 72], type: [72, 100] },
+ phases: [{ t: 0, label: 'CAD Guides' }, { t: 0.12, label: 'Vector Trace' }, { t: 0.60, label: 'Solid Bloom' }, { t: 0.76, label: 'Type Settle' }]
+ },
+ slash: {
+ id: 'slash', num: '03', title: '26.6° Kinetic Slash', duration: 2.1, defaultLoop: false,
+ tracks: { deck: [26, 68], lid: [26, 70], slash: [0, 48], type: [52, 96] },
+ phases: [{ t: 0, label: 'Cobalt Laser' }, { t: 0.24, label: 'Channel Part' }, { t: 0.48, label: 'Spring Lock' }, { t: 0.68, label: 'Specular Sheen' }]
+ },
+ cipher: {
+ id: 'cipher', num: '04', title: 'Security Cipher Lock', duration: 2.5, defaultLoop: false,
+ tracks: { deck: [8, 48], lid: [8, 48], slash: [12, 52], type: [48, 96] },
+ phases: [{ t: 0, label: 'Scanline Sweep' }, { t: 0.22, label: 'Coord Lock' }, { t: 0.48, label: 'Cipher Decrypt' }, { t: 0.80, label: 'Verified' }]
+ },
+ magnetic: {
+ id: 'magnetic', num: '05', title: 'Magnetic Assemble', duration: 2.2, defaultLoop: false,
+ tracks: { deck: [0, 40], lid: [8, 52], slash: [16, 62], type: [54, 96] },
+ phases: [{ t: 0, label: '3-Axis Glide' }, { t: 0.34, label: 'Spring Overshoot' }, { t: 0.56, label: 'Align Pulse' }, { t: 0.72, label: 'Wordmark' }]
+ },
+ pulse: {
+ id: 'pulse', num: '06', title: 'Terminal Pulse Loader', duration: 2.4, defaultLoop: true,
+ tracks: { deck: [0, 100], lid: [0, 100], slash: [0, 100], type: [0, 100] },
+ phases: [{ t: 0, label: 'Lid Breath' }, { t: 0.33, label: 'Cobalt Pulse' }, { t: 0.66, label: 'Status Rhythm' }]
+ },
+ minimal: {
+ id: 'minimal', num: '07', title: 'Minimal Settle', duration: 1.8, defaultLoop: false,
+ tracks: { deck: [0, 55], lid: [0, 55], slash: [8, 62], type: [32, 95] },
+ phases: [{ t: 0, label: 'Optical Scale' }, { t: 0.35, label: 'Vertical Glide' }, { t: 0.70, label: 'Editorial Rest' }]
+ },
+ shimmer: {
+ id: 'shimmer', num: '08', title: 'Obsidian Shimmer Loop', duration: 3.0, defaultLoop: true,
+ tracks: { deck: [18, 82], lid: [18, 82], slash: [22, 86], type: [0, 100] },
+ phases: [{ t: 0, label: 'Ambient Rest' }, { t: 0.24, label: '26.6° Sheen' }, { t: 0.76, label: 'Reset' }]
+ },
+ assemble: {
+ id: 'assemble', num: '09', title: 'Precision Modular Assembly', duration: 2.6, defaultLoop: false,
+ tracks: { deck: [0, 34], lid: [18, 56], slash: [38, 72], type: [60, 96] },
+ phases: [{ t: 0, label: 'Deck Dock' }, { t: 0.18, label: 'Lid Snap' }, { t: 0.38, label: '26.6° Lock' }, { t: 0.62, label: 'Type Assemble' }]
+ },
+ hologram: {
+ id: 'hologram', num: '10', title: 'Hologram Depth Unfold', duration: 2.5, defaultLoop: false,
+ tracks: { deck: [0, 44], lid: [10, 54], slash: [22, 66], type: [52, 96] },
+ phases: [{ t: 0, label: 'Z-Depth Bloom' }, { t: 0.24, label: 'Scanline Sweep' }, { t: 0.52, label: 'Optical Lock' }, { t: 0.76, label: 'Type Focus' }]
+ },
+ origami: {
+ id: 'origami', num: '11', title: 'Kinetic Hinge Fold', duration: 2.4, defaultLoop: false,
+ tracks: { deck: [0, 36], lid: [16, 58], slash: [36, 70], type: [56, 95] },
+ phases: [{ t: 0, label: 'Deck Unfold' }, { t: 0.16, label: 'Hinge Swing' }, { t: 0.38, label: 'Slash Snap' }, { t: 0.60, label: 'Type Settle' }]
+ },
+ orbit: {
+ id: 'orbit', num: '12', title: 'Orbital Gravity Lock', duration: 2.8, defaultLoop: false,
+ tracks: { deck: [0, 58], lid: [6, 62], slash: [12, 68], type: [58, 98] },
+ phases: [{ t: 0, label: 'Orbital Entry' }, { t: 0.32, label: 'Gravity Pull' }, { t: 0.62, label: 'Core Lock' }, { t: 0.80, label: 'Wordmark' }]
+ },
+ lightning: {
+ id: 'lightning', num: '13', title: 'Laptop-C Lightning Slice', duration: 2.8, defaultLoop: false,
+ tracks: { deck: [0, 34], lid: [6, 38], slash: [34, 66], type: [66, 98] },
+ phases: [{ t: 0, label: 'Laptop Unfold' }, { t: 0.34, label: 'Lightning Strike' }, { t: 0.52, label: '26.6° Slice' }, { t: 0.72, label: 'Type Reveal' }]
+ },
+ typewriter: {
+ id: 'typewriter', num: '14', title: 'Mechanical Keycap Strike', duration: 2.6, defaultLoop: false,
+ tracks: { deck: [0, 26], lid: [14, 48], slash: [30, 62], type: [52, 96] },
+ phases: [{ t: 0, label: 'Switch Base' }, { t: 0.14, label: 'Keycap Strike' }, { t: 0.38, label: 'Tactile Bounce' }, { t: 0.62, label: 'Type Clack' }]
+ },
+ pendulum: {
+ id: 'pendulum', num: '15', title: 'Newton\'s Cradle Impact', duration: 2.7, defaultLoop: false,
+ tracks: { deck: [0, 30], lid: [8, 52], slash: [36, 78], type: [62, 96] },
+ phases: [{ t: 0, label: 'Pendulum Swing' }, { t: 0.34, label: 'Kinetic Transfer' }, { t: 0.56, label: 'Slash Kick' }, { t: 0.78, label: 'Equilibrium' }]
+ },
+ liquid: {
+ id: 'liquid', num: '16', title: 'Mercury Magnetic Merge', duration: 2.5, defaultLoop: false,
+ tracks: { deck: [0, 48], lid: [8, 54], slash: [16, 62], type: [54, 95] },
+ phases: [{ t: 0, label: 'Liquid Stretch' }, { t: 0.28, label: 'Surface Tension' }, { t: 0.54, label: 'Solid Coalesce' }, { t: 0.76, label: 'Type Settle' }]
+ },
+ glitch: {
+ id: 'glitch', num: '17', title: 'Quantum Phase Teleport', duration: 2.4, defaultLoop: false,
+ tracks: { deck: [0, 44], lid: [6, 50], slash: [14, 58], type: [48, 94] },
+ phases: [{ t: 0, label: 'Phase Shift' }, { t: 0.24, label: 'Quantum Jitter' }, { t: 0.52, label: 'Zero-Jitter Lock' }, { t: 0.74, label: 'Type Sync' }]
+ }
+ };
+
+ /* Pure Math Helpers (NaN/Infinity Safe) */
+ function clamp(v, min, max) {
+ if (typeof min !== 'number') min = 0;
+ if (typeof max !== 'number') max = 1;
+ if (!isFinite(v)) return min;
+ return Math.max(min, Math.min(max, v));
+ }
+ function norm(t, a, b) {
+ if (b <= a) return t >= a ? 1 : 0;
+ return clamp((t - a) / (b - a), 0, 1);
+ }
+ function easeOutCubic(x) {
+ var u = clamp(x, 0, 1);
+ return 1 - Math.pow(1 - u, 3);
+ }
+ function easeInOutCubic(x) {
+ var u = clamp(x, 0, 1);
+ return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+ }
+
+ /* Exact Closed-Form Analytical Damped Spring for u in [0, 1] */
+ function springEval(u, stiffnessOverride, dampingOverride) {
+ var x = clamp(u, 0, 1);
+ if (x <= 0) return 0;
+ if (x >= 1) return 1;
+ var p = PHYSICS_CONFIG[animState.physics] || PHYSICS_CONFIG.apple;
+ var k = Math.max(10, stiffnessOverride || p.stiffness);
+ var c = Math.max(2, dampingOverride || p.damping);
+ var w0 = Math.sqrt(k);
+ var zeta = c / (2 * w0);
+ var tau = x * 1.15;
+ var val = 1;
+ if (zeta < 0.999) {
+ var wd = w0 * Math.sqrt(1 - zeta * zeta);
+ var env = Math.exp(-zeta * w0 * tau);
+ val = 1 - env * (Math.cos(wd * tau) + (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * tau));
+ } else {
+ val = 1 - Math.exp(-w0 * tau) * (1 + w0 * tau);
+ }
+ return isFinite(val) ? val : x;
+ }
+
+ /* Optional Web Audio Synth (Default OFF) */
+ var audioCtx = null;
+ function playCue(type) {
+ if (!animState.sound) return;
+ try {
+ var AC = window.AudioContext || window.webkitAudioContext;
+ if (!AC) return;
+ if (!audioCtx) audioCtx = new AC();
+ if (audioCtx.state === 'suspended') audioCtx.resume();
+ var now = audioCtx.currentTime;
+ var osc = audioCtx.createOscillator();
+ var gain = audioCtx.createGain();
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+
+ if (type === 'hinge') {
+ osc.type = 'sine';
+ osc.frequency.setValueAtTime(190, now);
+ osc.frequency.exponentialRampToValueAtTime(380, now + 0.06);
+ gain.gain.setValueAtTime(0.03, now);
+ gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+ osc.start(now);
+ osc.stop(now + 0.12);
+ } else {
+ osc.type = 'triangle';
+ osc.frequency.setValueAtTime(587, now);
+ osc.frequency.exponentialRampToValueAtTime(880, now + 0.07);
+ gain.gain.setValueAtTime(0.032, now);
+ gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+ osc.start(now);
+ osc.stop(now + 0.22);
+ }
+ } catch (e) {}
+ }
+
+ /* Dedicated Per-Character Kinetic Wordmark Builder */
+ var CIPHER_GLYPHS = '01/\\#<>_+[]';
+ var animChars = [];
+
+ function buildAnimWordmark() {
+ var container = document.getElementById('anim-wordmark');
+ if (!container) return;
+ var firstStr = 'Candra';
+ var secondStr = ' Prasetya';
+ var html = '';
+ firstStr.split('').forEach(function (ch) {
+ html += '<span class="char-wrap"><span class="char-inner" data-part="first" data-char="' + ch + '">' + ch + '</span></span>';
+ });
+ secondStr.split('').forEach(function (ch) {
+ var disp = ch === ' ' ? '&nbsp;' : ch;
+ html += '<span class="char-wrap"><span class="char-inner" data-part="second" data-char="' + ch + '">' + disp + '</span></span>';
+ });
+ container.innerHTML = html;
+ animChars = Array.prototype.slice.call(container.querySelectorAll('.char-inner'));
+ syncAnimWordmarkStyle();
+ }
+
+ function syncAnimWordmarkStyle() {
+ var container = document.getElementById('anim-wordmark');
+ if (!container) return;
+ var cfg = FONT_CONFIG[state.font] || FONT_CONFIG.outfit;
+ container.style.fontFamily = cfg.cssFamily;
+ container.style.textTransform = state.style === 'caps' ? 'uppercase' : 'none';
+ container.style.letterSpacing = state.style === 'caps' ? cfg.trackingCaps : cfg.trackingClean;
+
+ var wFirst = state.style === 'caps' ? cfg.capsWeight : (state.style === 'dual' ? cfg.dualFirst : cfg.cleanWeight);
+ var wSecond = state.style === 'caps' ? cfg.capsWeight : (state.style === 'dual' ? cfg.dualSecond : cfg.cleanWeight);
+ var opSecond = state.style === 'dual' ? '0.78' : '1';
+
+ animChars.forEach(function (sp) {
+ var isFirst = sp.getAttribute('data-part') === 'first';
+ sp.style.fontWeight = isFirst ? wFirst : wSecond;
+ sp.setAttribute('data-base-op', isFirst ? '1' : opSecond);
+ });
+ }
+
+ /* Cache Animation DOM Elements */
+ var animEls = {};
+ var strokeLens = { deck: 160, lid: 220, slash: 180 };
+
+ function cacheAnimElements() {
+ var ids = [
+ 'anim-stage', 'anim-lockup', 'anim-spotlight', 'anim-grid-overlay',
+ 'anim-deck-g', 'anim-lid-g', 'anim-slash-g', 'anim-full-laptop-g', 'anim-full-deck', 'anim-full-lid',
+ 'anim-deck-path', 'anim-lid-path', 'anim-slash-path',
+ 'anim-channel-glow', 'anim-channel-laser', 'anim-hinge-ring',
+ 'anim-stroke-layer', 'anim-stroke-deck', 'anim-stroke-lid', 'anim-stroke-slash', 'anim-pen-dot',
+ 'anim-shimmer-rect', 'anim-scanline', 'anim-cad-guides',
+ 'anim-wordmark', 'anim-descriptor', 'anim-text-group', 'anim-svg',
+ 'anim-scrubber', 'anim-playhead', 'anim-timer-readout',
+ 'hud-time', 'hud-lid-angle', 'hud-phase', 'anim-hud-variant', 'ctx-mobile-prog'
+ ];
+ ids.forEach(function (id) { animEls[id] = document.getElementById(id); });
+
+ try {
+ if (animEls['anim-stroke-deck'] && animEls['anim-stroke-deck'].getTotalLength) {
+ strokeLens.deck = animEls['anim-stroke-deck'].getTotalLength() || 160;
+ strokeLens.lid = animEls['anim-stroke-lid'].getTotalLength() || 220;
+ strokeLens.slash = animEls['anim-stroke-slash'].getTotalLength() || 180;
+ animEls['anim-stroke-deck'].style.strokeDasharray = strokeLens.deck;
+ animEls['anim-stroke-lid'].style.strokeDasharray = strokeLens.lid;
+ animEls['anim-stroke-slash'].style.strokeDasharray = strokeLens.slash;
+ }
+ } catch (e) {}
+ }
+
+ /* Animation Controls */
+ function setAnimFormat(fmt) {
+ animState.format = fmt;
+ if (fmt === 'icon') {
+ if (animEls['anim-text-group']) animEls['anim-text-group'].classList.add('hidden');
+ if (animEls['anim-svg']) {
+ animEls['anim-svg'].classList.remove('h-20', 'sm:h-[104px]');
+ animEls['anim-svg'].classList.add('h-28', 'sm:h-36');
+ }
+ } else {
+ if (animEls['anim-text-group']) animEls['anim-text-group'].classList.remove('hidden');
+ if (animEls['anim-svg']) {
+ animEls['anim-svg'].classList.remove('h-28', 'sm:h-36');
+ animEls['anim-svg'].classList.add('h-20', 'sm:h-[104px]');
+ }
+ if (animEls['anim-descriptor']) animEls['anim-descriptor'].classList.toggle('hidden', fmt === 'clean');
+ }
+ ['full', 'clean', 'icon'].forEach(function (k) {
+ var b = document.getElementById('anim-fmt-' + k);
+ if (!b) return;
+ b.className = k === fmt
+ ? 'px-2.5 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function setAnimTheme(themeKey) {
+ var t = THEME_CONFIG[themeKey];
+ if (!t) return;
+ animState.theme = themeKey;
+
+ if (animEls['anim-stage']) animEls['anim-stage'].style.backgroundColor = t.bg;
+ if (animEls['anim-deck-path']) animEls['anim-deck-path'].setAttribute('fill', t.cFill);
+ if (animEls['anim-lid-path']) animEls['anim-lid-path'].setAttribute('fill', t.cFill);
+ if (animEls['anim-slash-path']) {
+ animEls['anim-slash-path'].setAttribute('fill', animState.variant === 'pulse' ? 'url(#anim-pulse-grad)' : t.slashFill);
+ }
+ if (animEls['anim-stroke-deck']) animEls['anim-stroke-deck'].setAttribute('stroke', t.cFill);
+ if (animEls['anim-stroke-lid']) animEls['anim-stroke-lid'].setAttribute('stroke', t.cFill);
+ if (animEls['anim-stroke-slash']) animEls['anim-stroke-slash'].setAttribute('stroke', t.slashFill);
+ if (animEls['anim-wordmark']) animEls['anim-wordmark'].style.color = t.textFill;
+ if (animEls['anim-descriptor']) animEls['anim-descriptor'].style.color = t.descFill;
+
+ var g1 = document.getElementById('anim-glow-1');
+ var g2 = document.getElementById('anim-glow-2');
+ var pill = document.getElementById('anim-stage-pill');
+ var hud = document.getElementById('anim-hud-telemetry');
+ var scrub = document.getElementById('anim-scrubber-bar');
+
+ if (t.isDark) {
+ if (g1) g1.classList.remove('hidden');
+ if (g2) g2.classList.remove('hidden');
+ if (pill) pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.07] border border-white/10 text-white/85';
+ if (hud) hud.className = 'inline-flex items-center gap-3 px-3 py-1.5 rounded-full text-[10px]  bg-white/[0.06] border border-white/10 text-white/75';
+ if (scrub) scrub.className = 'relative z-10 bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-md space-y-2.5 text-white';
+ if (animEls['anim-grid-overlay']) {
+ animEls['anim-grid-overlay'].classList.add('stage-dot-dark');
+ animEls['anim-grid-overlay'].classList.remove('stage-dot-light');
+ }
+ } else {
+ if (g1) g1.classList.add('hidden');
+ if (g2) g2.classList.add('hidden');
+ if (pill) pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium bg-black/[0.05] border border-black/[0.08] text-[#1D1D1F]';
+ if (hud) hud.className = 'inline-flex items-center gap-3 px-3 py-1.5 rounded-full text-[10px]  bg-black/[0.05] border border-black/[0.08] text-[#424245]';
+ if (scrub) scrub.className = 'relative z-10 bg-black/[0.05] border border-black/[0.08] rounded-2xl px-4 py-3 backdrop-blur-md space-y-2.5 text-[#1D1D1F]';
+ if (animEls['anim-grid-overlay']) {
+ animEls['anim-grid-overlay'].classList.remove('stage-dot-dark');
+ animEls['anim-grid-overlay'].classList.add('stage-dot-light');
+ }
+ }
+
+ Object.keys(THEME_CONFIG).forEach(function (k) {
+ var b = document.getElementById('anim-theme-' + k);
+ if (!b) return;
+ b.className = k === themeKey
+ ? (t.isDark ? 'px-2.5 py-1 rounded-full bg-[#0B0D11] text-white transition cursor-pointer' : 'px-2.5 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer')
+ : 'px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function setAnimPhysics(phys) {
+ if (!PHYSICS_CONFIG[phys]) return;
+ animState.physics = phys;
+ ['apple', 'snappy', 'cinematic'].forEach(function (k) {
+ var b = document.getElementById('anim-phys-' + k);
+ if (!b) return;
+ b.className = k === phys
+ ? 'px-2.5 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-2.5 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ replayAnimation();
+ showToast('Physics: ' + PHYSICS_CONFIG[phys].label);
+ }
+
+ function setAnimSpeed(spd) {
+ animState.speed = spd;
+ [0.5, 1, 1.5, 2].forEach(function (v) {
+ var b = document.getElementById('anim-spd-' + v);
+ if (!b) return;
+ b.className = v === spd
+ ? 'px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function toggleGuides() {
+ animState.guides = !animState.guides;
+ var b = document.getElementById('anim-guides-btn');
+ if (b) {
+ b.className = animState.guides
+ ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] text-xs font-semibold border border-[#0071E3]/30 transition cursor-pointer'
+ : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-semibold border border-black/[0.06] transition cursor-pointer';
+ }
+ if (animEls['anim-grid-overlay']) animEls['anim-grid-overlay'].style.opacity = animState.guides ? '1' : '0';
+ renderAnimationFrame(animState.progress);
+ }
+
+ function toggleTilt() {
+ animState.tilt = !animState.tilt;
+ var b = document.getElementById('anim-tilt-btn');
+ if (b) {
+ b.className = animState.tilt
+ ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] text-xs font-semibold border border-[#0071E3]/30 transition cursor-pointer'
+ : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-semibold border border-black/[0.06] transition cursor-pointer';
+ }
+ if (!animState.tilt && animEls['anim-lockup']) {
+ animEls['anim-lockup'].style.transform = 'rotateX(0deg) rotateY(0deg)';
+ }
+ }
+
+ function toggleSound() {
+ animState.sound = !animState.sound;
+ var b = document.getElementById('anim-sound-btn');
+ var lbl = document.getElementById('anim-sound-label');
+ if (lbl) lbl.textContent = animState.sound ? 'Suara: On' : 'Suara: Off';
+ if (b) {
+ b.className = animState.sound
+ ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] text-xs font-semibold border border-[#0071E3]/30 transition cursor-pointer'
+ : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-semibold border border-black/[0.06] transition cursor-pointer';
+ }
+ if (animState.sound) {
+ playCue('hinge');
+ }
+ }
+
+ function updateTransportUI() {
+ var pl = document.getElementById('anim-play-label');
+ if (pl) pl.textContent = animState.playing ? 'Pause' : 'Play';
+ var ll = document.getElementById('anim-loop-label');
+ if (ll) ll.textContent = animState.loop ? 'Loop: On' : 'Loop: Off';
+ }
+
+ function togglePlayAnimation() {
+ if (!animState.playing && animState.progress >= 0.999) {
+ animState.progress = 0;
+ animState.audioFired = {};
+ }
+ animState.playing = !animState.playing;
+ animState.lastTime = performance.now();
+ updateTransportUI();
+ }
+
+ function replayAnimation() {
+ animState.progress = 0;
+ animState.audioFired = {};
+ animState.playing = true;
+ animState.lastTime = performance.now();
+ updateTransportUI();
+ renderAnimationFrame(0);
+ }
+
+ function toggleLoopAnimation() {
+ animState.loop = !animState.loop;
+ updateTransportUI();
+ }
+
+ function stepAnimVariant(dir) {
+ var keys = Object.keys(ANIM_VARIANTS);
+ var idx = keys.indexOf(animState.variant);
+ if (idx < 0) idx = 0;
+ var nextIdx = (idx + dir + keys.length) % keys.length;
+ selectAnimVariant(keys[nextIdx], true);
+ }
+
+ function selectAnimVariant(id, skipScroll) {
+ var meta = ANIM_VARIANTS[id];
+ if (!meta) return;
+ if (!skipScroll) {
+ var stage = document.getElementById('anim-scrubber-bar');
+ if (stage && stage.parentElement) {
+ stage.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ }
+ }
+ animState.variant = id;
+ animState.loop = meta.defaultLoop;
+ animState.progress = 0;
+ animState.audioFired = {};
+ animState.playing = true;
+ animState.lastTime = performance.now();
+
+ Object.keys(ANIM_VARIANTS).forEach(function (k) {
+ var card = document.getElementById('vcard-' + k);
+ if (!card) return;
+ card.className = k === id
+ ? 'text-left bg-white rounded-[20px] border-2 border-[#0071E3] p-4 transition cursor-pointer'
+ : 'text-left bg-white rounded-[20px] border border-black/[0.08] p-4 transition cursor-pointer';
+ });
+
+ var t = THEME_CONFIG[animState.theme];
+ if (animEls['anim-slash-path'] && t) {
+ animEls['anim-slash-path'].setAttribute('fill', id === 'pulse' ? 'url(#anim-pulse-grad)' : t.slashFill);
+ }
+
+ if (animEls['anim-hud-variant']) animEls['anim-hud-variant'].textContent = meta.num + ' · ' + meta.title;
+ var syncEl = document.getElementById('export-sync-variant');
+ if (syncEl) syncEl.textContent = meta.title;
+
+ ['deck', 'lid', 'slash', 'type'].forEach(function (tr) {
+ var el = document.getElementById('track-' + tr);
+ var r = meta.tracks[tr];
+ if (el && r) {
+ el.style.left = r[0] + '%';
+ el.style.width = Math.max(4, r[1] - r[0]) + '%';
+ }
+ });
+
+ updateTransportUI();
+ renderAnimationFrame(0);
+ }
+
+ /* Core Deterministic 60fps Frame Renderer */
+ function renderAnimationFrame(tRaw) {
+ var t = clamp(tRaw, 0, 1);
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+
+ var deckT = '';
+ var lidT = '';
+ var slashT = '';
+ var lidDeg = 0;
+ var deckOp = 1;
+ var lidOp = 1;
+ var slashOp = 1;
+ var chanOp = 0;
+ var laserOp = 0;
+ var ringR = 4;
+ var ringOp = 0;
+ var strokeOp = 0;
+ var cadOp = animState.guides ? 1 : 0;
+ var shimOp = 0;
+ var shimX = -130;
+ var scanOp = 0;
+ var scanX = 8;
+ var descOp = 1;
+
+ if (animState.playing && animState.sound) {
+ if (t > 0.14 && !animState.audioFired.hinge) {
+ animState.audioFired.hinge = true;
+ playCue('hinge');
+ }
+ if (t > 0.42 && !animState.audioFired.lock) {
+ animState.audioFired.lock = true;
+ playCue('lock');
+ }
+ }
+
+ var animateChars = function (startT, endT, mode) {
+ var count = animChars.length || 1;
+ animChars.forEach(function (sp, idx) {
+ var orig = sp.getAttribute('data-char') || '';
+ var baseOp = parseFloat(sp.getAttribute('data-base-op') || '1');
+ var stag = (idx / count) * (endT - startT) * 0.55;
+ var p = norm(t, startT + stag, endT - (endT - startT) * 0.32 + stag);
+ var sv = springEval(p);
+
+ if (mode === 'slideUp') {
+ sp.textContent = orig === ' ' ? '\u00A0' : orig;
+ sp.style.opacity = (clamp(p * 1.4, 0, 1) * baseOp).toFixed(3);
+ sp.style.transform = 'translate3d(0,' + (24 * (1 - sv)).toFixed(1) + 'px,0)';
+ } else if (mode === 'cipher') {
+ if (p <= 0.02) {
+ sp.style.opacity = '0';
+ } else if (p < 0.78 && orig !== ' ') {
+ sp.style.opacity = (0.85 * baseOp).toFixed(3);
+ var gIdx = Math.floor((t * 36 + idx * 7) % CIPHER_GLYPHS.length);
+ sp.textContent = CIPHER_GLYPHS[gIdx];
+ } else {
+ sp.style.opacity = baseOp.toFixed(3);
+ sp.textContent = orig === ' ' ? '\u00A0' : orig;
+ }
+ sp.style.transform = 'none';
+ } else if (mode === 'fade') {
+ sp.textContent = orig === ' ' ? '\u00A0' : orig;
+ sp.style.opacity = (easeOutCubic(p) * baseOp).toFixed(3);
+ sp.style.transform = 'translate3d(0,' + (10 * (1 - easeOutCubic(p))).toFixed(1) + 'px,0)';
+ } else {
+ sp.textContent = orig === ' ' ? '\u00A0' : orig;
+ sp.style.opacity = baseOp.toFixed(3);
+ sp.style.transform = 'none';
+ }
+ });
+ };
+
+ if (animState.variant === 'boot') {
+ var dp = springEval(norm(t, 0.0, 0.26));
+ deckT = 'translate(' + (-16 * (1 - dp)).toFixed(2) + ' 0)';
+ deckOp = norm(t, 0.0, 0.14);
+
+ var lp = springEval(norm(t, 0.14, 0.58));
+ lidDeg = -78 * (1 - lp);
+ lidT = 'rotate(' + lidDeg.toFixed(2) + ' ' + PIVOT.x + ' ' + PIVOT.y + ')';
+ lidOp = norm(t, 0.12, 0.22);
+
+ var rp = norm(t, 0.14, 0.44);
+ ringR = 4 + rp * 18;
+ ringOp = Math.sin(rp * Math.PI) * 0.75;
+
+ var sp = springEval(norm(t, 0.42, 0.74));
+ slashT = 'translate(' + (26 * (1 - sp)).toFixed(2) + ' ' + (-52 * (1 - sp)).toFixed(2) + ')';
+ slashOp = norm(t, 0.40, 0.52);
+ chanOp = Math.sin(norm(t, 0.48, 0.76) * Math.PI) * 0.5;
+
+ animateChars(0.60, 0.94, 'slideUp');
+ descOp = easeOutCubic(norm(t, 0.74, 1.0));
+ } else if (animState.variant === 'blueprint') {
+ var drawP = easeInOutCubic(norm(t, 0.10, 0.64));
+ var fillP = easeOutCubic(norm(t, 0.60, 0.86));
+ strokeOp = clamp(norm(t, 0.0, 0.12) * (1 - fillP * 0.9), 0, 1);
+ cadOp = Math.max(animState.guides ? 1 : 0, strokeOp * 0.85);
+ deckOp = fillP;
+ lidOp = fillP;
+ slashOp = fillP;
+
+ if (animEls['anim-stroke-deck']) animEls['anim-stroke-deck'].style.strokeDashoffset = (strokeLens.deck * (1 - drawP)).toFixed(1);
+ if (animEls['anim-stroke-lid']) animEls['anim-stroke-lid'].style.strokeDashoffset = (strokeLens.lid * (1 - drawP)).toFixed(1);
+ if (animEls['anim-stroke-slash']) animEls['anim-stroke-slash'].style.strokeDashoffset = (strokeLens.slash * (1 - drawP)).toFixed(1);
+
+ try {
+ if (animEls['anim-pen-dot'] && animEls['anim-stroke-lid'] && drawP > 0.02 && drawP < 0.98) {
+ var pt = animEls['anim-stroke-lid'].getPointAtLength(strokeLens.lid * drawP);
+ animEls['anim-pen-dot'].setAttribute('cx', pt.x.toFixed(1));
+ animEls['anim-pen-dot'].setAttribute('cy', pt.y.toFixed(1));
+ animEls['anim-pen-dot'].setAttribute('opacity', '1');
+ } else if (animEls['anim-pen-dot']) {
+ animEls['anim-pen-dot'].setAttribute('opacity', '0');
+ }
+ } catch (e) {}
+
+ animateChars(0.70, 0.96, 'slideUp');
+ descOp = easeOutCubic(norm(t, 0.80, 1.0));
+ } else if (animState.variant === 'slash') {
+ var sp2 = springEval(norm(t, 0.0, 0.46));
+ slashT = 'translate(' + (44 * (1 - sp2)).toFixed(2) + ' ' + (-88 * (1 - sp2)).toFixed(2) + ')';
+ slashOp = norm(t, 0.0, 0.12);
+
+ var cutP = norm(t, 0.14, 0.56);
+ chanOp = Math.sin(cutP * Math.PI) * 0.72;
+ laserOp = Math.sin(cutP * Math.PI) * 0.95;
+
+ var mp = springEval(norm(t, 0.24, 0.68));
+ deckT = 'translate(' + (-20 * (1 - mp)).toFixed(2) + ' 0)';
+ lidDeg = -16 * (1 - mp);
+ lidT = 'translate(' + (-12 * (1 - mp)).toFixed(2) + ' 0) rotate(' + lidDeg.toFixed(2) + ' ' + PIVOT.x + ' ' + PIVOT.y + ')';
+ deckOp = norm(t, 0.22, 0.36);
+ lidOp = deckOp;
+
+ var sh = norm(t, 0.62, 0.96);
+ shimOp = Math.sin(sh * Math.PI) * 0.82;
+ shimX = -130 + sh * 350;
+
+ animateChars(0.50, 0.92, 'slideUp');
+ descOp = easeOutCubic(norm(t, 0.70, 1.0));
+ } else if (animState.variant === 'cipher') {
+ var sc = norm(t, 0.0, 0.42);
+ scanOp = Math.sin(sc * Math.PI) * 0.92;
+ scanX = 8 + sc * 150;
+
+ var lp2 = springEval(norm(t, 0.10, 0.52));
+ deckT = 'translate(' + (-24 * (1 - lp2)).toFixed(2) + ' 0)';
+ lidT = 'translate(' + (-24 * (1 - lp2)).toFixed(2) + ' ' + (-10 * (1 - lp2)).toFixed(2) + ')';
+ slashT = 'translate(' + (16 * (1 - lp2)).toFixed(2) + ' ' + (-32 * (1 - lp2)).toFixed(2) + ')';
+ deckOp = norm(t, 0.08, 0.22);
+ lidOp = deckOp;
+ slashOp = deckOp;
+ chanOp = Math.sin(norm(t, 0.46, 0.80) * Math.PI) * 0.8;
+
+ animateChars(0.46, 0.94, 'cipher');
+ descOp = easeOutCubic(norm(t, 0.74, 1.0));
+ } else if (animState.variant === 'magnetic') {
+ var dp3 = springEval(norm(t, 0.0, 0.40));
+ var lp3 = springEval(norm(t, 0.08, 0.52));
+ var sp3 = springEval(norm(t, 0.16, 0.62));
+ deckT = 'translate(' + (-28 * (1 - dp3)).toFixed(2) + ' ' + (14 * (1 - dp3)).toFixed(2) + ')';
+ lidT = 'translate(' + (-16 * (1 - lp3)).toFixed(2) + ' ' + (-24 * (1 - lp3)).toFixed(2) + ')';
+ slashT = 'translate(' + (30 * (1 - sp3)).toFixed(2) + ' ' + (-24 * (1 - sp3)).toFixed(2) + ')';
+ deckOp = norm(t, 0.0, 0.18);
+ lidOp = norm(t, 0.08, 0.24);
+ slashOp = norm(t, 0.16, 0.32);
+
+ var rp2 = norm(t, 0.48, 0.78);
+ ringR = 4 + rp2 * 16;
+ ringOp = Math.sin(rp2 * Math.PI) * 0.65;
+
+ animateChars(0.54, 0.94, 'slideUp');
+ descOp = easeOutCubic(norm(t, 0.72, 1.0));
+ } else if (animState.variant === 'pulse') {
+ var pulse = (Math.sin(t * Math.PI * 2) + 1) * 0.5;
+ lidDeg = -3.8 * pulse;
+ lidT = 'rotate(' + lidDeg.toFixed(2) + ' ' + PIVOT.x + ' ' + PIVOT.y + ')';
+ chanOp = 0.08 + pulse * 0.42;
+ var stopMid = document.getElementById('pulse-stop-mid');
+ if (stopMid) stopMid.setAttribute('offset', Math.round(15 + pulse * 70) + '%');
+ animateChars(0, 0.01, 'static');
+ } else if (animState.variant === 'minimal') {
+ var pMin = easeOutCubic(norm(t, 0.0, 0.58));
+ var scMin = 0.94 + 0.06 * pMin;
+ var tyMin = 10 * (1 - pMin);
+ var common = 'translate(83 ' + (53 + tyMin).toFixed(2) + ') scale(' + scMin.toFixed(4) + ') translate(-83 -53)';
+ deckT = common;
+ lidT = common;
+ slashT = common;
+ deckOp = pMin;
+ lidOp = pMin;
+ slashOp = easeOutCubic(norm(t, 0.08, 0.64));
+ animateChars(0.32, 0.92, 'fade');
+ descOp = easeOutCubic(norm(t, 0.55, 1.0));
+ } else if (animState.variant === 'shimmer') {
+ var sSh = norm(t, 0.16, 0.80);
+ shimOp = Math.sin(sSh * Math.PI) * 0.88;
+ shimX = -130 + sSh * 360;
+ chanOp = Math.sin(sSh * Math.PI) * 0.25;
+ animateChars(0, 0.01, 'static');
+ } else if (animState.variant === 'assemble') {
+ var aDeck = springEval(norm(t, 0.0, 0.34));
+ var aLid = springEval(norm(t, 0.18, 0.56));
+ var aSlash = springEval(norm(t, 0.38, 0.72));
+
+ var dY = (1 - aDeck) * 34;
+ var dSc = 0.86 + 0.14 * aDeck;
+ deckOp = easeOutCubic(norm(t, 0.0, 0.16));
+ deckT = 'translate(0,' + dY.toFixed(2) + ') translate(46,82) scale(' + dSc.toFixed(3) + ') translate(-46,-82)';
+
+ var lX = (1 - aLid) * -26;
+ var lY = (1 - aLid) * -32;
+ var lRot = (1 - aLid) * -24;
+ lidDeg = lRot;
+ lidOp = easeOutCubic(norm(t, 0.18, 0.34));
+ lidT = 'translate(' + lX.toFixed(2) + ',' + lY.toFixed(2) + ') rotate(' + lRot.toFixed(2) + ',30,73.5)';
+
+ var sX = (1 - aSlash) * 42;
+ var sY = (1 - aSlash) * -21;
+ slashOp = easeOutCubic(norm(t, 0.38, 0.54));
+ slashT = 'translate(' + sX.toFixed(2) + ',' + sY.toFixed(2) + ')';
+
+ var lockFlash = Math.sin(norm(t, 0.64, 0.84) * Math.PI);
+ chanOp = lockFlash * 0.65;
+ laserOp = lockFlash * 0.75;
+ ringR = 4 + norm(t, 0.50, 0.74) * 14;
+ ringOp = Math.sin(norm(t, 0.50, 0.74) * Math.PI) * 0.7;
+
+ animateChars(0.60, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.74, 0.96));
+ } else if (animState.variant === 'hologram') {
+ var hDeck = easeOutCubic(norm(t, 0.0, 0.44));
+ var hLid = easeOutCubic(norm(t, 0.10, 0.54));
+ var hSlash = springEval(norm(t, 0.22, 0.66));
+
+ var hdSc = 0.68 + 0.32 * hDeck;
+ var hlSc = 0.65 + 0.35 * hLid;
+ var hsSc = 0.72 + 0.28 * hSlash;
+
+ deckOp = hDeck;
+ lidOp = hLid;
+ slashOp = easeOutCubic(norm(t, 0.22, 0.44));
+
+ deckT = 'translate(46,82) scale(' + hdSc.toFixed(3) + ') translate(-46,-82)';
+ lidT = 'translate(66,44) scale(' + hlSc.toFixed(3) + ') translate(-66,-44)';
+ slashT = 'translate(120,52) scale(' + hsSc.toFixed(3) + ') translate(-120,-52)';
+
+ var hScan = norm(t, 0.12, 0.72);
+ scanOp = Math.sin(hScan * Math.PI) * 0.85;
+ scanX = 6 + hScan * 156;
+ chanOp = Math.sin(norm(t, 0.35, 0.82) * Math.PI) * 0.55;
+
+ animateChars(0.52, 0.92, 'slide');
+ descOp = easeOutCubic(norm(t, 0.70, 0.96));
+ } else if (animState.variant === 'origami') {
+ var oDeck = springEval(norm(t, 0.0, 0.36));
+ var oLid = springEval(norm(t, 0.16, 0.58));
+ var oSlash = springEval(norm(t, 0.36, 0.70));
+
+ var odSy = 0.15 + 0.85 * oDeck;
+ deckOp = easeOutCubic(norm(t, 0.0, 0.16));
+ deckT = 'translate(46,83) scale(1,' + odSy.toFixed(3) + ') translate(-46,-83)';
+
+ var olRot = (1 - oLid) * 45;
+ lidDeg = olRot;
+ lidOp = easeOutCubic(norm(t, 0.16, 0.32));
+ lidT = 'rotate(' + olRot.toFixed(2) + ',30,73.5)';
+
+ var osSc = 0.2 + 0.8 * oSlash;
+ slashOp = easeOutCubic(norm(t, 0.36, 0.50));
+ slashT = 'translate(120,52) scale(' + osSc.toFixed(3) + ') translate(-120,-52)';
+
+ ringR = 4 + norm(t, 0.45, 0.72) * 12;
+ ringOp = Math.sin(norm(t, 0.45, 0.72) * Math.PI) * 0.65;
+ chanOp = Math.sin(norm(t, 0.58, 0.82) * Math.PI) * 0.45;
+
+ animateChars(0.56, 0.92, 'slide');
+ descOp = easeOutCubic(norm(t, 0.72, 0.95));
+ } else if (animState.variant === 'orbit') {
+ var rDeck = springEval(norm(t, 0.0, 0.58));
+ var rLid = springEval(norm(t, 0.06, 0.62));
+ var rSlash = springEval(norm(t, 0.12, 0.68));
+
+ var angD = (1 - rDeck) * Math.PI * 0.85;
+ var radD = (1 - rDeck) * 38;
+ deckOp = easeOutCubic(norm(t, 0.0, 0.24));
+ deckT = 'translate(' + (Math.cos(angD) * radD).toFixed(2) + ',' + (Math.sin(angD) * radD).toFixed(2) + ')';
+
+ var angL = (1 - rLid) * -Math.PI * 0.9;
+ var radL = (1 - rLid) * 42;
+ lidOp = easeOutCubic(norm(t, 0.06, 0.30));
+ lidT = 'translate(' + (Math.cos(angL) * radL).toFixed(2) + ',' + (Math.sin(angL) * radL).toFixed(2) + ')';
+
+ var angS = (1 - rSlash) * Math.PI * 0.75;
+ var radS = (1 - rSlash) * 46;
+ slashOp = easeOutCubic(norm(t, 0.12, 0.36));
+ slashT = 'translate(' + (Math.sin(angS) * radS).toFixed(2) + ',' + (-Math.cos(angS) * radS).toFixed(2) + ')';
+
+ var orbLock = Math.sin(norm(t, 0.58, 0.82) * Math.PI);
+ chanOp = orbLock * 0.6;
+ laserOp = orbLock * 0.5;
+ ringR = 4 + norm(t, 0.54, 0.78) * 16;
+ ringOp = Math.sin(norm(t, 0.54, 0.78) * Math.PI) * 0.75;
+
+ animateChars(0.58, 0.95, 'slide');
+ descOp = easeOutCubic(norm(t, 0.74, 0.98));
+ } else if (animState.variant === 'lightning') {
+ // 1. Laptop full muncul & terbuka cepat dari depan ke belakang (0.00 - 0.22)
+ var appear = easeOutCubic(norm(t, 0.0, 0.08));
+ var openUp = easeOutCubic(norm(t, 0.04, 0.22));
+ var lidRx = (1 - openUp) * -88;
+ var deckRx = (1 - appear) * 22;
+
+ // 2. Sambaran petir (Slash / huruf r) cepat & spring di sudut 26.6 deg (0.24 - 0.38)
+ var strike = springEval(norm(t, 0.24, 0.38), 380, 22);
+ var stX = (1 - strike) * 44;
+ var stY = (1 - strike) * -88;
+ slashOp = easeOutCubic(norm(t, 0.24, 0.29));
+ slashT = 'translate(' + stX.toFixed(2) + ',' + stY.toFixed(2) + ')';
+
+ // 3. Seperti potong timun/tomat: bilah r memotong bersih, potongan kanan jatuh/bergeser & memudar
+ var sliceProg = springEval(norm(t, 0.24, 0.38), 340, 24);
+ var isCut = t >= 0.26;
+
+ // Potongan kiri (C setengah) muncul stabil dengan sedikit tekanan ke bawah saat pisau r memotong
+ var press = Math.sin(norm(t, 0.24, 0.44) * Math.PI);
+ var pressY = press * 2.5;
+ var pressX = -press * 3;
+
+ if (animEls['anim-full-laptop-g']) {
+ if (!isCut) {
+ // Sebelum dipotong: laptop full utuh
+ animEls['anim-full-laptop-g'].setAttribute('opacity', appear.toFixed(3));
+ var sc = 0.92 + 0.08 * appear;
+ animEls['anim-full-laptop-g'].setAttribute('transform', 'translate(83,82) scale(' + sc.toFixed(3) + ') translate(-83,-82)');
+ animEls['anim-full-laptop-g'].style.clipPath = '';
+ } else {
+ // Saat & setelah dipotong: potongan kanan bergeser jatuh ke kanan-bawah & memudar
+ var fall = easeOutCubic(norm(t, 0.26, 0.52));
+ var fallOp = 1 - fall;
+ var fallX = fall * 14;
+ var fallY = fall * 8;
+ var fallRot = fall * 8;
+ animEls['anim-full-laptop-g'].setAttribute('opacity', fallOp.toFixed(3));
+ animEls['anim-full-laptop-g'].setAttribute('transform', 'translate(' + fallX.toFixed(2) + ',' + fallY.toFixed(2) + ') rotate(' + fallRot.toFixed(2) + ',115,60)');
+ animEls['anim-full-laptop-g'].style.clipPath = 'polygon(68% 0, 100% 0, 100% 100%, 48% 100%)';
+ }
+ }
+ if (animEls['anim-full-deck']) {
+ animEls['anim-full-deck'].style.transformOrigin = '83px 83px';
+ animEls['anim-full-deck'].style.transform = 'perspective(500px) rotateX(' + deckRx.toFixed(2) + 'deg)';
+ }
+ if (animEls['anim-full-lid']) {
+ animEls['anim-full-lid'].removeAttribute('transform');
+ animEls['anim-full-lid'].style.transformOrigin = '83px 73.5px';
+ animEls['anim-full-lid'].style.transform = 'perspective(500px) rotateX(' + lidRx.toFixed(2) + 'deg)';
+ var screenGlow = norm(t, 0.10, 0.36) * 0.45;
+ animEls['anim-full-lid'].style.filter = 'drop-(0 0 10px rgba(41,151,255,' + screenGlow.toFixed(2) + '))';
+ }
+
+ deckOp = isCut ? 1 : 0;
+ lidOp = isCut ? 1 : 0;
+ deckT = 'translate(' + pressX.toFixed(2) + ',' + pressY.toFixed(2) + ')';
+ lidT = 'translate(' + pressX.toFixed(2) + ',' + pressY.toFixed(2) + ')';
+ slashT = 'translate(' + stX.toFixed(2) + ',' + stY.toFixed(2) + ')';
+
+ // Kilatan petir & cincin engsel realistis tepat saat benturan
+ var boltFlash = Math.sin(norm(t, 0.30, 0.52) * Math.PI);
+ laserOp = boltFlash;
+ chanOp = boltFlash * 0.9;
+ ringR = 4 + norm(t, 0.14, 0.54) * 16;
+ ringOp = Math.sin(norm(t, 0.14, 0.54) * Math.PI) * 0.7;
+
+ animateChars(0.64, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.76, 0.98));
+ } else if (animState.variant === 'typewriter') {
+ var twDeck = springEval(norm(t, 0.0, 0.26), 280, 22);
+ var twLid = springEval(norm(t, 0.14, 0.44), 340, 20);
+ var twSlash = springEval(norm(t, 0.30, 0.58), 340, 20);
+
+ var deckDip = Math.sin(norm(t, 0.22, 0.40) * Math.PI) * 3.5 + Math.sin(norm(t, 0.38, 0.56) * Math.PI) * 3;
+ deckOp = easeOutCubic(norm(t, 0.0, 0.14));
+ deckT = 'translate(0,' + ((1 - twDeck) * 20 + deckDip).toFixed(2) + ')';
+
+ lidOp = easeOutCubic(norm(t, 0.14, 0.26));
+ lidT = 'translate(0,' + ((1 - twLid) * -46).toFixed(2) + ')';
+
+ slashOp = easeOutCubic(norm(t, 0.30, 0.42));
+ slashT = 'translate(0,' + ((1 - twSlash) * -46).toFixed(2) + ')';
+
+ chanOp = Math.sin(norm(t, 0.36, 0.62) * Math.PI) * 0.55;
+ ringR = 4 + norm(t, 0.26, 0.56) * 12;
+ ringOp = Math.sin(norm(t, 0.26, 0.56) * Math.PI) * 0.6;
+
+ animateChars(0.52, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.74, 0.96));
+ } else if (animState.variant === 'pendulum') {
+ var pDeck = easeOutCubic(norm(t, 0.0, 0.22));
+ var pLidSwing = springEval(norm(t, 0.08, 0.44), 220, 18);
+ var pSlashKick = springEval(norm(t, 0.36, 0.78), 190, 14);
+
+ deckOp = pDeck;
+ var deckKick = Math.sin(norm(t, 0.32, 0.52) * Math.PI) * 3;
+ deckT = 'translate(' + deckKick.toFixed(2) + ',0)';
+
+ var lidAngle = (1 - pLidSwing) * -65;
+ lidDeg = lidAngle;
+ lidOp = easeOutCubic(norm(t, 0.06, 0.20));
+ lidT = 'rotate(' + lidAngle.toFixed(2) + ',30,73.5)';
+
+ var slashAngle = (1 - pSlashKick) * 32;
+ slashOp = easeOutCubic(norm(t, 0.28, 0.40));
+ slashT = 'rotate(' + slashAngle.toFixed(2) + ',120,52)';
+
+ ringR = 4 + norm(t, 0.32, 0.60) * 16;
+ ringOp = Math.sin(norm(t, 0.32, 0.60) * Math.PI) * 0.75;
+ chanOp = Math.sin(norm(t, 0.46, 0.74) * Math.PI) * 0.5;
+
+ animateChars(0.62, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.76, 0.96));
+ } else if (animState.variant === 'liquid') {
+ var lqD = springEval(norm(t, 0.0, 0.48), 180, 14);
+ var lqL = springEval(norm(t, 0.08, 0.54), 180, 14);
+ var lqS = springEval(norm(t, 0.16, 0.62), 180, 14);
+
+ var dSx = 1.55 - 0.55 * lqD;
+ var dSy = 0.45 + 0.55 * lqD;
+ deckOp = easeOutCubic(norm(t, 0.0, 0.20));
+ deckT = 'translate(' + ((1 - lqD) * -24).toFixed(2) + ',0) translate(46,82) scale(' + dSx.toFixed(3) + ',' + dSy.toFixed(3) + ') translate(-46,-82)';
+
+ var lSx = 0.5 + 0.5 * lqL;
+ var lSy = 1.5 - 0.5 * lqL;
+ lidOp = easeOutCubic(norm(t, 0.08, 0.28));
+ lidT = 'translate(0,' + ((1 - lqL) * -28).toFixed(2) + ') translate(66,44) scale(' + lSx.toFixed(3) + ',' + lSy.toFixed(3) + ') translate(-66,-44)';
+
+ var sSx = 1.45 - 0.45 * lqS;
+ var sSy = 0.5 + 0.5 * lqS;
+ slashOp = easeOutCubic(norm(t, 0.16, 0.36));
+ slashT = 'translate(' + ((1 - lqS) * 28).toFixed(2) + ',0) translate(120,52) scale(' + sSx.toFixed(3) + ',' + sSy.toFixed(3) + ') translate(-120,-52)';
+
+ chanOp = Math.sin(norm(t, 0.42, 0.72) * Math.PI) * 0.65;
+
+ animateChars(0.54, 0.92, 'slide');
+ descOp = easeOutCubic(norm(t, 0.72, 0.95));
+ } else if (animState.variant === 'glitch') {
+ var gDone = t >= 0.52;
+ var gJitter = gDone ? 0 : (1 - norm(t, 0.0, 0.52));
+ var jx1 = Math.sin(t * 140) * 10 * gJitter;
+ var jx2 = Math.cos(t * 170) * 12 * gJitter;
+ var jx3 = Math.sin(t * 190) * 14 * gJitter;
+ var sk = Math.cos(t * 110) * 12 * gJitter;
+
+ deckOp = t < 0.05 ? 0 : (gDone ? 1 : (Math.sin(t * 90) > -0.3 ? 0.85 : 0.25));
+ lidOp = t < 0.08 ? 0 : (gDone ? 1 : (Math.cos(t * 95) > -0.3 ? 0.85 : 0.25));
+ slashOp = t < 0.14 ? 0 : (gDone ? 1 : (Math.sin(t * 105) > -0.3 ? 0.85 : 0.25));
+
+ deckT = 'translate(' + jx1.toFixed(2) + ',0) skewX(' + sk.toFixed(2) + ')';
+ lidT = 'translate(' + jx2.toFixed(2) + ',0) skewX(' + (-sk).toFixed(2) + ')';
+ slashT = 'translate(' + jx3.toFixed(2) + ',0)';
+
+ scanOp = gDone ? 0 : 0.75;
+ scanX = 6 + ((t * 4) % 1) * 156;
+ laserOp = Math.sin(norm(t, 0.46, 0.62) * Math.PI) * 0.85;
+
+ animateChars(0.48, 0.90, 'cipher');
+ descOp = easeOutCubic(norm(t, 0.72, 0.94));
+ }
+
+ /* Apply SVG Attributes */
+ if (animEls['anim-full-laptop-g'] && animState.variant !== 'lightning') {
+ animEls['anim-full-laptop-g'].setAttribute('opacity', '0');
+ }
+ if (animEls['anim-deck-g']) {
+ animEls['anim-deck-g'].setAttribute('transform', deckT);
+ animEls['anim-deck-g'].setAttribute('opacity', deckOp.toFixed(3));
+ }
+ if (animEls['anim-lid-g']) {
+ animEls['anim-lid-g'].setAttribute('transform', lidT);
+ animEls['anim-lid-g'].setAttribute('opacity', lidOp.toFixed(3));
+ }
+ if (animEls['anim-slash-g']) {
+ animEls['anim-slash-g'].setAttribute('transform', slashT);
+ animEls['anim-slash-g'].setAttribute('opacity', slashOp.toFixed(3));
+ }
+ if (animEls['anim-channel-glow']) animEls['anim-channel-glow'].setAttribute('opacity', chanOp.toFixed(3));
+ if (animEls['anim-channel-laser']) animEls['anim-channel-laser'].setAttribute('opacity', laserOp.toFixed(3));
+ if (animEls['anim-hinge-ring']) {
+ animEls['anim-hinge-ring'].setAttribute('r', ringR.toFixed(1));
+ animEls['anim-hinge-ring'].setAttribute('opacity', ringOp.toFixed(3));
+ }
+ if (animEls['anim-stroke-layer']) animEls['anim-stroke-layer'].setAttribute('opacity', strokeOp.toFixed(3));
+ if (animEls['anim-cad-guides']) animEls['anim-cad-guides'].setAttribute('opacity', cadOp.toFixed(3));
+ if (animEls['anim-shimmer-rect']) {
+ animEls['anim-shimmer-rect'].setAttribute('x', shimX.toFixed(1));
+ animEls['anim-shimmer-rect'].setAttribute('opacity', shimOp.toFixed(3));
+ }
+ if (animEls['anim-scanline']) {
+ animEls['anim-scanline'].setAttribute('x1', scanX.toFixed(1));
+ animEls['anim-scanline'].setAttribute('x2', scanX.toFixed(1));
+ animEls['anim-scanline'].setAttribute('opacity', scanOp.toFixed(3));
+ }
+ if (animEls['anim-descriptor']) animEls['anim-descriptor'].style.opacity = descOp.toFixed(3);
+
+ /* Sync 3 Context Previews */
+ document.querySelectorAll('.ctx-sync-deck').forEach(function (el) {
+ el.setAttribute('transform', deckT);
+ el.setAttribute('opacity', deckOp.toFixed(3));
+ });
+ document.querySelectorAll('.ctx-sync-lid').forEach(function (el) {
+ el.setAttribute('transform', lidT);
+ el.setAttribute('opacity', lidOp.toFixed(3));
+ });
+ document.querySelectorAll('.ctx-sync-slash').forEach(function (el) {
+ el.setAttribute('transform', slashT);
+ el.setAttribute('opacity', slashOp.toFixed(3));
+ });
+ if (animEls['ctx-mobile-prog']) animEls['ctx-mobile-prog'].style.width = (t * 100).toFixed(1) + '%';
+
+ /* Update Scrubber & HUD */
+ var pct = Math.round(t * 100);
+ var sec = (t * meta.duration).toFixed(2);
+ if (animEls['anim-scrubber']) animEls['anim-scrubber'].value = Math.round(t * 1000);
+ if (animEls['anim-playhead']) animEls['anim-playhead'].style.left = (t * 100).toFixed(2) + '%';
+ if (animEls['anim-timer-readout']) animEls['anim-timer-readout'].textContent = sec + 's / ' + meta.duration.toFixed(2) + 's · ' + pct + '%';
+ if (animEls['hud-time']) animEls['hud-time'].textContent = sec + 's';
+ if (animEls['hud-lid-angle']) animEls['hud-lid-angle'].textContent = lidDeg.toFixed(1) + '°';
+
+ var phaseName = meta.phases[0].label;
+ meta.phases.forEach(function (ph) {
+ if (t >= ph.t) phaseName = ph.label;
+ });
+ if (animEls['hud-phase']) animEls['hud-phase'].textContent = phaseName;
+ }
+
+ function animTick(now) {
+ var phys = PHYSICS_CONFIG[animState.physics] || PHYSICS_CONFIG.apple;
+ var dt = Math.min(Math.max((now - animState.lastTime) / 1000, 0), 0.05) * (phys.timeScale || 1);
+ animState.lastTime = now;
+
+ if (animState.tilt && animEls['anim-lockup']) {
+ var tx = animState.pointer.active ? animState.pointer.nx : 0;
+ var ty = animState.pointer.active ? animState.pointer.ny : 0;
+ animState.pointer.curX += (tx - animState.pointer.curX) * 0.1;
+ animState.pointer.curY += (ty - animState.pointer.curY) * 0.1;
+ animEls['anim-lockup'].style.transform =
+ 'rotateX(' + (-animState.pointer.curY * 6).toFixed(2) + 'deg) rotateY(' + (animState.pointer.curX * 8).toFixed(2) + 'deg)';
+ if (animEls['anim-spotlight']) {
+ animEls['anim-spotlight'].style.background =
+ 'radial-gradient(420px circle at ' + animState.pointer.px.toFixed(1) + '% ' + animState.pointer.py.toFixed(1) + '%, rgba(41, 151, 255, 0.16), transparent 70%)';
+ }
+ }
+
+ if (animState.playing) {
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+ animState.progress += (dt * animState.speed) / meta.duration;
+ if (animState.progress >= 1) {
+ if (animState.loop) {
+ animState.progress = animState.progress % 1;
+ animState.audioFired = {};
+ } else {
+ animState.progress = 1;
+ animState.playing = false;
+ updateTransportUI();
+ }
+ }
+ renderAnimationFrame(animState.progress);
+ }
+
+ animState.rafId = requestAnimationFrame(animTick);
+ }
+
+ /* Production Exporters */
+ function buildAnimCSS() {
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+ var dur = (meta.duration / animState.speed).toFixed(2) + 's';
+ var iter = animState.loop ? 'infinite' : '1 forwards';
+ return [
+ '/* Candra Prasetya — ' + meta.title + ' */',
+ '@keyframes cpDeckIn { 0% { opacity: 0; transform: translateX(-16px); } 100% { opacity: 1; transform: translateX(0); } }',
+ '@keyframes cpLidBoot { 0% { opacity: 0; transform: rotate(-78deg); } 75% { opacity: 1; transform: rotate(2deg); } 100% { opacity: 1; transform: rotate(0deg); } }',
+ '@keyframes cpSlashCut { 0% { opacity: 0; transform: translate(26px, -52px); } 100% { opacity: 1; transform: translate(0, 0); } }',
+ '.cp-deck { animation: cpDeckIn ' + dur + ' cubic-bezier(0.22, 1, 0.36, 1) ' + iter + '; }',
+ '.cp-lid { transform-origin: 30px 73.5px; animation: cpLidBoot ' + dur + ' cubic-bezier(0.22, 1, 0.36, 1) ' + iter + '; }',
+ '.cp-slash { animation: cpSlashCut ' + dur + ' cubic-bezier(0.22, 1, 0.36, 1) ' + iter + '; }'
+ ].join('\n');
+ }
+
+ function downloadAnimatedSVG() {
+ try {
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+ var theme = THEME_CONFIG[animState.theme] || THEME_CONFIG['obsidian-cobalt'];
+ var css = buildAnimCSS();
+ var lines = [
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -12 200 124" width="600" height="372" fill="none">',
+ ' <' + 'style>',
+ css,
+ ' <' + '/style>',
+ ' <rect x="-16" y="-12" width="200" height="124" rx="16" fill="' + theme.bg + '" />',
+ ' <path class="cp-deck" d="' + PATH_DECK + '" fill="' + theme.cFill + '" />',
+ ' <path class="cp-lid" d="' + PATH_LID + '" fill="' + theme.cFill + '" />',
+ ' <path class="cp-slash" d="' + PATH_SLASH + '" fill="' + theme.slashFill + '" />',
+ '<' + '/svg>'
+ ];
+ var blob = new Blob([lines.join('\n')], { type: 'image/svg+xml;charset=utf-8' });
+ var url = URL.createObjectURL(blob);
+ var link = document.createElement('a');
+ link.href = url;
+ link.download = 'candra-prasetya-animated-' + meta.id + '-' + animState.theme + '.svg';
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+ showToast('Animated SVG (' + meta.title + ') diunduh');
+ } catch (e) {
+ showToast('Gagal mengunduh Animated SVG');
+ }
+ }
+
+ function copyAnimCSS() {
+ copyTextSafe(buildAnimCSS(), 'CSS Keyframes disalin');
+ }
+
+ function copyFramerMotion() {
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+ var p = PHYSICS_CONFIG[animState.physics] || PHYSICS_CONFIG.apple;
+ var lines = [
+ '/* Candra Prasetya — ' + meta.title + ' (React + Framer Motion) */',
+ "import { motion } from 'framer-motion';",
+ '',
+ 'export function CandraAnimatedMark() {',
+ ' const spring = { type: "spring", stiffness: ' + p.stiffness + ', damping: ' + p.damping + ' };',
+ ' return (',
+ ' <svg viewBox="-16 -12 200 124" className="h-16 w-auto overflow-visible" fill="none">',
+ ' <motion.path d="' + PATH_DECK + '" fill="#FFFFFF" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={spring} />',
+ ' <motion.path d="' + PATH_LID + '" fill="#FFFFFF" style={{ transformOrigin: "30px 73.5px" }} initial={{ opacity: 0, rotate: -78 }} animate={{ opacity: 1, rotate: 0 }} transition={{ ...spring, delay: 0.14 }} />',
+ ' <motion.path d="' + PATH_SLASH + '" fill="#2997FF" initial={{ opacity: 0, x: 26, y: -52 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ ...spring, delay: 0.42 }} />',
+ ' <' + '/svg>',
+ ' );',
+ '}'
+ ];
+ copyTextSafe(lines.join('\n'), 'React / Framer Motion disalin');
+ }
+
+ function copyAnimJSON() {
+ var meta = ANIM_VARIANTS[animState.variant] || ANIM_VARIANTS.boot;
+ var p = PHYSICS_CONFIG[animState.physics] || PHYSICS_CONFIG.apple;
+ var spec = {
+ brand: 'Candra Prasetya',
+ variant: meta.id,
+ title: meta.title,
+ durationMs: Math.round((meta.duration / animState.speed) * 1000),
+ speed: animState.speed,
+ loop: animState.loop,
+ physics: { preset: animState.physics, stiffness: p.stiffness, damping: p.damping },
+ geometry: { pivot: PIVOT, angleDeg: 26.6, channelGap: 8.0, hingeGap: 5.0 },
+ tracks: meta.tracks
+ };
+ copyTextSafe(JSON.stringify(spec, null, 2), 'Motion Spec JSON disalin');
+ }
+
+ /* Guarded Studio Initialization (works on both DOMContentLoaded & already-ready iframes) */
+ var studioInitialized = false;
+ function initStudio() {
+ if (studioInitialized) return;
+ studioInitialized = true;
+ try {
+ cacheAnimElements();
+ buildAnimWordmark();
+
+ setHeroTheme(state.theme);
+ setHeroVariant(state.variant);
+ applyTypography();
+ setAnatomyFocus('all');
+
+ setAnimTheme(animState.theme);
+ setAnimFormat(animState.format);
+ setAnimSpeed(animState.speed);
+ selectAnimVariant('boot');
+
+ if (animEls['anim-scrubber']) {
+ animEls['anim-scrubber'].addEventListener('input', function (e) {
+ animState.playing = false;
+ updateTransportUI();
+ animState.progress = Number(e.target.value) / 1000;
+ renderAnimationFrame(animState.progress);
+ });
+ }
+
+ if (animEls['anim-stage']) {
+ var updatePtr = function (clientX, clientY) {
+ var rect = animEls['anim-stage'].getBoundingClientRect();
+ if (!rect.width || !rect.height) return;
+ var rx = clamp((clientX - rect.left) / rect.width, 0, 1);
+ var ry = clamp((clientY - rect.top) / rect.height, 0, 1);
+ animState.pointer.active = true;
+ animState.pointer.nx = rx * 2 - 1;
+ animState.pointer.ny = ry * 2 - 1;
+ animState.pointer.px = rx * 100;
+ animState.pointer.py = ry * 100;
+ };
+ animEls['anim-stage'].addEventListener('mousemove', function (e) { updatePtr(e.clientX, e.clientY); });
+ animEls['anim-stage'].addEventListener('mouseleave', function () { animState.pointer.active = false; });
+ animEls['anim-stage'].addEventListener('touchmove', function (e) {
+ if (e.touches && e.touches[0]) updatePtr(e.touches[0].clientX, e.touches[0].clientY);
+ }, { passive: true });
+ animEls['anim-stage'].addEventListener('touchend', function () { animState.pointer.active = false; });
+ }
+
+ window.addEventListener('keydown', function (e) {
+ var tag = document.activeElement ? document.activeElement.tagName : '';
+ if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+ if (e.code === 'Space') {
+ e.preventDefault();
+ togglePlayAnimation();
+ } else if (e.key === 'r' || e.key === 'R') {
+ replayAnimation();
+ }
+ });
+
+ animState.lastTime = performance.now();
+ animState.rafId = requestAnimationFrame(animTick);
+ } catch (err) {
+ console.error('Studio init error:', err);
+ }
+ }
+
+ if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', initStudio);
+ } else {
+ initStudio();
+ }
+ window.addEventListener('load', initStudio);
+ </script>
+
+ <!-- GSAP Core Immersive Hero Logo Animation -->
+ <script>
+ (function initImmersiveHeroLogo() {
+ if (typeof gsap === 'undefined') return;
+
+ var lockup = document.getElementById('hero-lockup');
+ var markSvg = document.getElementById('hero-mark-svg');
+ var markC = document.getElementById('hero-mark-c');
+ var markSlash = document.getElementById('hero-mark-slash');
+ var wordmark = document.getElementById('hero-wordmark');
+ var descriptor = document.getElementById('hero-descriptor');
+ if (!lockup || !markSvg || !markC || !markSlash || !wordmark || !descriptor) return;
+
+ // Enable 3D perspective on hero lockup
+ gsap.set(lockup, { transformPerspective: 1000, transformStyle: 'preserve-3d' });
+ lockup.style.cursor = 'pointer';
+ lockup.title = 'Klik untuk memutar ulang animasi logo';
+
+ var mm = gsap.matchMedia();
+
+ mm.add('(prefers-reduced-motion: no-preference)', function () {
+ var playHeroIntro = function () {
+ gsap.killTweensOf([markSvg, markC, markSlash, wordmark, descriptor]);
+
+ // 1. Monogram C-frame: 3D hinge unfold
+ gsap.fromTo(
+ markC,
+ { autoAlpha: 0, scale: 0.72, rotationX: -48, y: 18, transformOrigin: '50% 80%' },
+ { autoAlpha: 1, scale: 1, rotationX: 0, y: 0, duration: 0.95, ease: 'back.out(1.6)' }
+ );
+
+ // 2. Diagonal Slash: kinetic slice-in
+ gsap.fromTo(
+ markSlash,
+ { autoAlpha: 0, x: 28, y: -24, scale: 0.85, rotation: 14, transformOrigin: '50% 50%' },
+ { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.8, delay: 0.22, ease: 'power3.out' }
+ );
+
+ // 3. Wordmark & Descriptor: staggered reveal
+ gsap.fromTo(
+ [wordmark, descriptor],
+ { autoAlpha: 0, y: 20, filter: 'blur(6px)' },
+ {
+ autoAlpha: 1,
+ y: 0,
+ filter: 'blur(0px)',
+ duration: 0.85,
+ delay: 0.38,
+ stagger: 0.14,
+ ease: 'power3.out',
+ clearProps: 'filter'
+ }
+ );
+
+ // 4. Subtle ambient breathing glow on the SVG mark
+ gsap.to(markSvg, {
+ filter: 'drop-(0 0 18px rgba(41, 151, 255, 0.38))',
+ duration: 2.4,
+ delay: 1.1,
+ repeat: -1,
+ yoyo: true,
+ ease: 'sine.inOut'
+ });
+ };
+
+ playHeroIntro();
+
+ // Interactive 3D parallax tilt on pointer move
+ var heroSection = lockup.closest('section') || lockup.parentElement;
+ if (heroSection) {
+ heroSection.addEventListener('pointermove', function (e) {
+ var rect = heroSection.getBoundingClientRect();
+ var nx = (e.clientX - rect.left) / rect.width - 0.5;
+ var ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+ gsap.to(lockup, {
+ rotationY: nx * 12,
+ rotationX: -ny * 10,
+ x: nx * 10,
+ y: ny * 8,
+ duration: 0.6,
+ ease: 'power2.out',
+ overwrite: 'auto'
+ });
+ });
+
+ heroSection.addEventListener('pointerleave', function () {
+ gsap.to(lockup, {
+ rotationY: 0,
+ rotationX: 0,
+ x: 0,
+ y: 0,
+ duration: 0.8,
+ ease: 'elastic.out(1, 0.5)',
+ overwrite: 'auto'
+ });
+ });
+ }
+
+ // Click hero lockup to replay immersive intro
+ lockup.addEventListener('click', playHeroIntro);
+ });
+ })();
+ </script>
+ <script>
+ function setGitHubTheme(theme) {
+ var cfg = {
+ dark:  { bg: '#0B0D11', glow: '#2997FF', glowOp: '0.20', c: '#FFFFFF', slash: '#2997FF', name: '#FFFFFF', title: '#E5E5EA', desc: '#8E8E93', url: '#2997FF' },
+ light: { bg: '#FFFFFF', glow: '#0071E3', glowOp: '0.08', c: '#1D1D1F', slash: '#0071E3', name: '#1D1D1F', title: '#3A3A3C', desc: '#6E6E73', url: '#0071E3' },
+ blue:  { bg: '#0071E3', glow: '#FFFFFF', glowOp: '0.16', c: '#FFFFFF', slash: '#90D0FF', name: '#FFFFFF', title: '#E5F1FF', desc: '#B8DCFF', url: '#FFFFFF' }
+ }[theme];
+ if (!cfg) return;
+ var setAttr = function (id, attr, val) { var el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
+ setAttr('gh-bg', 'fill', cfg.bg);
+ setAttr('gh-glow-stop', 'stop-color', cfg.glow);
+ setAttr('gh-glow-stop', 'stop-opacity', cfg.glowOp);
+ setAttr('gh-glow-end', 'stop-color', cfg.bg);
+ setAttr('gh-mark-c', 'fill', cfg.c);
+ setAttr('gh-mark-slash', 'fill', cfg.slash);
+ setAttr('gh-name', 'fill', cfg.name);
+ setAttr('gh-title', 'fill', cfg.title);
+ setAttr('gh-desc', 'fill', cfg.desc);
+ setAttr('gh-url', 'fill', cfg.url);
+ ['dark', 'light', 'blue'].forEach(function (k) {
+ var b = document.getElementById('gh-theme-' + k);
+ if (!b) return;
+ b.className = k === theme
+ ? 'px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function setLinkedInTheme(theme) {
+ var cfg = {
+ dark:  { bg: '#0B0D11', glow: '#2997FF', glowOp: '0.22', c: '#FFFFFF', slash: '#2997FF', name: '#FFFFFF', title: '#E5E5EA', desc: '#8E8E93' },
+ light: { bg: '#FFFFFF', glow: '#0071E3', glowOp: '0.08', c: '#1D1D1F', slash: '#0071E3', name: '#1D1D1F', title: '#3A3A3C', desc: '#6E6E73' },
+ blue:  { bg: '#0071E3', glow: '#FFFFFF', glowOp: '0.16', c: '#FFFFFF', slash: '#90D0FF', name: '#FFFFFF', title: '#E5F1FF', desc: '#B8DCFF' }
+ }[theme];
+ if (!cfg) return;
+ var setAttr = function (id, attr, val) { var el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
+ setAttr('li-bg', 'fill', cfg.bg);
+ setAttr('li-glow-stop', 'stop-color', cfg.glow);
+ setAttr('li-glow-stop', 'stop-opacity', cfg.glowOp);
+ setAttr('li-glow-end', 'stop-color', cfg.bg);
+ setAttr('li-ornaments', 'stroke', cfg.slash);
+ setAttr('li-mark-c', 'fill', cfg.c);
+ setAttr('li-mark-slash', 'fill', cfg.slash);
+ setAttr('li-name', 'fill', cfg.name);
+ setAttr('li-title', 'fill', cfg.title);
+ setAttr('li-desc', 'fill', cfg.desc);
+ ['dark', 'light', 'blue'].forEach(function (k) {
+ var b = document.getElementById('li-theme-' + k);
+ if (!b) return;
+ b.className = k === theme
+ ? 'px-2 py-1 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer'
+ : 'px-2 py-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ }
+
+ function downloadSocialPNG(type, w, h) {
+ var svg = document.getElementById('social-svg-' + type);
+ if (!svg) return;
+ var scale = 2;
+ var clone = svg.cloneNode(true);
+ clone.setAttribute('width', w * scale);
+ clone.setAttribute('height', h * scale);
+ var serializer = new XMLSerializer();
+ var source = serializer.serializeToString(clone);
+ var svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+ var url = URL.createObjectURL(svgBlob);
+ var img = new Image();
+ img.onload = function () {
+ var canvas = document.createElement('canvas');
+ canvas.width = w * scale;
+ canvas.height = h * scale;
+ var ctx = canvas.getContext('2d');
+ ctx.drawImage(img, 0, 0, w * scale, h * scale);
+ URL.revokeObjectURL(url);
+ canvas.toBlob(function (pngBlob) {
+ if (!pngBlob) return;
+ var pngUrl = URL.createObjectURL(pngBlob);
+ var a = document.createElement('a');
+ a.href = pngUrl;
+ a.download = 'candra-prasetya-' + type + '-header-2x.png';
+ document.body.appendChild(a);
+ a.click();
+ document.body.removeChild(a);
+ URL.revokeObjectURL(pngUrl);
+ }, 'image/png', 1.0);
+ };
+ img.src = url;
+ }
+
+ function downloadSocialSVG(type) {
+ var svg = document.getElementById('social-svg-' + type);
+ if (!svg) return;
+ var serializer = new XMLSerializer();
+ var source = serializer.serializeToString(svg);
+ var blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement('a');
+ a.href = url;
+ a.download = 'candra-prasetya-' + type + '-header.svg';
+ document.body.appendChild(a);
+ a.click();
+ document.body.removeChild(a);
+ URL.revokeObjectURL(url);
+ }
+
+ function switchWorkspaceTab(tab) {
+ var groups = {
+ logotype: ['hero'],
+ anatomy: ['anatomy'],
+ animations: ['animations'],
+ brandkit: ['lockups', 'typography', 'colors', 'mockups'],
+ all: ['hero', 'anatomy', 'animations', 'lockups', 'typography', 'colors', 'mockups']
+ };
+ var visible = groups[tab] || groups.all;
+ ['hero', 'anatomy', 'animations', 'lockups', 'typography', 'colors', 'mockups'].forEach(function (id) {
+ var el = document.getElementById(id);
+ if (el) el.style.display = visible.indexOf(id) !== -1 ? '' : 'none';
+ });
+ var btns = document.querySelectorAll('#workspace-nav button[data-wtab]');
+ btns.forEach(function (btn) {
+ var active = btn.getAttribute('data-wtab') === tab;
+ btn.className = active
+ ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] font-semibold transition cursor-pointer'
+ : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer';
+ });
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+ document.addEventListener('DOMContentLoaded', function () {
+ switchWorkspaceTab('animations');
+ });
+ </script>
+</body>
+</html>
