@@ -1952,9 +1952,9 @@
  phases: [{ t: 0, label: 'Phase Shift' }, { t: 0.24, label: 'Quantum Jitter' }, { t: 0.52, label: 'Zero-Jitter Lock' }, { t: 0.74, label: 'Type Sync' }]
  },
  ironman: {
- id: 'ironman', num: '18', title: 'Iron Man Suit-Up', duration: 2.8, defaultLoop: false,
- tracks: { deck: [8, 42], lid: [22, 58], slash: [40, 72], type: [60, 96] },
- phases: [{ t: 0, label: 'HUD Scan' }, { t: 0.16, label: 'Armor Clamp' }, { t: 0.42, label: 'Faceplate Lock' }, { t: 0.68, label: 'Arc Reactor' }]
+ id: 'ironman', num: '18', title: 'Iron Man Suit-Up', duration: 4.4, defaultLoop: false,
+ tracks: { deck: [0, 26], lid: [24, 62], slash: [60, 86], type: [76, 98] },
+ phases: [{ t: 0, label: 'Base Clamp' }, { t: 0.24, label: 'Visor Woosh' }, { t: 0.60, label: 'Armor Lock' }, { t: 0.84, label: 'Arc Reactor' }]
  }
  };
 
@@ -2828,8 +2828,8 @@
  scanX = 6 + hudScan * 156;
  cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.65) * Math.PI) * 0.75);
 
- // Sembunyikan solid layer selama part kecil sedang terbang merakit (t < 0.76)
- var isAssembled = t >= 0.76;
+ // Sembunyikan solid layer selama part kecil sedang terbang 1-per-1 (t < 0.86)
+ var isAssembled = t >= 0.86;
  deckOp = isAssembled ? 1 : 0;
  lidOp = isAssembled ? 1 : 0;
  slashOp = isAssembled ? 1 : 0;
@@ -2843,20 +2843,20 @@
  : 'M 106 50 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 119.41 50 Z');
  }
  var parts = [
- { id: 'im-deck-l', a: 0.04, b: 0.34, ox: -195, oy: 120, rot: -42 },
- { id: 'im-deck-r', a: 0.09, b: 0.39, ox: 35, oy: 165, rot: 28 },
- { id: 'im-lid-v',  a: 0.14, b: 0.44, ox: -210, oy: -25, rot: -48 },
- { id: 'im-lid-c',  a: 0.19, b: 0.49, ox: -165, oy: -155, rot: -65 },
- { id: 'im-lid-t',  a: 0.24, b: 0.54, ox: 20, oy: -175, rot: 36 },
- { id: 'im-slash-b', a: 0.30, b: 0.60, ox: 200, oy: 115, rot: 45 },
- { id: 'im-slash-t', a: 0.36, b: 0.68, ox: 210, oy: -145, rot: -52 }
+ { id: 'im-deck-l', a: 0.00, b: 0.13, ox: -195, oy: 120, rot: -42 },
+ { id: 'im-deck-r', a: 0.12, b: 0.25, ox: 35, oy: 165, rot: 28 },
+ { id: 'im-lid-v',  a: 0.24, b: 0.37, ox: -210, oy: -25, rot: -48 },
+ { id: 'im-lid-c',  a: 0.36, b: 0.49, ox: -165, oy: -155, rot: -65 },
+ { id: 'im-lid-t',  a: 0.48, b: 0.61, ox: 20, oy: -175, rot: 36 },
+ { id: 'im-slash-b', a: 0.60, b: 0.73, ox: 200, oy: 115, rot: 45 },
+ { id: 'im-slash-t', a: 0.72, b: 0.85, ox: 210, oy: -145, rot: -52 }
  ];
  parts.forEach(function (pt) {
  var el = animEls[pt.id];
  if (!el) return;
- var p = springEval(norm(t, pt.a, pt.b), 520, 12);
- var op = easeOutCubic(norm(t, pt.a, pt.a + 0.06));
- var blur = t < (pt.b - 0.08) ? (1 - norm(t, pt.a, pt.b - 0.08)) * 12 : 0;
+ var p = springEval(norm(t, pt.a, pt.b), 440, 14);
+ var op = easeOutCubic(norm(t, pt.a, pt.a + 0.04));
+ var blur = t < (pt.b - 0.03) ? (1 - norm(t, pt.a, pt.b - 0.03)) * 12 : 0;
  var tx = ((1 - p) * pt.ox).toFixed(2);
  var ty = ((1 - p) * pt.oy).toFixed(2);
  var rt = ((1 - p) * pt.rot).toFixed(2);
@@ -2866,26 +2866,26 @@
  });
  }
 
- // Impact Camera Shake + Scale Punch saat armor mengunci (0.52 - 0.78)
- var imShakePhase = norm(t, 0.52, 0.78);
+ // Impact Camera Shake + Scale Punch saat part terakhir mengunci (0.82 - 0.94)
+ var imShakePhase = norm(t, 0.82, 0.94);
  if (imShakePhase > 0 && imShakePhase < 1 && animEls['anim-svg']) {
  var decay = 1 - imShakePhase;
- var sx = (Math.sin(t * 150) * 3.8 * decay).toFixed(2);
- var sy = (Math.cos(t * 170) * 2.6 * decay).toFixed(2);
+ var sx = (Math.sin(t * 170) * 3.8 * decay).toFixed(2);
+ var sy = (Math.cos(t * 190) * 2.6 * decay).toFixed(2);
  var spunch = (1 + 0.06 * Math.sin(imShakePhase * Math.PI) * decay).toFixed(4);
  animEls['anim-svg'].style.transform = 'translate(' + sx + 'px,' + sy + 'px) scale(' + spunch + ')';
  } else if (animEls['anim-svg']) {
  animEls['anim-svg'].style.transform = '';
  }
 
- var arcSurge = Math.sin(norm(t, 0.52, 0.84) * Math.PI);
+ var arcSurge = Math.sin(norm(t, 0.78, 0.96) * Math.PI);
  chanOp = arcSurge;
  laserOp = arcSurge;
- ringR = 4 + norm(t, 0.34, 0.80) * 34;
- ringOp = Math.sin(norm(t, 0.34, 0.80) * Math.PI);
+ ringR = 4 + norm(t, 0.72, 0.96) * 34;
+ ringOp = Math.sin(norm(t, 0.72, 0.96) * Math.PI);
 
- animateChars(0.60, 0.94, 'cipher');
- descOp = easeOutCubic(norm(t, 0.74, 0.98));
+ animateChars(0.76, 0.98, 'cipher');
+ descOp = easeOutCubic(norm(t, 0.84, 1.0));
  }
 
  /* Apply SVG Attributes */
