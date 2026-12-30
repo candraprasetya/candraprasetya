@@ -211,6 +211,8 @@
  <div class="inline-flex rounded-full bg-black/[0.06] p-1 text-xs font-semibold">
  <button type="button" id="mark-btn-r" onclick="setMarkVariant('r')" class="px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] transition cursor-pointer">r</button>
  <button type="button" id="mark-btn-p" onclick="setMarkVariant('p')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">P</button>
+ <button type="button" id="mark-btn-pu" onclick="setMarkVariant('pu')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">P_</button>
+ <button type="button" id="mark-btn-pd" onclick="setMarkVariant('pd')" class="px-3 py-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] transition cursor-pointer">P·</button>
  </div>
  </div>
 
@@ -3164,19 +3166,23 @@
  });
 
  function setMarkVariant(v) {
- var rPath = 'M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z';
- var pPath = 'M 86 90 L 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 99.41 90 Z';
- var target = v === 'p' ? pPath : rPath;
- var other = v === 'p' ? rPath : pPath;
+ var paths = {
+ r: 'M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z',
+ p: 'M 86 90 L 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 99.41 90 Z',
+ pu: 'M 86 90 L 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 99.41 90 Z M 124 78 H 148 A 4 4 0 0 1 152 82 V 86 A 4 4 0 0 1 148 90 H 118 Z',
+ pd: 'M 86 90 L 123 16 H 162 A 15 15 0 0 1 175.42 37.71 L 166.42 55.71 A 15 15 0 0 1 153 64 H 117.41 L 123.41 52 H 153 A 3 3 0 0 0 155.68 50.34 L 164.68 32.34 A 3 3 0 0 0 162 28 H 130.41 L 99.41 90 Z M 152 78 H 156 A 4 4 0 0 1 160 82 V 86 A 4 4 0 0 1 156 90 H 152 A 4 4 0 0 1 148 86 V 82 A 4 4 0 0 1 152 78 Z'
+ };
+ var target = paths[v] || paths.r;
+ var allVals = Object.keys(paths).map(function (k) { return paths[k]; });
  document.querySelectorAll('path').forEach(function (el) {
- if (el.getAttribute('d') === other) el.setAttribute('d', target);
+ if (allVals.indexOf(el.getAttribute('d')) !== -1) el.setAttribute('d', target);
  });
- var oldVb = v === 'p' ? '6 12 154 82' : '6 12 178 82';
- var newVb = v === 'p' ? '6 12 178 82' : '6 12 154 82';
+ var newVb = v === 'r' ? '6 12 154 82' : '6 12 178 82';
  document.querySelectorAll('svg').forEach(function (svg) {
- if (svg.getAttribute('viewBox') === oldVb) svg.setAttribute('viewBox', newVb);
+ var vb = svg.getAttribute('viewBox');
+ if (vb === '6 12 154 82' || vb === '6 12 178 82') svg.setAttribute('viewBox', newVb);
  });
- ['r', 'p'].forEach(function (k) {
+ ['r', 'p', 'pu', 'pd'].forEach(function (k) {
  var b = document.getElementById('mark-btn-' + k);
  if (!b) return;
  b.className = k === v
