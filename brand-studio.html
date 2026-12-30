@@ -2811,36 +2811,53 @@
  animateChars(0.48, 0.90, 'cipher');
  descOp = easeOutCubic(norm(t, 0.72, 0.94));
  } else if (animState.variant === 'ironman') {
- var hudScan = norm(t, 0.0, 0.34);
+ // 1. HUD Scanline & Arc Reactor Targeting (0.00 - 0.26)
+ var hudScan = norm(t, 0.0, 0.28);
  scanOp = Math.sin(hudScan * Math.PI) * 0.9;
  scanX = 6 + hudScan * 156;
- cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.68) * Math.PI) * 0.85);
+ cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.65) * Math.PI) * 0.75);
 
- var imDeck = springEval(norm(t, 0.08, 0.42), 340, 22);
- deckOp = easeOutCubic(norm(t, 0.08, 0.20));
- deckT = 'translate(0,' + ((1 - imDeck) * 38).toFixed(2) + ')';
+ // 2. Armor Pieces fly in at high speed (motion blur) -> crash & rebound slightly (underdamped spring)
+ var imDeck = springEval(norm(t, 0.06, 0.34), 420, 14);
+ var deckBlur = t < 0.22 ? (1 - norm(t, 0.06, 0.22)) * 7 : 0;
+ deckOp = easeOutCubic(norm(t, 0.06, 0.14));
+ var lidImpactKick = Math.sin(norm(t, 0.38, 0.54) * Math.PI) * 3.2;
+ deckT = 'translate(' + ((1 - imDeck) * -90).toFixed(2) + ',' + ((1 - imDeck) * 70 + lidImpactKick).toFixed(2) + ')';
 
- var imLid = springEval(norm(t, 0.22, 0.58), 320, 21);
- var imLidRot = (1 - imLid) * -48;
+ var imLid = springEval(norm(t, 0.20, 0.48), 440, 14);
+ var lidBlur = t < 0.36 ? (1 - norm(t, 0.20, 0.36)) * 8 : 0;
+ var imLidRot = (1 - imLid) * -65;
  lidDeg = imLidRot;
- lidOp = easeOutCubic(norm(t, 0.22, 0.34));
- lidT = 'translate(0,' + ((1 - imLid) * -22).toFixed(2) + ') rotate(' + imLidRot.toFixed(2) + ',30,73.5)';
+ lidOp = easeOutCubic(norm(t, 0.20, 0.28));
+ lidT = 'translate(' + ((1 - imLid) * -75).toFixed(2) + ',' + ((1 - imLid) * -95 + lidImpactKick).toFixed(2) + ') rotate(' + imLidRot.toFixed(2) + ',30,73.5)';
 
- var imSlash = springEval(norm(t, 0.40, 0.72), 360, 22);
- slashOp = easeOutCubic(norm(t, 0.40, 0.50));
- slashT = 'translate(' + ((1 - imSlash) * 46).toFixed(2) + ',' + ((1 - imSlash) * -23).toFixed(2) + ')';
+ var imSlash = springEval(norm(t, 0.36, 0.64), 460, 13);
+ var slashBlur = t < 0.52 ? (1 - norm(t, 0.36, 0.52)) * 8 : 0;
+ slashOp = easeOutCubic(norm(t, 0.36, 0.44));
+ slashT = 'translate(' + ((1 - imSlash) * 110).toFixed(2) + ',' + ((1 - imSlash) * -55).toFixed(2) + ')';
 
- var arcSurge = Math.sin(norm(t, 0.54, 0.82) * Math.PI);
- chanOp = arcSurge * 0.95;
+ if (animEls['anim-deck-g']) animEls['anim-deck-g'].style.filter = deckBlur > 0.2 ? 'blur(' + deckBlur.toFixed(1) + 'px)' : '';
+ if (animEls['anim-lid-g']) animEls['anim-lid-g'].style.filter = lidBlur > 0.2 ? 'blur(' + lidBlur.toFixed(1) + 'px)' : '';
+ if (animEls['anim-slash-g']) animEls['anim-slash-g'].style.filter = slashBlur > 0.2 ? 'blur(' + slashBlur.toFixed(1) + 'px)' : '';
+
+ // 3. Arc Reactor Shockwave on Crash/Lock
+ var arcSurge = Math.sin(norm(t, 0.48, 0.78) * Math.PI);
+ chanOp = arcSurge;
  laserOp = arcSurge;
- ringR = 4 + norm(t, 0.20, 0.76) * 20;
- ringOp = Math.sin(norm(t, 0.20, 0.76) * Math.PI) * 0.9;
+ ringR = 4 + norm(t, 0.36, 0.74) * 24;
+ ringOp = Math.sin(norm(t, 0.36, 0.74) * Math.PI) * 0.95;
 
- animateChars(0.60, 0.94, 'cipher');
- descOp = easeOutCubic(norm(t, 0.76, 0.98));
+ // 4. Jarvis HUD Wordmark Decrypt
+ animateChars(0.58, 0.94, 'cipher');
+ descOp = easeOutCubic(norm(t, 0.74, 0.98));
  }
 
  /* Apply SVG Attributes */
+ if (animState.variant !== 'ironman') {
+ if (animEls['anim-deck-g']) animEls['anim-deck-g'].style.filter = '';
+ if (animEls['anim-lid-g']) animEls['anim-lid-g'].style.filter = '';
+ if (animEls['anim-slash-g']) animEls['anim-slash-g'].style.filter = '';
+ }
  if (animEls['anim-full-laptop-g'] && animState.variant !== 'lightning') {
  animEls['anim-full-laptop-g'].setAttribute('opacity', '0');
  }
