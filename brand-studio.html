@@ -874,6 +874,7 @@
           <button type="button" id="vcard-liquid" onclick="selectAnimVariant('liquid')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">16 · Liquid Merge</button>
           <button type="button" id="vcard-glitch" onclick="selectAnimVariant('glitch')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">17 · Quantum Glitch</button>
           <button type="button" id="vcard-ironman" onclick="selectAnimVariant('ironman')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">18 · Iron Man</button>
+          <button type="button" id="vcard-blood" onclick="selectAnimVariant('blood')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">19 · Crimson Blood</button>
         </div>
         <p id="anim-active-desc" class="text-xs text-[#6E6E73] bg-white rounded-2xl border border-black/[0.07] px-3.5 py-2.5">01 · Hinge Boot Reveal (2.4s)</p>
       </div>
@@ -1955,6 +1956,11 @@
  id: 'ironman', num: '18', title: 'Iron Man Suit-Up', duration: 4.4, defaultLoop: false,
  tracks: { deck: [0, 26], lid: [24, 62], slash: [60, 86], type: [76, 98] },
  phases: [{ t: 0, label: 'Base Clamp' }, { t: 0.24, label: 'Visor Woosh' }, { t: 0.60, label: 'Armor Lock' }, { t: 0.84, label: 'Arc Reactor' }]
+ },
+ blood: {
+ id: 'blood', num: '19', title: 'Crimson Blood Surge', duration: 3.0, defaultLoop: false,
+ tracks: { deck: [0, 44], lid: [12, 56], slash: [28, 68], type: [56, 96] },
+ phases: [{ t: 0, label: 'Viscous Pool' }, { t: 0.28, label: 'Crimson Drop' }, { t: 0.55, label: 'Lub-Dub Pulse' }, { t: 0.78, label: 'Settle' }]
  }
  };
 
@@ -2318,7 +2324,7 @@
 
  var t = THEME_CONFIG[animState.theme];
  if (animEls['anim-slash-path'] && t) {
- animEls['anim-slash-path'].setAttribute('fill', id === 'pulse' ? 'url(#anim-pulse-grad)' : t.slashFill);
+ animEls['anim-slash-path'].setAttribute('fill', id === 'pulse' ? 'url(#anim-pulse-grad)' : (id === 'blood' ? '#DC2626' : t.slashFill));
  }
  if (t) {
  ['anim-p-stem', 'anim-p-head', 'anim-p-extra', 'im-slash-b', 'im-slash-t'].forEach(function (pid) {
@@ -2889,6 +2895,40 @@
 
  animateChars(0.76, 0.98, 'cipher');
  descOp = easeOutCubic(norm(t, 0.84, 1.0));
+ } else if (animState.variant === 'blood') {
+ // 1. Viscous horizontal pool on Deck (0.00 - 0.44)
+ var bDeck = springEval(norm(t, 0.0, 0.44), 115, 13);
+ deckOp = easeOutCubic(norm(t, 0.0, 0.18));
+ var dSx = (0.35 + 0.65 * bDeck).toFixed(3);
+ var dSy = (1.42 - 0.42 * bDeck).toFixed(3);
+ deckT = 'translate(46,84) scale(' + dSx + ',' + dSy + ') translate(-46,-84)';
+
+ // 2. Lid flows upward from hinge (0.12 - 0.56)
+ var bLid = springEval(norm(t, 0.12, 0.56), 125, 14);
+ lidOp = easeOutCubic(norm(t, 0.12, 0.26));
+ var bLidRot = (1 - bLid) * -32;
+ lidDeg = bLidRot;
+ var lSy = (0.20 + 0.80 * bLid).toFixed(3);
+ lidT = 'rotate(' + bLidRot.toFixed(2) + ',30,73.5) translate(30,73.5) scale(1,' + lSy + ') translate(-30,-73.5)';
+
+ // 3. Crimson Slash / P drops in viscous & stretches slightly (0.28 - 0.68)
+ var bSlash = springEval(norm(t, 0.28, 0.68), 140, 13);
+ slashOp = easeOutCubic(norm(t, 0.28, 0.40));
+ var sY = ((1 - bSlash) * -58).toFixed(2);
+ var sSy = (1.32 - 0.32 * bSlash).toFixed(3);
+ slashT = 'translate(0,' + sY + ') translate(120,52) scale(1,' + sSy + ') translate(-120,-52)';
+
+ // 4. Double Heartbeat Pulse ("lub-dub") at 0.54 and 0.72
+ var beat1 = Math.sin(norm(t, 0.50, 0.66) * Math.PI);
+ var beat2 = Math.sin(norm(t, 0.66, 0.84) * Math.PI) * 0.75;
+ var lubDub = Math.max(beat1, beat2);
+ chanOp = lubDub * 0.85;
+ laserOp = lubDub * 0.7;
+ ringR = 4 + norm(t, 0.48, 0.84) * 28;
+ ringOp = lubDub * 0.85;
+
+ animateChars(0.56, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.76, 0.98));
  }
 
  /* Apply SVG Attributes */
@@ -3380,7 +3420,7 @@
  function filterAnimPresets(cat) {
  var map = {
  physics: ['boot', 'magnetic', 'assemble', 'origami', 'orbit', 'typewriter', 'pendulum', 'liquid'],
- energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch', 'ironman'],
+ energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch', 'ironman', 'blood'],
  minimal: ['blueprint', 'pulse', 'minimal', 'shimmer']
  };
  var allowed = map[cat] || null;
