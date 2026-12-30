@@ -14,7 +14,7 @@
  <!-- Google Fonts: 6 Distinct Clean Logotype Families + Inter UI -->
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
  <link
  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
  rel="stylesheet"
@@ -32,6 +32,7 @@
  #anim-variant-grid::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.14); border-radius: 9999px; }
 
  /* Dedicated font helper classes */
+ .ff-montserrat { font-family: 'Montserrat', sans-serif; }
  .ff-outfit { font-family: 'Outfit', sans-serif; }
  .ff-manrope { font-family: 'Manrope', sans-serif; }
  .ff-space { font-family: 'Space Grotesk', sans-serif; }
@@ -398,17 +399,17 @@
  </div>
  </button>
 
- <button type="button" id="font-card-mono" onclick="setLogotypeFont('mono')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
+ <button type="button" id="font-card-montserrat" onclick="setLogotypeFont('montserrat')" class="font-card text-left p-3.5 rounded-2xl border transition cursor-pointer">
  <div class="flex items-center justify-between gap-2 mb-1.5">
- <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">06 · Security / Engineer</span>
- <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">JetBrains Mono</span>
+ <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">06 · Geometric Strong</span>
+ <span class="font-card-tag text-[10px] px-2 py-0.5 rounded-full font-semibold">Montserrat</span>
  </div>
  <div class="flex items-center gap-2.5">
  <svg class="h-4 w-auto shrink-0 opacity-90" viewBox="6 12 154 82" fill="none">
  <path d="M 114 16 H 42 A 18 18 0 0 0 24 34 V 67 A 4 4 0 0 0 28 71 H 32 A 4 4 0 0 0 36 67 V 34 A 6 6 0 0 1 42 28 H 108 Z M 84 76 H 14 A 4 4 0 0 0 10 80 A 10 10 0 0 0 20 90 H 77 Z" fill="currentColor" />
  <path d="M 86 90 L 118.02 25.95 A 18 18 0 0 1 134.12 16 H 156 L 150 28 H 134.12 A 6 6 0 0 0 128.75 31.32 L 99.41 90 Z" fill="#2997FF" />
  </svg>
- <span class=" text-sm font-semibold tracking-[-0.03em] truncate">Candra Prasetya</span>
+ <span class="ff-montserrat text-base font-bold tracking-[-0.02em] truncate">Candra Prasetya</span>
  </div>
  </button>
  </div>
@@ -1416,7 +1417,7 @@
 
  /* Global Brand State */
  var state = {
- font: 'outfit',
+ font: 'montserrat',
  style: 'clean',
  variant: 'full',
  theme: 'obsidian'
@@ -1469,14 +1470,14 @@
  trackingClean: '-0.01em', trackingCaps: '0.11em',
  note: 'Struktur sudut miring dan chamfer presisi yang langsung menggemakan potongan paralel 26.6° pada ikon.'
  },
- mono: {
- name: 'JetBrains Mono',
- googleImport: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap',
- cssFamily: "'JetBrains Mono', Google Sans, -apple-system, BlinkMacSystemFont, sans-serif",
- svgFamily: 'Google Sans, -apple-system, BlinkMacSystemFont, sans-serif',
- cleanWeight: 600, dualFirst: 700, dualSecond: 400, capsWeight: 600,
- trackingClean: '-0.035em', trackingCaps: '0.06em',
- note: 'Estetika engineer & security specialist yang kuat, presisi, dan langsung dikenali oleh audiens teknis.'
+ montserrat: {
+ name: 'Montserrat',
+ googleImport: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap',
+ cssFamily: "'Montserrat', sans-serif",
+ svgFamily: 'Montserrat, sans-serif',
+ cleanWeight: 700, dualFirst: 800, dualSecond: 500, capsWeight: 700,
+ trackingClean: '-0.02em', trackingCaps: '0.10em',
+ note: 'Geometris tegas dan modern ala Nexa, dengan proporsi kuat yang seimbang mendampingi monogram Laptop-C.'
  }
  };
 
