@@ -2593,28 +2593,49 @@
  animateChars(0.60, 0.94, 'slide');
  descOp = easeOutCubic(norm(t, 0.74, 0.96));
  } else if (animState.variant === 'hologram') {
- var hDeck = easeOutCubic(norm(t, 0.0, 0.44));
- var hLid = easeOutCubic(norm(t, 0.10, 0.54));
- var hSlash = springEval(norm(t, 0.22, 0.66));
+ // 1. Hologram Projector Boot: Wireframe + CAD Guides emerge from emitter (0.00 - 0.42)
+ var hRise = springEval(norm(t, 0.0, 0.46), 170, 16);
+ var hHover = Math.sin(norm(t, 0.0, 0.85) * Math.PI * 2) * (1 - norm(t, 0.4, 0.88)) * 2.5;
+ var flicker = t < 0.48 ? (0.72 + 0.28 * Math.sin(t * 85)) : 1;
 
- var hdSc = 0.68 + 0.32 * hDeck;
- var hlSc = 0.65 + 0.35 * hLid;
- var hsSc = 0.72 + 0.28 * hSlash;
+ cadOp = Math.max(animState.guides ? 1 : 0, Math.sin(norm(t, 0.0, 0.72) * Math.PI) * 0.85);
+ strokeOp = Math.sin(norm(t, 0.02, 0.54) * Math.PI) * flicker;
 
- deckOp = hDeck;
- lidOp = hLid;
- slashOp = easeOutCubic(norm(t, 0.22, 0.44));
-
- deckT = 'translate(46,82) scale(' + hdSc.toFixed(3) + ') translate(-46,-82)';
- lidT = 'translate(66,44) scale(' + hlSc.toFixed(3) + ') translate(-66,-44)';
- slashT = 'translate(120,52) scale(' + hsSc.toFixed(3) + ') translate(-120,-52)';
-
- var hScan = norm(t, 0.12, 0.72);
- scanOp = Math.sin(hScan * Math.PI) * 0.85;
+ // 2. Scanline Sweep materializes solid layers & optical focus (0.16 - 0.74)
+ var hScan = easeInOutCubic(norm(t, 0.14, 0.72));
+ scanOp = Math.sin(norm(t, 0.14, 0.72) * Math.PI) * 0.95;
  scanX = 6 + hScan * 156;
- chanOp = Math.sin(norm(t, 0.35, 0.82) * Math.PI) * 0.55;
 
- animateChars(0.52, 0.92, 'slide');
+ var hDeck = springEval(norm(t, 0.14, 0.52), 180, 17);
+ var hLid = springEval(norm(t, 0.22, 0.60), 180, 17);
+ var hSlash = springEval(norm(t, 0.30, 0.68), 190, 16);
+
+ deckOp = easeOutCubic(norm(t, 0.16, 0.44)) * flicker;
+ lidOp = easeOutCubic(norm(t, 0.24, 0.52)) * flicker;
+ slashOp = easeOutCubic(norm(t, 0.32, 0.58)) * flicker;
+
+ var hdSc = 0.62 + 0.38 * hDeck;
+ var hlSc = 0.60 + 0.40 * hLid;
+ var hsSc = 0.65 + 0.35 * hSlash;
+
+ deckT = 'translate(0,' + ((1 - hRise) * 14 + hHover).toFixed(2) + ') translate(46,82) scale(' + hdSc.toFixed(3) + ') translate(-46,-82)';
+ lidT = 'translate(0,' + ((1 - hRise) * 10 + hHover).toFixed(2) + ') translate(66,44) scale(' + hlSc.toFixed(3) + ') translate(-66,-44)';
+ slashT = 'translate(0,' + ((1 - hRise) * 12 + hHover).toFixed(2) + ') translate(120,52) scale(' + hsSc.toFixed(3) + ') translate(-120,-52)';
+
+ // Optical focus blur-to-sharp + holographic cyan glow
+ var hBlur = (1 - easeOutCubic(norm(t, 0.24, 0.70))) * 4.5;
+ var hGlow = Math.sin(norm(t, 0.10, 0.85) * Math.PI) * 0.75;
+ if (animEls['anim-svg']) {
+ animEls['anim-svg'].style.filter = (hBlur > 0.15 ? 'blur(' + hBlur.toFixed(1) + 'px) ' : '') +
+ (hGlow > 0.05 ? 'drop-shadow(0 0 12px rgba(41,151,255,' + hGlow.toFixed(2) + '))' : '');
+ }
+
+ chanOp = Math.sin(norm(t, 0.32, 0.84) * Math.PI) * 0.75;
+ laserOp = Math.sin(norm(t, 0.44, 0.74) * Math.PI) * 0.65;
+ ringR = 4 + norm(t, 0.20, 0.72) * 18;
+ ringOp = Math.sin(norm(t, 0.20, 0.72) * Math.PI) * 0.7;
+
+ animateChars(0.50, 0.92, 'cipher');
  descOp = easeOutCubic(norm(t, 0.70, 0.96));
  } else if (animState.variant === 'origami') {
  var oDeck = springEval(norm(t, 0.0, 0.36));
@@ -2932,6 +2953,9 @@
  }
 
  /* Apply SVG Attributes */
+ if (animState.variant !== 'hologram' && animEls['anim-svg']) {
+ animEls['anim-svg'].style.filter = '';
+ }
  if (animState.variant !== 'ironman') {
  if (animEls['anim-iron-parts-g']) animEls['anim-iron-parts-g'].setAttribute('opacity', '0');
  if (animEls['anim-deck-g']) animEls['anim-deck-g'].style.filter = '';
