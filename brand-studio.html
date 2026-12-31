@@ -875,6 +875,7 @@
           <button type="button" id="vcard-glitch" onclick="selectAnimVariant('glitch')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">17 · Quantum Glitch</button>
           <button type="button" id="vcard-ironman" onclick="selectAnimVariant('ironman')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">18 · Iron Man</button>
           <button type="button" id="vcard-blood" onclick="selectAnimVariant('blood')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">19 · Crimson Blood</button>
+          <button type="button" id="vcard-portal" onclick="selectAnimVariant('portal')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-black/[0.08] hover:border-[#0071E3]/50 transition cursor-pointer">20 · Portal Warp</button>
         </div>
         <p id="anim-active-desc" class="text-xs text-[#6E6E73] bg-white rounded-2xl border border-black/[0.07] px-3.5 py-2.5">01 · Hinge Boot Reveal (2.4s)</p>
       </div>
@@ -1961,6 +1962,11 @@
  id: 'blood', num: '19', title: 'Crimson Blood Surge', duration: 3.0, defaultLoop: false,
  tracks: { deck: [0, 44], lid: [12, 56], slash: [28, 68], type: [56, 96] },
  phases: [{ t: 0, label: 'Viscous Pool' }, { t: 0.28, label: 'Crimson Drop' }, { t: 0.55, label: 'Lub-Dub Pulse' }, { t: 0.78, label: 'Settle' }]
+ },
+ portal: {
+ id: 'portal', num: '20', title: 'Dimensional Portal Warp', duration: 2.7, defaultLoop: false,
+ tracks: { deck: [10, 52], lid: [16, 58], slash: [24, 66], type: [56, 96] },
+ phases: [{ t: 0, label: 'Rift Open' }, { t: 0.16, label: 'Z-Warp Emerge' }, { t: 0.54, label: 'Portal Collapse' }, { t: 0.76, label: 'Lock' }]
  }
  };
 
@@ -2950,10 +2956,43 @@
 
  animateChars(0.56, 0.94, 'slide');
  descOp = easeOutCubic(norm(t, 0.76, 0.98));
+ } else if (animState.variant === 'portal') {
+ // 1. Rift Open -> Collapse (0.00 - 0.72)
+ var riftEnv = Math.sin(norm(t, 0.0, 0.74) * Math.PI);
+ ringR = 4 + riftEnv * 38;
+ ringOp = riftEnv * 0.95;
+
+ // 2. Z-Warp Emerge from portal center (30, 73.5) -> target positions
+ var pDeck = springEval(norm(t, 0.10, 0.52), 210, 15);
+ var pLid = springEval(norm(t, 0.16, 0.58), 210, 15);
+ var pSlash = springEval(norm(t, 0.24, 0.66), 220, 15);
+
+ deckOp = easeOutCubic(norm(t, 0.10, 0.28));
+ lidOp = easeOutCubic(norm(t, 0.16, 0.34));
+ slashOp = easeOutCubic(norm(t, 0.24, 0.42));
+
+ var dSc = (0.15 + 0.85 * pDeck).toFixed(3);
+ var lSc = (0.15 + 0.85 * pLid).toFixed(3);
+ var sSc = (0.15 + 0.85 * pSlash).toFixed(3);
+
+ deckT = 'translate(30,73.5) scale(' + dSc + ') translate(-30,-73.5)';
+ lidT = 'translate(30,73.5) scale(' + lSc + ') translate(-30,-73.5)';
+ slashT = 'translate(30,73.5) scale(' + sSc + ') translate(-30,-73.5)';
+
+ var wBlur = (1 - easeOutCubic(norm(t, 0.20, 0.60))) * 6;
+ if (animEls['anim-svg']) {
+ animEls['anim-svg'].style.filter = wBlur > 0.15 ? 'blur(' + wBlur.toFixed(1) + 'px)' : '';
+ }
+
+ chanOp = riftEnv * 0.85;
+ laserOp = Math.sin(norm(t, 0.44, 0.72) * Math.PI) * 0.8;
+
+ animateChars(0.56, 0.94, 'slide');
+ descOp = easeOutCubic(norm(t, 0.74, 0.98));
  }
 
  /* Apply SVG Attributes */
- if (animState.variant !== 'hologram' && animEls['anim-svg']) {
+ if (animState.variant !== 'hologram' && animState.variant !== 'portal' && animEls['anim-svg']) {
  animEls['anim-svg'].style.filter = '';
  }
  if (animState.variant !== 'ironman') {
@@ -3444,7 +3483,7 @@
  function filterAnimPresets(cat) {
  var map = {
  physics: ['boot', 'magnetic', 'assemble', 'origami', 'orbit', 'typewriter', 'pendulum', 'liquid'],
- energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch', 'ironman', 'blood'],
+ energy: ['slash', 'cipher', 'hologram', 'lightning', 'glitch', 'ironman', 'blood', 'portal'],
  minimal: ['blueprint', 'pulse', 'minimal', 'shimmer']
  };
  var allowed = map[cat] || null;
